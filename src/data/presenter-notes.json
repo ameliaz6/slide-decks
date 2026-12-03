@@ -57,8 +57,8 @@
       "notes": ""
     },
     {
-      "id": "reflections-feature-1",
-      "title": "Feature 1",
+      "id": "trivy-security-check",
+      "title": "Trivy security check",
       "notes": ""
     },
     {
