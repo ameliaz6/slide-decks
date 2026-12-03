@@ -320,6 +320,13 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </video>
     </DeckSlide>
 
+    <DeckSlide class="demo-intro-slide" notes={notesById["reflections-proud"]}>
+        <div class="demo-intro-copy">
+            <p class="demo-intro-eyebrow">Reflections</p>
+            <h2>What we're<br /><span>proud of.</span></h2>
+        </div>
+    </DeckSlide>
+
     <DeckSlide class="trivy-slide" notes={notesById["trivy-security-check"]}>
         <div class="trivy-copy">
             <p class="trivy-eyebrow">Security check</p>
@@ -347,6 +354,30 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
+    <DeckSlide class="deploy-slide" notes={notesById["reflections-feature-1"]}>
+        <div class="deploy-copy">
+            <p class="improve-eyebrow">Feature 1</p>
+            <h2>Label it. Ship it.</h2>
+            <ol class="deploy-steps">
+                <li class="deploy-step fragment fade-up" data-fragment-index="0">
+                    <span class="deploy-number">01</span>
+                    <h3>Add the label to a PR</h3>
+                    <p><code>deploy-prod</code></p>
+                </li>
+                <li class="deploy-step fragment fade-up" data-fragment-index="1">
+                    <span class="deploy-number">02</span>
+                    <h3>Terraform plan</h3>
+                    <p>Previews the production changes</p>
+                </li>
+                <li class="deploy-step fragment fade-up" data-fragment-index="2">
+                    <span class="deploy-number">03</span>
+                    <h3>Merge to main</h3>
+                    <p>Terraform apply runs and images are promoted to prod</p>
+                </li>
+            </ol>
+        </div>
+    </DeckSlide>
+
     {proudFeatures.map((feature) => (
     <DeckSlide class="reflections-slide" notes={notesById[`reflections-feature-${feature}`]}>
         <div class="reflections-grid reflections-single">
@@ -357,17 +388,32 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     </DeckSlide>
     ))}
 
-    <DeckSlide class="reflections-slide" notes={notesById["reflections-improve"]}>
-        <div class="reflections-grid reflections-single">
-            <section class="reflections-column">
-                <h2>Things to improve</h2>
-                <ul>
-                    <li>Database resets on every deploy and restart, since it's an EmptyDir sidecar</li>
-                    <li>No alerts, so failed deploys and 5xx errors go unnoticed</li>
-                    <li>No request logs or request IDs to trace a call</li>
-                    <li>/health passes even when the database is down</li>
-                </ul>
-            </section>
+    <DeckSlide class="improve-slide" notes={notesById["reflections-improve"]}>
+        <div class="improve-copy">
+            <p class="improve-eyebrow">Reflections</p>
+            <h2>Things to improve</h2>
+            <ul class="improve-grid">
+                <li class="improve-card fragment fade-up">
+                    <span class="improve-tag">Data</span>
+                    <h3>Database resets on every deploy</h3>
+                    <p>It's an EmptyDir sidecar, so data is lost on every restart</p>
+                </li>
+                <li class="improve-card fragment fade-up">
+                    <span class="improve-tag">Alerting</span>
+                    <h3>No alerts</h3>
+                    <p>Failed deploys and 5xx errors go unnoticed</p>
+                </li>
+                <li class="improve-card fragment fade-up">
+                    <span class="improve-tag">Logging</span>
+                    <h3>No request tracing</h3>
+                    <p>No request logs or request IDs to follow a call</p>
+                </li>
+                <li class="improve-card fragment fade-up">
+                    <span class="improve-tag">Health</span>
+                    <h3><code>/health</code> is too optimistic</h3>
+                    <p>It passes even when the database is down</p>
+                </li>
+            </ul>
         </div>
     </DeckSlide>
 
@@ -1759,7 +1805,190 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         line-height: 1.45;
     }
 
+    .deploy-copy {
+        position: absolute;
+        top: 220px;
+        right: 120px;
+        left: 120px;
+        text-align: left;
+    }
+
+    .deploy-copy h2 {
+        margin: 0 0 64px;
+        color: var(--deck-white);
+        font-size: 64px;
+        line-height: 1.1;
+    }
+
+    .deploy-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 56px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .deploy-step {
+        position: relative;
+        padding: 28px 32px;
+        border: 1px solid rgba(247, 251, 255, 0.16);
+        border-top: 5px solid var(--deck-green);
+        border-radius: 10px;
+        background: rgba(247, 251, 255, 0.06);
+    }
+
+    .deploy-step:not(:first-child)::before {
+        position: absolute;
+        top: 50%;
+        left: -44px;
+        color: var(--deck-green);
+        font-size: 32px;
+        line-height: 1;
+        transform: translateY(-50%);
+        content: '→';
+    }
+
+    .deploy-number {
+        display: block;
+        margin-bottom: 14px;
+        color: var(--deck-green);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 18px;
+    }
+
+    .deploy-step h3 {
+        margin: 0 0 10px;
+        color: var(--deck-white);
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .deploy-step p {
+        margin: 0;
+        color: rgba(247, 251, 255, 0.76);
+        font-size: 22px;
+        line-height: 1.4;
+    }
+
+    .deploy-step code {
+        color: var(--deck-lime);
+        font-size: 26px;
+    }
+
     @media (max-width: 760px) {
+        .deploy-copy {
+            top: 140px;
+            right: 32px;
+            left: 32px;
+        }
+
+        .deploy-copy h2 {
+            margin-bottom: 28px;
+            font-size: 42px;
+        }
+
+        .deploy-steps {
+            grid-template-columns: 1fr;
+            gap: 36px;
+        }
+
+        .deploy-step:not(:first-child)::before {
+            top: -34px;
+            left: 50%;
+            transform: translateX(-50%) rotate(90deg);
+        }
+    }
+
+    .improve-copy {
+        position: absolute;
+        top: 220px;
+        right: 120px;
+        left: 120px;
+        text-align: left;
+    }
+
+    .improve-eyebrow {
+        margin: 0 0 16px;
+        color: var(--deck-green);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 18px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .improve-copy h2 {
+        margin: 0 0 48px;
+        color: var(--deck-white);
+        font-size: 64px;
+        line-height: 1.1;
+    }
+
+    .improve-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .improve-card {
+        padding: 28px 32px;
+        border: 1px solid rgba(247, 251, 255, 0.16);
+        border-left: 5px solid var(--deck-green);
+        border-radius: 10px;
+        background: rgba(247, 251, 255, 0.06);
+    }
+
+    .improve-tag {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(117, 203, 79, 0.16);
+        color: var(--deck-lime);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 15px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .improve-card h3 {
+        margin: 0 0 10px;
+        color: var(--deck-white);
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .improve-card h3 code {
+        color: var(--deck-lime);
+        font-size: 0.9em;
+    }
+
+    .improve-card p {
+        margin: 0;
+        color: rgba(247, 251, 255, 0.76);
+        font-size: 22px;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 760px) {
+        .improve-copy {
+            top: 140px;
+            right: 32px;
+            left: 32px;
+        }
+
+        .improve-copy h2 {
+            margin-bottom: 28px;
+            font-size: 42px;
+        }
+
+        .improve-grid {
+            grid-template-columns: 1fr;
+        }
+
         .reflections-grid {
             grid-template-columns: 1fr;
         }
