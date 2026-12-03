@@ -62,14 +62,13 @@ body {
 .contour-art {
     position: absolute;
     z-index: 0;
-    top: -34px;
-    right: 0;
+    top: 0;
+    right: 5%;
     width: 55%;
-    height: 108%;
+    height: 100%;
     overflow: visible;
     opacity: 1;
     pointer-events: none;
-    animation: contour-drift 18s ease-in-out infinite alternate;
 }
 
 .orbit {
@@ -81,11 +80,13 @@ body {
 .orbit-outer {
     stroke: rgba(117, 203, 79, 0.34);
     stroke-dasharray: 4 11;
+    animation: orbit-flow-forward 16s linear infinite;
 }
 
 .orbit-middle {
     stroke: rgba(220, 229, 255, 0.22);
     stroke-dasharray: 3 10;
+    animation: orbit-flow-reverse 20s linear infinite;
 }
 
 .orbit-inner {
@@ -95,29 +96,22 @@ body {
 .orbiting-dot {
     transform-box: view-box;
     transform-origin: 107.9% 50%;
-    animation: orbit 14s linear infinite;
 }
 
-.orbiting-dot-forward {
-    animation: orbit 14s linear infinite;
+.orbiting-dot-outer {
+    animation: orbit-dot-clockwise 16s linear infinite;
 }
 
-.orbiting-dot-reverse {
-    transform-box: view-box;
-    transform-origin: 107.9% 50%;
-    animation: orbit-reverse 14s linear infinite;
+.orbiting-dot-middle {
+    animation: orbit-dot-counterclockwise 20s linear infinite;
 }
 
 .orbit-dot {
     fill: var(--deck-green);
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: marker-pulse 2.8s ease-in-out infinite alternate;
 }
 
 .orbit-dot-secondary {
-    fill: var(--deck-lime);
-    animation-duration: 3.4s;
+    fill: #aeb8c9;
 }
 
 .deck-logo {
@@ -491,35 +485,25 @@ body {
     line-height: 1.4;
 }
 
-@keyframes contour-drift {
-    from {
-        transform: translate3d(0, 0, 0);
-    }
-
+@keyframes orbit-flow-forward {
     to {
-        transform: translate3d(-12px, 8px, 0);
+        stroke-dashoffset: -3204.42px;
     }
 }
 
-@keyframes marker-pulse {
-    from {
-        opacity: 0.72;
-        transform: scale(0.9);
-    }
-
+@keyframes orbit-flow-reverse {
     to {
-        opacity: 1;
-        transform: scale(1.12);
+        stroke-dashoffset: 2356.19px;
     }
 }
 
-@keyframes orbit {
+@keyframes orbit-dot-clockwise {
     to {
         transform: rotate(360deg);
     }
 }
 
-@keyframes orbit-reverse {
+@keyframes orbit-dot-counterclockwise {
     to {
         transform: rotate(-360deg);
     }
@@ -560,10 +544,9 @@ body {
         transition-duration: 0.01ms !important;
     }
 
-    .contour-art,
+    .orbit-outer,
+    .orbit-middle,
     .orbiting-dot,
-    .orbiting-dot-reverse,
-    .orbit-dot,
     .cover-copy,
     .automation-copy {
         animation: none !important;

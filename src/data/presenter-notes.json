@@ -32,6 +32,21 @@
       "notes": ""
     },
     {
+      "id": "backend-pipeline",
+      "title": "Pipeline",
+      "notes": "Two GitHub Actions workflows take code from commit to deployment. CI runs on every pull request to main and every push to main. It builds, lints and tests against a Postgres 17 container, then builds the backend image tagged with the commit SHA and the frontend image from the latest main of the frontend repo. Trivy scans run on main, or on PRs with the trivycheck label, and only report. Terraform checks formatting and validity, then plans dev using both image SHAs and saves the plan. On main, the images are pushed to ACR and the saved plan is applied to dev. Dev has no approval step: merging to main is the approval. Prod is handled by promote-prod.yml. It runs automatically when CI succeeds on main, or when someone adds the deploy-prod label to a PR. Labelling an older PR rolls back. The prod job runs in a GitHub environment with required reviewers. Azure access uses OIDC, so there are no stored passwords, only client, tenant and subscription IDs. The apps pull images from ACR and read Key Vault through a user-assigned managed identity."
+    },
+    {
+      "id": "backend-infrastructure",
+      "title": "Infrastructure",
+      "notes": "Infrastructure is all Terraform, in one codebase with five reusable modules. Each app has its own resource group. Key Vault holds the app secrets, and a user-assigned identity lets both apps pull images from ACR and read Key Vault. The Container Apps environment sends logs to a Log Analytics workspace with 30 days of retention. Each environment keeps its state in its own file in a storage account, and Terraform authenticates to it with Azure AD, so there are no storage keys. Dev and prod use the same code and differ only in their tfvars. Dev has a schedule, so both apps scale to zero outside 08:00 to 19:00 on weekdays, London time, to save cost. Prod has no schedule, so it stays on. The backend is internal only. The frontend is the only public endpoint, and it calls the backend over the private network. The biggest risk is the database. Postgres runs as a sidecar on an EmptyDir volume, so its data is wiped on every new revision, every container restart, and every night in dev. The migrations and seeding hide this, which makes it easy to miss. The fix is a managed database, such as Azure Database for PostgreSQL Flexible Server."
+    },
+    {
+      "id": "observability-slide",
+      "title": "Observability",
+      "notes": "Observability is basic. We have central logs and health probes, but no structured logging, metrics alerts, tracing or alerting. Logs: each Container Apps environment sends app and platform output to a Log Analytics workspace with 30 days of retention. You can search it with KQL or stream it live. The app uses plain console calls with no logging library, and only logs key events: startup, database retries, seeding, unhandled errors and order worker failures. Health: /health is used by the startup, liveness and readiness probes, so a hung container is restarted and gets no traffic until it's ready. But /health doesn't check the database. Metrics: Azure collects platform metrics for the apps automatically, such as CPU, memory, requests, replicas and restarts. Nothing alerts on them. Tracing: there is no Application Insights and no OpenTelemetry, so we can't follow a request through the app or see its database calls. Alerting: there are no alerts or action groups, so nobody is told about failed deployments, crash loops or 5xx errors. Next steps, in order of value: add Azure Monitor alerts with an action group in Terraform, add structured request logging with a request ID that the frontend passes to the backend, make the health check cover the database, and add Application Insights with OpenTelemetry."
+    },
+    {
       "id": "team-challenges",
       "title": "Challenges we faced",
       "notes": "Sometimes, we weren’t all getting the same updates, and it wasn’t clear who was doing what or what came next. When something didn’t make sense, we didn’t always ask about it straight away. So next time, we can keep each other in the loop, agree on clear next steps, and speak up when we’re unsure."
