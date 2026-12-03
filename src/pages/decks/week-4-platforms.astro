@@ -1,6 +1,21 @@
 ---
 import DeckLayout from "../../layouts/DeckLayout.astro";
 import DeckSlide from "../../components/DeckSlide.astro";
+import presenterNotes from "../../data/presenter-notes.json";
+
+const notesById = Object.fromEntries(
+    presenterNotes.slides.map((slide) => [slide.id, slide.notes]),
+);
+
+const overviewTopics = [
+    { title: "Introduction", description: "Team and project goal" },
+    { title: "High-level design", description: "How the parts connect" },
+    { title: "Pipeline", description: "Commit to deployment" },
+    { title: "Infrastructure", description: "Terraform and environments" },
+    { title: "Observability", description: "Monitoring and alerts" },
+    { title: "Live demo", description: "App and pipeline walkthrough" },
+    { title: "Reflections", description: "Challenges and next steps" },
+];
 
 const gaugeColors = [
     "#ed5a5a",
@@ -58,27 +73,15 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                 <h2>What we'll cover</h2>
             </div>
             <div class="overview-topics">
-                <article class="overview-topic">
-                    <span class="overview-number">01</span>
-                    <div class="overview-topic-copy">
-                        <h3>Topic title</h3>
-                        <p>Add a short description</p>
-                    </div>
-                </article>
-                <article class="overview-topic">
-                    <span class="overview-number">02</span>
-                    <div class="overview-topic-copy">
-                        <h3>Topic title</h3>
-                        <p>Add a short description</p>
-                    </div>
-                </article>
-                <article class="overview-topic">
-                    <span class="overview-number">03</span>
-                    <div class="overview-topic-copy">
-                        <h3>Topic title</h3>
-                        <p>Add a short description</p>
-                    </div>
-                </article>
+                {overviewTopics.map((topic, index) => (
+                    <article class="overview-topic">
+                        <span class="overview-number">{String(index + 1).padStart(2, "0")}</span>
+                        <div class="overview-topic-copy">
+                            <h3>{topic.title}</h3>
+                            <p>{topic.description}</p>
+                        </div>
+                    </article>
+                ))}
             </div>
         </div>
     </DeckSlide>
@@ -189,6 +192,104 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
+    <DeckSlide class="pipeline-slide week4-pipeline" notes={notesById["backend-pipeline"]}>
+        <div class="pipeline-copy">
+            <p class="pipeline-eyebrow">Pipeline</p>
+            <h2>Commit to production</h2>
+            <ol class="pipeline-steps">
+                <li class="fragment fade-up" data-fragment-index="0">
+                    <span class="step-number">01</span>
+                    <h3>Test</h3>
+                    <p>Build, lint, test</p>
+                </li>
+                <li class="fragment fade-up" data-fragment-index="1">
+                    <span class="step-number">02</span>
+                    <h3>Images</h3>
+                    <p>Tagged with commit SHA</p>
+                </li>
+                <li class="fragment fade-up" data-fragment-index="2">
+                    <span class="step-number">03</span>
+                    <h3>Plan</h3>
+                    <p>Terraform plan saved</p>
+                </li>
+                <li class="fragment fade-up" data-fragment-index="3">
+                    <span class="step-number">04</span>
+                    <h3>Push</h3>
+                    <p>Images to ACR</p>
+                </li>
+                <li class="fragment fade-up" data-fragment-index="4">
+                    <span class="step-number">05</span>
+                    <h3>Deploy dev</h3>
+                    <p>Merge to main</p>
+                </li>
+            </ol>
+            <div class="week4-pipeline-footer fragment fade-up" data-fragment-index="5">
+                <p><span>Prod</span> CI success or deploy-prod label, reviewer approval</p>
+                <p><span>Azure</span> OIDC, no stored passwords</p>
+            </div>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="infra-slide light-slide" notes={notesById["backend-infrastructure"]}>
+        <div class="infra-copy">
+            <p class="infra-eyebrow">Infrastructure</p>
+            <h2>One Terraform codebase, two environments</h2>
+            <div class="infra-cards">
+                <article class="infra-card fragment fade-up" data-fragment-index="0">
+                    <span class="infra-number">01</span>
+                    <h3>Managed</h3>
+                    <p>Resource groups, Key Vault, identity and Container Apps</p>
+                </article>
+                <article class="infra-card fragment fade-up" data-fragment-index="1">
+                    <span class="infra-number">02</span>
+                    <h3>State</h3>
+                    <p>One remote file per environment, Azure AD auth, no storage keys</p>
+                </article>
+                <article class="infra-card fragment fade-up" data-fragment-index="2">
+                    <span class="infra-number">03</span>
+                    <h3>Dev vs prod</h3>
+                    <p>Same code, different tfvars. Dev scales to zero outside 08:00–19:00 weekdays</p>
+                </article>
+            </div>
+            <p class="infra-risk fragment fade-up" data-fragment-index="3"><span>Known gap</span> Postgres runs as a sidecar on EmptyDir, so data resets on restart</p>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="observability-slide" notes={notesById["observability-slide"]}>
+        <div class="obs-copy">
+            <p class="obs-eyebrow">Observability</p>
+            <h2>Logs are there. Alerts aren't.</h2>
+            <ul class="obs-board">
+                <li class="obs-tile obs-have fragment fade-up" data-fragment-index="0">
+                    <span class="obs-status">Have</span>
+                    <h3>Logs</h3>
+                    <p>Log Analytics, 30 days</p>
+                </li>
+                <li class="obs-tile obs-partial fragment fade-up" data-fragment-index="1">
+                    <span class="obs-status">Partial</span>
+                    <h3>Health</h3>
+                    <p>/health probes, not the database</p>
+                </li>
+                <li class="obs-tile obs-partial fragment fade-up" data-fragment-index="2">
+                    <span class="obs-status">Partial</span>
+                    <h3>Metrics</h3>
+                    <p>Collected, not watched</p>
+                </li>
+                <li class="obs-tile obs-missing fragment fade-up" data-fragment-index="3">
+                    <span class="obs-status">Missing</span>
+                    <h3>Tracing</h3>
+                    <p>No Application Insights</p>
+                </li>
+                <li class="obs-tile obs-missing fragment fade-up" data-fragment-index="4">
+                    <span class="obs-status">Missing</span>
+                    <h3>Alerts</h3>
+                    <p>Nobody is notified</p>
+                </li>
+            </ul>
+            <p class="obs-next fragment fade-up" data-fragment-index="5"><span>Next</span> Alerts, request logs, database health</p>
+        </div>
+    </DeckSlide>
+
     <DeckSlide class="achievometer-slide">
         <div class="achievometer-copy">
             <p class="automation-eyebrow">Team progress</p>
@@ -263,16 +364,262 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         font-weight: 600;
     }
 
+    :global(.week4-pipeline) .pipeline-copy {
+        top: 150px;
+        right: 130px;
+        left: 130px;
+        width: auto;
+    }
+
+    :global(.week4-pipeline) .pipeline-copy h2 {
+        font-size: 60px;
+    }
+
+    :global(.week4-pipeline) .pipeline-steps {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 56px;
+    }
+
+    :global(.week4-pipeline) .pipeline-steps::before {
+        right: 10%;
+        left: 10%;
+    }
+
+    :global(.week4-pipeline) .pipeline-steps h3 {
+        font-size: 26px;
+    }
+
+    :global(.week4-pipeline) .pipeline-steps p {
+        font-size: 18px;
+    }
+
+    :global(.week4-pipeline-footer) {
+        display: grid;
+        gap: 14px;
+        margin-top: 56px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(117, 203, 79, 0.4);
+    }
+
+    :global(.week4-pipeline-footer) p {
+        margin: 0;
+        color: rgba(247, 251, 255, 0.82);
+        font-size: 20px;
+    }
+
+    :global(.week4-pipeline-footer) span {
+        display: inline-block;
+        min-width: 60px;
+        margin-right: 14px;
+        color: var(--deck-green);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 16px;
+        text-transform: uppercase;
+    }
+
+    .infra-copy {
+        position: absolute;
+        top: 150px;
+        right: 130px;
+        bottom: 90px;
+        left: 130px;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .infra-eyebrow {
+        margin: 0 0 18px;
+        color: #466f36;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .infra-copy h2 {
+        margin: 0;
+        max-width: 1000px;
+        color: var(--deck-blue);
+        font-size: 60px;
+        line-height: 1.1;
+    }
+
+    .infra-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+        margin-top: 56px;
+    }
+
+    .infra-card {
+        padding: 32px 30px;
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow: 0 18px 40px rgba(31, 60, 118, 0.1);
+        border-top: 6px solid var(--deck-green);
+    }
+
+    .infra-number {
+        display: block;
+        margin-bottom: 18px;
+        color: var(--deck-green);
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .infra-card h3 {
+        margin: 0 0 12px;
+        color: var(--deck-blue);
+        font-size: 30px;
+        line-height: 1.15;
+    }
+
+    .infra-card p {
+        margin: 0;
+        color: #53628b;
+        font-size: 22px;
+        line-height: 1.35;
+    }
+
+    .infra-risk {
+        margin: auto 0 0;
+        padding-top: 22px;
+        border-top: 1px solid rgba(96, 173, 67, 0.5);
+        color: #53628b;
+        font-size: 22px;
+    }
+
+    .infra-risk span {
+        display: inline-block;
+        min-width: 150px;
+        color: var(--deck-blue);
+        font-weight: 700;
+    }
+
+    .obs-copy {
+        position: absolute;
+        top: 150px;
+        right: 130px;
+        bottom: 90px;
+        left: 130px;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .obs-eyebrow {
+        margin: 0 0 18px;
+        color: var(--deck-lime);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .obs-copy h2 {
+        margin: 0;
+        max-width: 1100px;
+        color: var(--deck-white);
+        font-size: 60px;
+        line-height: 1.1;
+    }
+
+    .obs-board {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 20px;
+        margin: 56px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .obs-tile {
+        display: flex;
+        flex-direction: column;
+        padding: 28px 24px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 18px 40px rgba(8, 15, 48, 0.25);
+    }
+
+    .obs-status {
+        align-self: flex-start;
+        margin-bottom: 22px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        color: #0f1d4a;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .obs-have {
+        border-top: 6px solid var(--deck-green);
+    }
+
+    .obs-have .obs-status {
+        background: var(--deck-green);
+    }
+
+    .obs-partial {
+        border-top: 6px solid #f5b544;
+    }
+
+    .obs-partial .obs-status {
+        background: #f5b544;
+    }
+
+    .obs-missing {
+        border-top: 6px solid #ff7b7b;
+    }
+
+    .obs-missing .obs-status {
+        background: #ff7b7b;
+    }
+
+    .obs-tile h3 {
+        margin: 0 0 10px;
+        color: var(--deck-white);
+        font-size: 30px;
+        line-height: 1.15;
+    }
+
+    .obs-tile p {
+        margin: 0;
+        color: rgba(247, 251, 255, 0.78);
+        font-size: 20px;
+        line-height: 1.35;
+    }
+
+    .obs-next {
+        margin: auto 0 0;
+        padding-top: 22px;
+        border-top: 1px solid rgba(183, 217, 74, 0.5);
+        color: rgba(247, 251, 255, 0.9);
+        font-size: 22px;
+    }
+
+    .obs-next span {
+        display: inline-block;
+        min-width: 150px;
+        color: var(--deck-lime);
+        font-weight: 700;
+    }
+
     .overview-copy {
         position: absolute;
-        top: 140px;
-        right: 145px;
-        bottom: 120px;
-        left: 145px;
+        top: 100px;
+        right: 90px;
+        bottom: 80px;
+        left: 170px;
         z-index: 2;
         display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-        gap: 90px;
+        grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+        gap: 70px;
         align-items: center;
     }
 
@@ -310,9 +657,9 @@ const gaugeSegments = gaugeColors.map((color, index) => {
 
     .overview-topics::before {
         position: absolute;
-        top: 72px;
-        bottom: 72px;
-        left: 29px;
+        top: 50px;
+        bottom: 50px;
+        left: 22px;
         width: 2px;
         background: rgba(96, 173, 67, 0.42);
         content: '';
@@ -321,40 +668,40 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     .overview-topic {
         position: relative;
         display: grid;
-        min-height: 160px;
-        grid-template-columns: 60px minmax(0, 1fr);
-        gap: 24px;
+        min-height: 100px;
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 22px;
         align-items: center;
-        padding: 20px 0;
+        padding: 10px 0;
         border-bottom: 1px solid rgba(44, 62, 137, 0.16);
     }
 
     .overview-number {
         z-index: 1;
         display: grid;
-        width: 60px;
-        height: 60px;
+        width: 44px;
+        height: 44px;
         place-items: center;
         border: 1px solid rgba(96, 173, 67, 0.6);
         border-radius: 50%;
         background: #edf5e9;
         color: var(--deck-blue);
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 20px;
+        font-size: 16px;
     }
 
     .overview-topic h3 {
-        margin: 0 0 8px;
+        margin: 0 0 4px;
         color: var(--deck-blue);
-        font-size: 32px;
+        font-size: 26px;
         line-height: 1.15;
     }
 
     .overview-topic p {
         margin: 0;
         color: #53628b;
-        font-size: 22px;
-        line-height: 1.4;
+        font-size: 19px;
+        line-height: 1.35;
     }
 
     .architecture-copy {
@@ -789,9 +1136,9 @@ const gaugeSegments = gaugeColors.map((color, index) => {
 
     @media (max-width: 760px) {
         .overview-copy {
-            top: 110px;
+            top: 90px;
             right: 52px;
-            bottom: 80px;
+            bottom: 60px;
             left: 52px;
             gap: 28px;
         }
@@ -805,13 +1152,13 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         }
 
         .overview-topics::before {
-            top: 61px;
-            bottom: 61px;
+            top: 50px;
+            bottom: 50px;
             left: 22px;
         }
 
         .overview-topic {
-            min-height: 130px;
+            min-height: 100px;
             grid-template-columns: 44px minmax(0, 1fr);
             gap: 14px;
         }
@@ -828,6 +1175,110 @@ const gaugeSegments = gaugeColors.map((color, index) => {
 
         .overview-topic p {
             font-size: 17px;
+        }
+
+        .infra-copy {
+            top: 110px;
+            right: 52px;
+            bottom: 60px;
+            left: 52px;
+        }
+
+        .infra-copy h2 {
+            font-size: 44px;
+        }
+
+        .infra-cards {
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 36px;
+        }
+
+        .infra-card {
+            padding: 22px 24px;
+        }
+
+        .infra-card h3 {
+            font-size: 24px;
+        }
+
+        .infra-card p,
+        .infra-risk {
+            font-size: 18px;
+        }
+
+        .obs-copy {
+            top: 110px;
+            right: 52px;
+            bottom: 60px;
+            left: 52px;
+        }
+
+        .obs-copy h2 {
+            font-size: 44px;
+        }
+
+        .obs-board {
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .obs-tile {
+            padding: 16px 20px;
+        }
+
+        .obs-status {
+            margin-bottom: 10px;
+        }
+
+        .obs-tile h3 {
+            font-size: 24px;
+        }
+
+        .obs-tile p,
+        .obs-next {
+            font-size: 18px;
+        }
+
+        :global(.week4-pipeline) .pipeline-copy {
+            top: 110px;
+            right: 52px;
+            left: 52px;
+        }
+
+        :global(.week4-pipeline) .pipeline-steps {
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-top: 32px;
+        }
+
+        :global(.week4-pipeline) .pipeline-steps::before {
+            display: none;
+        }
+
+        :global(.week4-pipeline) .pipeline-steps li {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            column-gap: 16px;
+            align-items: center;
+        }
+
+        :global(.week4-pipeline) .step-number {
+            width: 56px;
+            height: 56px;
+        }
+
+        :global(.week4-pipeline) .pipeline-steps h3 {
+            margin: 0;
+        }
+
+        :global(.week4-pipeline) .pipeline-steps p {
+            grid-column: 2;
+        }
+
+        :global(.week4-pipeline-footer) {
+            margin-top: 32px;
         }
 
         .achievometer-copy {
