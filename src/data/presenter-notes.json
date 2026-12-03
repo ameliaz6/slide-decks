@@ -57,6 +57,11 @@
       "notes": ""
     },
     {
+      "id": "trivy-security-check",
+      "title": "Trivy security check",
+      "notes": ""
+    },
+    {
       "id": "reflections-proud",
       "title": "What we're proud of",
       "notes": ""

@@ -320,6 +320,33 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </video>
     </DeckSlide>
 
+    <DeckSlide class="trivy-slide" notes={notesById["trivy-security-check"]}>
+        <div class="trivy-copy">
+            <p class="trivy-eyebrow">Security check</p>
+            <h2>Trivy scans our container images</h2>
+            <ol class="trivy-flow">
+                <li class="trivy-step fragment fade-up" data-fragment-index="0">
+                    <span class="trivy-tag">Trigger</span>
+                    <h3>When it runs</h3>
+                    <p>Every push to main, or a PR labelled <code>trivycheck</code></p>
+                </li>
+                <li class="trivy-step fragment fade-up" data-fragment-index="1">
+                    <span class="trivy-tag">Scan</span>
+                    <h3>What it checks</h3>
+                    <p>The backend and frontend images built by CI</p>
+                </li>
+                <li class="trivy-step fragment fade-up" data-fragment-index="2">
+                    <span class="trivy-tag">Report</span>
+                    <h3>What happens next</h3>
+                    <p>Findings are reported, and the build carries on</p>
+                </li>
+            </ol>
+            <p class="trivy-note fragment fade-up" data-fragment-index="3">
+                <span>Report-only</span> Vulnerabilities are visible, but they never fail the build
+            </p>
+        </div>
+    </DeckSlide>
+
     <DeckSlide class="demo-intro-slide" notes={notesById["reflections-proud"]}>
         <div class="demo-intro-copy">
             <p class="demo-intro-eyebrow">Reflections</p>
@@ -1594,6 +1621,153 @@ const gaugeSegments = gaugeColors.map((color, index) => {
 
     :global(.demo-slide .deck-logo) {
         display: none;
+    }
+
+    .trivy-copy {
+        position: absolute;
+        top: 150px;
+        right: 130px;
+        bottom: 90px;
+        left: 130px;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .trivy-eyebrow {
+        margin: 0 0 18px;
+        color: var(--deck-lime);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .trivy-copy h2 {
+        margin: 0;
+        color: var(--deck-white);
+        font-size: 60px;
+        line-height: 1.1;
+    }
+
+    .trivy-flow {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 64px;
+        margin: 64px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .trivy-step {
+        position: relative;
+        padding: 28px 28px 32px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-top: 5px solid var(--deck-green);
+        border-radius: 18px;
+        background: var(--deck-blue-deep);
+        box-shadow: 0 18px 40px rgba(8, 15, 48, 0.25);
+    }
+
+    .trivy-step:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        top: 50%;
+        right: -48px;
+        color: var(--deck-lime);
+        font-size: 34px;
+        font-weight: 700;
+        transform: translateY(-50%);
+    }
+
+    .trivy-tag {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--deck-green);
+        color: #0f1d4a;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .trivy-step h3 {
+        margin: 0 0 10px;
+        color: var(--deck-white);
+        font-size: 30px;
+        line-height: 1.15;
+    }
+
+    .trivy-step p {
+        margin: 0;
+        color: rgba(247, 251, 255, 0.78);
+        font-size: 22px;
+        line-height: 1.35;
+    }
+
+    .trivy-step code {
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: rgba(183, 217, 74, 0.16);
+        color: var(--deck-lime);
+        font-size: 0.9em;
+    }
+
+    .trivy-note {
+        margin: auto 0 0;
+        padding-top: 22px;
+        border-top: 1px solid rgba(183, 217, 74, 0.45);
+        color: rgba(247, 251, 255, 0.82);
+        font-size: 22px;
+    }
+
+    .trivy-note span {
+        display: inline-block;
+        min-width: 170px;
+        color: var(--deck-lime);
+        font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+        .trivy-copy {
+            top: 110px;
+            right: 52px;
+            bottom: 60px;
+            left: 52px;
+        }
+
+        .trivy-copy h2 {
+            font-size: 44px;
+        }
+
+        .trivy-flow {
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .trivy-step {
+            padding: 18px 22px;
+        }
+
+        .trivy-step:not(:last-child)::after {
+            display: none;
+        }
+
+        .trivy-tag {
+            margin-bottom: 10px;
+        }
+
+        .trivy-step h3 {
+            font-size: 24px;
+        }
+
+        .trivy-step p,
+        .trivy-note {
+            font-size: 18px;
+        }
     }
 
     .reflections-grid {
