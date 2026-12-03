@@ -13,9 +13,11 @@ const overviewTopics = [
     { title: "Pipeline", description: "Commit to deployment" },
     { title: "Infrastructure", description: "Terraform and environments" },
     { title: "Observability", description: "Monitoring and alerts" },
-    { title: "Live demo", description: "App and pipeline walkthrough" },
+    { title: "Video demo", description: "Recorded app walkthrough" },
     { title: "Reflections", description: "Challenges and next steps" },
 ];
+
+const proudFeatures = [1, 2, 3, 4];
 
 const gaugeColors = [
     "#ed5a5a",
@@ -304,6 +306,38 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                     </article>
                 </li>
             </ul>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="demo-slide" notes={notesById["video-demo"]}>
+        <h2 class="demo-title">App walkthrough</h2>
+        <video class="demo-video" controls preload="metadata" playsinline>
+            <source src="/videos/week-4-demo.mov" type="video/mp4" />
+            <source src="/videos/week-4-demo.mov" type="video/quicktime" />
+        </video>
+    </DeckSlide>
+
+    {proudFeatures.map((feature) => (
+    <DeckSlide class="reflections-slide" notes={notesById[`reflections-feature-${feature}`]}>
+        <div class="reflections-grid reflections-single">
+            <section class="reflections-column">
+                <h2>Feature {feature}</h2>
+            </section>
+        </div>
+    </DeckSlide>
+    ))}
+
+    <DeckSlide class="reflections-slide" notes={notesById["reflections-improve"]}>
+        <div class="reflections-grid reflections-single">
+            <section class="reflections-column">
+                <h2>Things to improve</h2>
+                <ul>
+                    <li>Database resets on every deploy and restart, since it's an EmptyDir sidecar</li>
+                    <li>No alerts, so failed deploys and 5xx errors go unnoticed</li>
+                    <li>No request logs or request IDs to trace a call</li>
+                    <li>/health passes even when the database is down</li>
+                </ul>
+            </section>
         </div>
     </DeckSlide>
 
@@ -1339,4 +1373,65 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             width: 100%;
         }
     }
+    .demo-title {
+        margin: 5.5rem auto 0;
+        max-width: 1200px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        text-align: center;
+        color: var(--deck-white);
+    }
+
+    .reflections-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 5vw, 5rem);
+        width: min(100%, 1100px);
+        margin: 8.5rem auto 0;
+        text-align: left;
+    }
+
+    .reflections-column h2 {
+        margin: 0 0 1.5rem;
+        font-size: 1.75rem;
+        color: var(--deck-white);
+    }
+
+    .reflections-column ul {
+        display: grid;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .reflections-single {
+        grid-template-columns: 1fr;
+        margin-top: 8.5rem;
+    }
+
+    .reflections-column li {
+        padding-left: 1.25rem;
+        border-left: 3px solid var(--deck-green);
+        font-size: 1.1rem;
+        line-height: 1.45;
+    }
+
+    @media (max-width: 760px) {
+        .reflections-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .demo-video {
+        display: block;
+        width: auto;
+        max-width: min(100%, 1200px);
+        max-height: 68vh;
+        margin: 1rem auto 0;
+        border-radius: 12px;
+        background: #000;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
 </style>
