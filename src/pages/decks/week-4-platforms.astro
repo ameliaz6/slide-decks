@@ -13,9 +13,11 @@ const overviewTopics = [
     { title: "Pipeline", description: "Commit to deployment" },
     { title: "Infrastructure", description: "Terraform and environments" },
     { title: "Observability", description: "Monitoring and alerts" },
-    { title: "Live demo", description: "App and pipeline walkthrough" },
+    { title: "Video demo", description: "Recorded app walkthrough" },
     { title: "Reflections", description: "Challenges and next steps" },
 ];
+
+const proudFeatures = [1, 2, 3, 4];
 
 const gaugeColors = [
     "#ed5a5a",
@@ -258,35 +260,84 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     <DeckSlide class="observability-slide" notes={notesById["observability-slide"]}>
         <div class="obs-copy">
             <p class="obs-eyebrow">Observability</p>
-            <h2>Logs are there. Alerts aren't.</h2>
-            <ul class="obs-board">
-                <li class="obs-tile obs-have fragment fade-up" data-fragment-index="0">
-                    <span class="obs-status">Have</span>
-                    <h3>Logs</h3>
-                    <p>Log Analytics, 30 days</p>
+            <h2>What we've set up</h2>
+            <ul class="obs-hub">
+                <svg class="obs-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="fragment" data-fragment-index="0" x1="50" y1="10" x2="14" y2="50" />
+                    <line class="fragment" data-fragment-index="1" x1="50" y1="10" x2="86" y2="50" />
+                    <line class="fragment" data-fragment-index="2" x1="50" y1="10" x2="28" y2="86" />
+                    <line class="fragment" data-fragment-index="3" x1="50" y1="10" x2="72" y2="86" />
+                    <line class="fragment" data-fragment-index="4" x1="50" y1="10" x2="50" y2="86" />
+                </svg>
+                <li class="obs-core"><span>Container Apps</span></li>
+                <li class="obs-spoke obs-spoke-logs">
+                    <article class="obs-card fragment fade-up" data-fragment-index="0">
+                        <span class="obs-status">Log Analytics</span>
+                        <h3>Logs</h3>
+                        <p>30 days of retention</p>
+                    </article>
                 </li>
-                <li class="obs-tile obs-partial fragment fade-up" data-fragment-index="1">
-                    <span class="obs-status">Partial</span>
-                    <h3>Health</h3>
-                    <p>/health probes, not the database</p>
+                <li class="obs-spoke obs-spoke-health">
+                    <article class="obs-card fragment fade-up" data-fragment-index="1">
+                        <span class="obs-status">Container Apps</span>
+                        <h3>Health</h3>
+                        <p>/health for startup, liveness and readiness</p>
+                    </article>
                 </li>
-                <li class="obs-tile obs-partial fragment fade-up" data-fragment-index="2">
-                    <span class="obs-status">Partial</span>
-                    <h3>Metrics</h3>
-                    <p>Collected, not watched</p>
+                <li class="obs-spoke obs-spoke-metrics">
+                    <article class="obs-card fragment fade-up" data-fragment-index="2">
+                        <span class="obs-status">Azure Monitor</span>
+                        <h3>Metrics</h3>
+                        <p>CPU, memory and request counts</p>
+                    </article>
                 </li>
-                <li class="obs-tile obs-missing fragment fade-up" data-fragment-index="3">
-                    <span class="obs-status">Missing</span>
-                    <h3>Tracing</h3>
-                    <p>No Application Insights</p>
+                <li class="obs-spoke obs-spoke-trace">
+                    <article class="obs-card fragment fade-up" data-fragment-index="3">
+                        <span class="obs-status">GitHub + ACR</span>
+                        <h3>Traceability</h3>
+                        <p>Every image tagged with its commit SHA</p>
+                    </article>
                 </li>
-                <li class="obs-tile obs-missing fragment fade-up" data-fragment-index="4">
-                    <span class="obs-status">Missing</span>
-                    <h3>Alerts</h3>
-                    <p>Nobody is notified</p>
+                <li class="obs-spoke obs-spoke-scan">
+                    <article class="obs-card fragment fade-up" data-fragment-index="4">
+                        <span class="obs-status">GitHub Actions</span>
+                        <h3>Scanning</h3>
+                        <p>Trivy scans on main builds</p>
+                    </article>
                 </li>
             </ul>
-            <p class="obs-next fragment fade-up" data-fragment-index="5"><span>Next</span> Alerts, request logs, database health</p>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="demo-slide" notes={notesById["video-demo"]}>
+        <h2 class="demo-title">App walkthrough</h2>
+        <video class="demo-video" controls preload="metadata" playsinline>
+            <source src="/videos/week-4-demo.mov" type="video/mp4" />
+            <source src="/videos/week-4-demo.mov" type="video/quicktime" />
+        </video>
+    </DeckSlide>
+
+    {proudFeatures.map((feature) => (
+    <DeckSlide class="reflections-slide" notes={notesById[`reflections-feature-${feature}`]}>
+        <div class="reflections-grid reflections-single">
+            <section class="reflections-column">
+                <h2>Feature {feature}</h2>
+            </section>
+        </div>
+    </DeckSlide>
+    ))}
+
+    <DeckSlide class="reflections-slide" notes={notesById["reflections-improve"]}>
+        <div class="reflections-grid reflections-single">
+            <section class="reflections-column">
+                <h2>Things to improve</h2>
+                <ul>
+                    <li>Database resets on every deploy and restart, since it's an EmptyDir sidecar</li>
+                    <li>No alerts, so failed deploys and 5xx errors go unnoticed</li>
+                    <li>No request logs or request IDs to trace a call</li>
+                    <li>/health passes even when the database is down</li>
+                </ul>
+            </section>
         </div>
     </DeckSlide>
 
@@ -560,22 +611,63 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         line-height: 1.1;
     }
 
-    .obs-board {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 20px;
-        margin: 56px 0 0;
+    .obs-hub {
+        position: relative;
+        flex: 1;
+        min-height: 460px;
+        margin: 28px 0 0;
         padding: 0;
         list-style: none;
     }
 
-    .obs-tile {
+    .obs-lines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .obs-lines line {
+        stroke: rgba(183, 217, 74, 0.6);
+        stroke-width: 2;
+        stroke-dasharray: 6 8;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .obs-core,
+    .obs-spoke {
+        position: absolute;
+        transform: translate(-50%, -50%);
+    }
+
+    .obs-core {
+        left: 50%;
+        top: 10%;
+        padding: 22px 26px;
+        border: 2px solid var(--deck-green);
+        border-radius: 18px;
+        background: var(--deck-blue-deep);
+        color: var(--deck-white);
+        font-size: 26px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .obs-spoke-logs { left: 14%; top: 50%; }
+    .obs-spoke-health { left: 86%; top: 50%; }
+    .obs-spoke-metrics { left: 28%; top: 86%; }
+    .obs-spoke-trace { left: 72%; top: 86%; }
+    .obs-spoke-scan { left: 50%; top: 86%; }
+
+    .obs-card {
         display: flex;
         flex-direction: column;
-        padding: 28px 24px;
-        border-radius: 18px;
+        width: 230px;
+        padding: 18px 20px;
+        border-radius: 16px;
         border: 1px solid rgba(255, 255, 255, 0.16);
-        background: rgba(255, 255, 255, 0.07);
+        border-top: 5px solid var(--deck-green);
+        background: var(--deck-blue-deep);
         box-shadow: 0 18px 40px rgba(8, 15, 48, 0.25);
     }
 
@@ -584,6 +676,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         margin-bottom: 22px;
         padding: 6px 14px;
         border-radius: 999px;
+        background: var(--deck-green);
         color: #0f1d4a;
         font-size: 16px;
         font-weight: 700;
@@ -591,57 +684,18 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         text-transform: uppercase;
     }
 
-    .obs-have {
-        border-top: 6px solid var(--deck-green);
-    }
-
-    .obs-have .obs-status {
-        background: var(--deck-green);
-    }
-
-    .obs-partial {
-        border-top: 6px solid #f5b544;
-    }
-
-    .obs-partial .obs-status {
-        background: #f5b544;
-    }
-
-    .obs-missing {
-        border-top: 6px solid #ff7b7b;
-    }
-
-    .obs-missing .obs-status {
-        background: #ff7b7b;
-    }
-
-    .obs-tile h3 {
-        margin: 0 0 10px;
+    .obs-card h3 {
+        margin: 0 0 8px;
         color: var(--deck-white);
-        font-size: 30px;
+        font-size: 26px;
         line-height: 1.15;
     }
 
-    .obs-tile p {
+    .obs-card p {
         margin: 0;
         color: rgba(247, 251, 255, 0.78);
-        font-size: 20px;
+        font-size: 17px;
         line-height: 1.35;
-    }
-
-    .obs-next {
-        margin: auto 0 0;
-        padding-top: 22px;
-        border-top: 1px solid rgba(183, 217, 74, 0.5);
-        color: rgba(247, 251, 255, 0.9);
-        font-size: 22px;
-    }
-
-    .obs-next span {
-        display: inline-block;
-        min-width: 150px;
-        color: var(--deck-lime);
-        font-weight: 700;
     }
 
     .overview-copy {
@@ -1338,13 +1392,32 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             font-size: 44px;
         }
 
-        .obs-board {
-            grid-template-columns: 1fr;
+        .obs-hub {
+            display: flex;
+            flex-direction: column;
             gap: 12px;
+            min-height: 0;
             margin-top: 32px;
         }
 
-        .obs-tile {
+        .obs-lines {
+            display: none;
+        }
+
+        .obs-core,
+        .obs-spoke {
+            position: static;
+            transform: none;
+        }
+
+        .obs-core {
+            order: -1;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .obs-card {
+            width: auto;
             padding: 16px 20px;
         }
 
@@ -1352,12 +1425,11 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             margin-bottom: 10px;
         }
 
-        .obs-tile h3 {
+        .obs-card h3 {
             font-size: 24px;
         }
 
-        .obs-tile p,
-        .obs-next {
+        .obs-card p {
             font-size: 18px;
         }
 
@@ -1420,4 +1492,65 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             width: 100%;
         }
     }
+    .demo-title {
+        margin: 5.5rem auto 0;
+        max-width: 1200px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        text-align: center;
+        color: var(--deck-white);
+    }
+
+    .reflections-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 5vw, 5rem);
+        width: min(100%, 1100px);
+        margin: 8.5rem auto 0;
+        text-align: left;
+    }
+
+    .reflections-column h2 {
+        margin: 0 0 1.5rem;
+        font-size: 1.75rem;
+        color: var(--deck-white);
+    }
+
+    .reflections-column ul {
+        display: grid;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .reflections-single {
+        grid-template-columns: 1fr;
+        margin-top: 8.5rem;
+    }
+
+    .reflections-column li {
+        padding-left: 1.25rem;
+        border-left: 3px solid var(--deck-green);
+        font-size: 1.1rem;
+        line-height: 1.45;
+    }
+
+    @media (max-width: 760px) {
+        .reflections-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .demo-video {
+        display: block;
+        width: auto;
+        max-width: min(100%, 1200px);
+        max-height: 68vh;
+        margin: 1rem auto 0;
+        border-radius: 12px;
+        background: #000;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
 </style>
