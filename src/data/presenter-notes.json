@@ -47,6 +47,11 @@
       "notes": "Here's what we have in place for observability. Logs: each Container Apps environment sends app and platform output to a Log Analytics workspace, with 30 days of retention. You can search it with KQL or stream it live, and it includes the API, the frontend and the Postgres sidecar. Health checks: the backend's /health endpoint drives the startup, liveness and readiness probes, so a container that hangs is restarted, and it gets no traffic until it's ready. Metrics: Azure collects the platform metrics for both apps automatically, including CPU, memory, request counts, replicas and restarts. Traceability: every image is tagged with its commit SHA, so any running revision maps back to the exact code that built it, and the GitHub Actions run logs record each deployment. Image scanning: Trivy scans the images on builds to main, and reports the results without failing the build."
     },
     {
+      "id": "cloud-demo-intro",
+      "title": "Cue Corner running in Azure",
+      "notes": ""
+    },
+    {
       "id": "video-demo",
       "title": "Video demo",
       "notes": ""
@@ -79,6 +84,11 @@
     {
       "id": "achievometer-teaser",
       "title": "The Achievometer is back",
+      "notes": ""
+    },
+    {
+      "id": "week4-thank-you",
+      "title": "Thank you",
       "notes": ""
     },
     {
