@@ -320,13 +320,6 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </video>
     </DeckSlide>
 
-    <DeckSlide class="demo-intro-slide" notes={notesById["reflections-proud"]}>
-        <div class="demo-intro-copy">
-            <p class="demo-intro-eyebrow">Reflections</p>
-            <h2>What we're<br /><span>proud of.</span></h2>
-        </div>
-    </DeckSlide>
-
     <DeckSlide class="trivy-slide" notes={notesById["trivy-security-check"]}>
         <div class="trivy-copy">
             <p class="trivy-eyebrow">Security check</p>
@@ -351,6 +344,13 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             <p class="trivy-note fragment fade-up" data-fragment-index="3">
                 <span>Report-only</span> Vulnerabilities are visible, but they never fail the build
             </p>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="demo-intro-slide" notes={notesById["reflections-proud"]}>
+        <div class="demo-intro-copy">
+            <p class="demo-intro-eyebrow">Reflections</p>
+            <h2>What we're<br /><span>proud of.</span></h2>
         </div>
     </DeckSlide>
 
