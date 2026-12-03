@@ -51,6 +51,145 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
+    <DeckSlide class="overview-slide light-slide">
+        <div class="overview-copy">
+            <div class="overview-intro">
+                <p class="automation-eyebrow">Week 4 | Platforms</p>
+                <h2>What we'll cover</h2>
+            </div>
+            <div class="overview-topics">
+                <article class="overview-topic">
+                    <span class="overview-number">01</span>
+                    <div class="overview-topic-copy">
+                        <h3>Topic title</h3>
+                        <p>Add a short description</p>
+                    </div>
+                </article>
+                <article class="overview-topic">
+                    <span class="overview-number">02</span>
+                    <div class="overview-topic-copy">
+                        <h3>Topic title</h3>
+                        <p>Add a short description</p>
+                    </div>
+                </article>
+                <article class="overview-topic">
+                    <span class="overview-number">03</span>
+                    <div class="overview-topic-copy">
+                        <h3>Topic title</h3>
+                        <p>Add a short description</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="architecture-slide light-slide">
+        <div class="architecture-copy">
+            <header class="architecture-heading">
+                <p class="architecture-eyebrow">Platform architecture</p>
+                <h2>High-level design</h2>
+            </header>
+
+            <section
+                class="architecture-registry"
+                aria-label="Container image registry"
+            >
+                <div class="architecture-registry-label">
+                    <span>Shared registry</span>
+                    <strong>ACR</strong>
+                </div>
+                <div class="architecture-images">
+                    <span>Frontend image</span>
+                    <span>Backend image</span>
+                </div>
+            </section>
+
+            <div class="architecture-environments">
+                <article class="architecture-environment production">
+                    <header class="architecture-environment-heading">
+                        <h3>Production</h3>
+                    </header>
+
+                    <div class="architecture-flow">
+                        <section class="architecture-cae">
+                            <div class="architecture-cae-heading">
+                                <span>Container Apps Environment</span>
+                                <strong>cae-prod</strong>
+                            </div>
+                            <div class="architecture-app-flow">
+                                <div class="architecture-app">
+                                    Frontend Container App
+                                </div>
+                                <span aria-hidden="true">↓</span>
+                                <div class="architecture-app">
+                                    Backend Container App
+                                </div>
+                            </div>
+                        </section>
+                        <span class="architecture-arrow" aria-hidden="true">
+                            →
+                        </span>
+                        <div class="architecture-database">
+                            <strong>Prod DB</strong>
+                        </div>
+                    </div>
+
+                    <div class="architecture-resources">
+                        <div class="architecture-resource">
+                            <span>STATE STORAGE</span>
+                            <strong>Container: tfstate</strong>
+                            <small>File: prod.tfstate</small>
+                        </div>
+                        <div class="architecture-resource architecture-key-vault">
+                            <strong>Prod Key Vault</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="architecture-environment development">
+                    <header class="architecture-environment-heading">
+                        <h3>Development</h3>
+                    </header>
+
+                    <div class="architecture-flow">
+                        <section class="architecture-cae">
+                            <div class="architecture-cae-heading">
+                                <span>Container Apps Environment</span>
+                                <strong>cae-dev</strong>
+                            </div>
+                            <div class="architecture-app-flow">
+                                <div class="architecture-app">
+                                    Frontend Container App
+                                </div>
+                                <span aria-hidden="true">↓</span>
+                                <div class="architecture-app">
+                                    Backend Container App
+                                </div>
+                            </div>
+                        </section>
+                        <span class="architecture-arrow" aria-hidden="true">
+                            →
+                        </span>
+                        <div class="architecture-database">
+                            <strong>Dev DB</strong>
+                        </div>
+                    </div>
+
+                    <div class="architecture-resources">
+                        <div class="architecture-resource">
+                            <span>STATE STORAGE</span>
+                            <strong>Container: tfstate</strong>
+                            <small>File: dev.tfstate</small>
+                        </div>
+                        <div class="architecture-resource architecture-key-vault">
+                            <strong>Dev Key Vault</strong>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </DeckSlide>
+
     <DeckSlide class="achievometer-slide">
         <div class="achievometer-copy">
             <p class="automation-eyebrow">Team progress</p>
@@ -123,6 +262,326 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     .week4-byline span {
         color: var(--deck-lime);
         font-weight: 600;
+    }
+
+    .overview-copy {
+        position: absolute;
+        top: 140px;
+        right: 145px;
+        bottom: 120px;
+        left: 145px;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 90px;
+        align-items: center;
+    }
+
+    .overview-copy .automation-eyebrow {
+        margin-bottom: 24px;
+        color: #466f36;
+    }
+
+    .overview-copy .automation-eyebrow::before {
+        background: #466f36;
+    }
+
+    .overview-copy h2 {
+        max-width: 520px;
+        margin: 0;
+        color: var(--deck-blue);
+        font-size: 68px;
+        line-height: 1.08;
+    }
+
+    .overview-copy h2::after {
+        display: block;
+        width: 76px;
+        height: 6px;
+        margin-top: 24px;
+        border-radius: 3px;
+        background: var(--deck-green);
+        content: '';
+    }
+
+    .overview-topics {
+        position: relative;
+        display: grid;
+    }
+
+    .overview-topics::before {
+        position: absolute;
+        top: 72px;
+        bottom: 72px;
+        left: 29px;
+        width: 2px;
+        background: rgba(96, 173, 67, 0.42);
+        content: '';
+    }
+
+    .overview-topic {
+        position: relative;
+        display: grid;
+        min-height: 160px;
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 24px;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(44, 62, 137, 0.16);
+    }
+
+    .overview-number {
+        z-index: 1;
+        display: grid;
+        width: 60px;
+        height: 60px;
+        place-items: center;
+        border: 1px solid rgba(96, 173, 67, 0.6);
+        border-radius: 50%;
+        background: #edf5e9;
+        color: var(--deck-blue);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 20px;
+    }
+
+    .overview-topic h3 {
+        margin: 0 0 8px;
+        color: var(--deck-blue);
+        font-size: 32px;
+        line-height: 1.15;
+    }
+
+    .overview-topic p {
+        margin: 0;
+        color: #53628b;
+        font-size: 22px;
+        line-height: 1.4;
+    }
+
+    .architecture-copy {
+        position: absolute;
+        top: 118px;
+        right: 110px;
+        bottom: 56px;
+        left: 110px;
+        z-index: 2;
+        display: grid;
+        grid-template-rows: auto 96px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .architecture-heading {
+        align-self: end;
+    }
+
+    .architecture-eyebrow {
+        margin: 0 0 10px;
+        color: #466f36;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 16px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .architecture-heading h2 {
+        margin: 0;
+        color: var(--deck-blue);
+        font-size: 48px;
+        line-height: 1.1;
+    }
+
+    .architecture-registry {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 64px;
+        padding: 16px 24px;
+        border: 1px solid #d5deef;
+        border-left: 5px solid var(--deck-green);
+        background: #f7f9fd;
+    }
+
+    .architecture-registry-label {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        color: #53628b;
+        font-size: 16px;
+    }
+
+    .architecture-registry-label strong {
+        color: var(--deck-blue);
+        font-size: 24px;
+    }
+
+    .architecture-images {
+        display: flex;
+        gap: 12px;
+    }
+
+    .architecture-images span {
+        padding: 12px 18px;
+        border: 1px solid #d5deef;
+        background: #ffffff;
+        color: var(--deck-blue);
+        font-size: 19px;
+        font-weight: 600;
+    }
+
+    .architecture-environments {
+        display: grid;
+        min-height: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .architecture-environment {
+        display: grid;
+        min-height: 0;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid;
+    }
+
+    .architecture-environment.production {
+        border-color: #ccd7ed;
+        border-top: 4px solid var(--deck-blue);
+        background: #f1f5fc;
+    }
+
+    .architecture-environment.development {
+        border-color: #d3e2cc;
+        border-top: 4px solid #75a94f;
+        background: #f3f8f0;
+    }
+
+    .architecture-environment-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .architecture-environment-heading h3 {
+        margin: 0;
+        color: var(--deck-blue);
+        font-size: 26px;
+    }
+
+    .architecture-cae-heading span,
+    .architecture-resource > span {
+        color: #53628b;
+        font-family: var(--deck-font);
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .architecture-flow {
+        display: grid;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) 36px minmax(120px, 0.45fr);
+        gap: 8px;
+        align-items: center;
+    }
+
+    .architecture-cae {
+        padding: 16px;
+        border: 1px solid #cbd5e7;
+        background: #ffffff;
+    }
+
+    .architecture-cae-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e1e6f0;
+    }
+
+    .architecture-cae-heading strong {
+        color: var(--deck-blue);
+        font-size: 17px;
+    }
+
+    .architecture-app-flow {
+        display: grid;
+        grid-template-rows: auto 22px auto;
+        gap: 5px;
+        margin-top: 12px;
+    }
+
+    .architecture-app {
+        padding: 14px 16px;
+        border: 1px solid #d8dfeb;
+        background: #f7f9fd;
+        color: #303b61;
+        font-size: 19px;
+        font-weight: 600;
+    }
+
+    .architecture-app-flow > span {
+        color: #466f36;
+        font-size: 20px;
+        line-height: 1;
+        text-align: center;
+    }
+
+    .architecture-arrow {
+        color: #466f36;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .architecture-database {
+        display: grid;
+        min-height: 88px;
+        align-content: center;
+        padding: 16px;
+        border: 1px solid #cbd5e7;
+        border-left: 4px solid var(--deck-green);
+        background: #ffffff;
+    }
+
+    .architecture-database strong {
+        color: var(--deck-blue);
+        font-size: 23px;
+    }
+
+    .architecture-resources {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 12px;
+    }
+
+    .architecture-resource {
+        display: grid;
+        min-height: 76px;
+        align-content: center;
+        gap: 5px;
+        padding: 10px 14px;
+        border: 1px solid #d8dfeb;
+        background: #ffffff;
+    }
+
+    .architecture-resource strong {
+        color: var(--deck-blue);
+        font-size: 18px;
+    }
+
+    .architecture-resource small {
+        color: #53628b;
+        font-size: 16px;
+    }
+
+    .architecture-key-vault {
+        align-content: center;
+    }
+
+    .architecture-key-vault strong {
+        font-size: 20px;
     }
 
     .achievometer-slide {
@@ -232,6 +691,48 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     }
 
     @media (max-width: 760px) {
+        .overview-copy {
+            top: 110px;
+            right: 52px;
+            bottom: 80px;
+            left: 52px;
+            gap: 28px;
+        }
+
+        .overview-copy .automation-eyebrow {
+            font-size: 14px;
+        }
+
+        .overview-copy h2 {
+            font-size: 44px;
+        }
+
+        .overview-topics::before {
+            top: 61px;
+            bottom: 61px;
+            left: 22px;
+        }
+
+        .overview-topic {
+            min-height: 130px;
+            grid-template-columns: 44px minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        .overview-number {
+            width: 44px;
+            height: 44px;
+            font-size: 16px;
+        }
+
+        .overview-topic h3 {
+            font-size: 24px;
+        }
+
+        .overview-topic p {
+            font-size: 17px;
+        }
+
         .achievometer-copy {
             top: 80px;
             left: 44px;
