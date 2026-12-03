@@ -290,6 +290,24 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
+    <DeckSlide
+        class="achievometer-teaser-slide light-slide"
+        notes={notesById["achievometer-teaser"]}
+    >
+        <div class="achievometer-teaser-copy">
+            <p class="achievometer-teaser-eyebrow">By popular demand</p>
+            <h2>The Achievometer<br /><span>is back</span></h2>
+            <div class="achievometer-drumroll" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <p class="achievometer-teaser-caption">Drumroll, please...</p>
+        </div>
+    </DeckSlide>
+
     <DeckSlide class="achievometer-slide">
         <div class="achievometer-copy">
             <p class="automation-eyebrow">Team progress</p>
@@ -303,10 +321,10 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             role="img"
             aria-labelledby="achievometer-title achievometer-description"
         >
-            <title id="achievometer-title">The Achievometer</title>
+            <title id="achievometer-title">The Achievometer: 9 out of 10 achieving</title>
             <desc id="achievometer-description">
-                A semicircle of colored bars from red at the start to green at
-                achievement, with a needle moving toward green.
+                A semicircle of colored bars with the needle at 9 out of 10,
+                close to achievement.
             </desc>
             <path
                 class="achievometer-track"
@@ -324,6 +342,22 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                 <path d="M 458 650 L 490 632 L 490 668 Z" />
                 <circle cx="800" cy="650" r="20" />
             </g>
+            <text
+                class="achievometer-score"
+                x="800"
+                y="500"
+                text-anchor="middle"
+            >
+                9/10
+            </text>
+            <text
+                class="achievometer-score-caption"
+                x="800"
+                y="545"
+                text-anchor="middle"
+            >
+                ACHIEVING
+            </text>
             <text
                 class="achievometer-label"
                 x="430"
@@ -1039,6 +1073,77 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             linear-gradient(115deg, #27377f 0%, #2c3e89 100%) !important;
     }
 
+    .achievometer-teaser-slide {
+        background: #ffffff !important;
+        color: var(--deck-blue);
+    }
+
+    .achievometer-teaser-copy {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: calc(100% - 240px);
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .achievometer-teaser-eyebrow {
+        margin: 0 0 22px;
+        color: #466f36;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .achievometer-teaser-copy h2 {
+        margin: 0;
+        color: var(--deck-blue);
+        font-size: 76px;
+        line-height: 1.08;
+    }
+
+    .achievometer-teaser-copy h2 span {
+        color: #466f36;
+    }
+
+    .achievometer-drumroll {
+        display: flex;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0 18px;
+    }
+
+    .achievometer-drumroll span {
+        width: 5px;
+        border-radius: 3px;
+        background: var(--deck-green);
+    }
+
+    .achievometer-drumroll span:nth-child(1),
+    .achievometer-drumroll span:nth-child(5) {
+        height: 14px;
+    }
+
+    .achievometer-drumroll span:nth-child(2),
+    .achievometer-drumroll span:nth-child(4) {
+        height: 24px;
+    }
+
+    .achievometer-drumroll span:nth-child(3) {
+        height: 36px;
+        background: var(--deck-blue);
+    }
+
+    .achievometer-teaser-caption {
+        margin: 0;
+        color: #53628b;
+        font-size: 26px;
+    }
+
     .achievometer-copy {
         position: absolute;
         z-index: 2;
@@ -1125,13 +1230,27 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         letter-spacing: 1px;
     }
 
+    .achievometer-score {
+        fill: var(--deck-white);
+        font-size: 82px;
+        font-weight: 700;
+    }
+
+    .achievometer-score-caption {
+        fill: var(--deck-lime);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
     @keyframes achievometer-sweep {
         from {
             transform: rotate(0deg);
         }
 
         to {
-            transform: rotate(180deg);
+            transform: rotate(162deg);
         }
     }
 

@@ -47,6 +47,11 @@
       "notes": "Observability is basic. We have central logs and health probes, but no structured logging, metrics alerts, tracing or alerting. Logs: each Container Apps environment sends app and platform output to a Log Analytics workspace with 30 days of retention. You can search it with KQL or stream it live. The app uses plain console calls with no logging library, and only logs key events: startup, database retries, seeding, unhandled errors and order worker failures. Health: /health is used by the startup, liveness and readiness probes, so a hung container is restarted and gets no traffic until it's ready. But /health doesn't check the database. Metrics: Azure collects platform metrics for the apps automatically, such as CPU, memory, requests, replicas and restarts. Nothing alerts on them. Tracing: there is no Application Insights and no OpenTelemetry, so we can't follow a request through the app or see its database calls. Alerting: there are no alerts or action groups, so nobody is told about failed deployments, crash loops or 5xx errors. Next steps, in order of value: add Azure Monitor alerts with an action group in Terraform, add structured request logging with a request ID that the frontend passes to the backend, make the health check cover the database, and add Application Insights with OpenTelemetry."
     },
     {
+      "id": "achievometer-teaser",
+      "title": "The Achievometer is back",
+      "notes": ""
+    },
+    {
       "id": "team-challenges",
       "title": "Challenges we faced",
       "notes": "Sometimes, we weren’t all getting the same updates, and it wasn’t clear who was doing what or what came next. When something didn’t make sense, we didn’t always ask about it straight away. So next time, we can keep each other in the loop, agree on clear next steps, and speak up when we’re unsure."
