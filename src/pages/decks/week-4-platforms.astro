@@ -8,13 +8,12 @@ const notesById = Object.fromEntries(
 );
 
 const overviewTopics = [
-    { title: "Introduction", description: "Team and project goal" },
-    { title: "High-level design", description: "How the parts connect" },
-    { title: "Pipeline", description: "Commit to deployment" },
-    { title: "Infrastructure", description: "Terraform and environments" },
-    { title: "Observability", description: "Monitoring and alerts" },
-    { title: "Video demo", description: "Recorded app walkthrough" },
-    { title: "Reflections", description: "Challenges and next steps" },
+    "High-level design",
+    "Pipeline",
+    "Infrastructure",
+    "Observability",
+    "Video demo",
+    "Reflections",
 ];
 
 const proudFeatures = [1, 2, 3, 4];
@@ -78,10 +77,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                 {overviewTopics.map((topic, index) => (
                     <article class="overview-topic">
                         <span class="overview-number">{String(index + 1).padStart(2, "0")}</span>
-                        <div class="overview-topic-copy">
-                            <h3>{topic.title}</h3>
-                            <p>{topic.description}</p>
-                        </div>
+                        <h3>{topic}</h3>
                     </article>
                 ))}
             </div>
@@ -309,6 +305,13 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
+    <DeckSlide class="demo-intro-slide" notes={notesById["cloud-demo-intro"]}>
+        <div class="demo-intro-copy">
+            <p class="demo-intro-eyebrow">Cloud demo</p>
+            <h2>Cue Corner<br /><span>running in Azure.</span></h2>
+        </div>
+    </DeckSlide>
+
     <DeckSlide class="demo-slide" notes={notesById["video-demo"]}>
         <h2 class="demo-title">App walkthrough</h2>
         <video class="demo-video" controls preload="metadata" playsinline>
@@ -426,6 +429,20 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                 ACHIEVE
             </text>
         </svg>
+    </DeckSlide>
+
+    <DeckSlide class="closing-slide" notes={notesById["week4-thank-you"]}>
+        <img class="closing-portrait closing-portrait-1" src="/images/week-4-team/portrait-1.png" alt="The Achievers team member" />
+        <img class="closing-portrait closing-portrait-2" src="/images/week-4-team/portrait-2.png" alt="The Achievers team member" />
+        <img class="closing-portrait closing-portrait-3" src="/images/week-4-team/portrait-3.png" alt="The Achievers team member" />
+        <img class="closing-portrait closing-portrait-4" src="/images/week-4-team/portrait-4.png" alt="The Achievers team member" />
+        <div class="closing-copy">
+            <p class="closing-eyebrow">Week 4 · Platforms</p>
+            <h2>Thank you.</h2>
+            <div class="closing-divider" aria-hidden="true"></div>
+            <p class="closing-question">Any questions?</p>
+            <p class="closing-team">The Achievers</p>
+        </div>
     </DeckSlide>
 </DeckLayout>
 
@@ -780,17 +797,10 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     }
 
     .overview-topic h3 {
-        margin: 0 0 4px;
+        margin: 0;
         color: var(--deck-blue);
         font-size: 26px;
         line-height: 1.15;
-    }
-
-    .overview-topic p {
-        margin: 0;
-        color: #53628b;
-        font-size: 19px;
-        line-height: 1.35;
     }
 
     .architecture-copy {
@@ -1253,11 +1263,18 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     :global(.achievometer-needle) {
         transform-box: view-box;
         transform-origin: 800px 650px;
+        transform: rotate(162deg);
     }
 
     :global(.achievometer-slide.present .achievometer-needle) {
-        animation: achievometer-sweep 3.2s cubic-bezier(0.2, 0.75, 0.25, 1)
+        animation: achievometer-sweep 3.2s cubic-bezier(0.1, 0.6, 0.2, 1)
             350ms both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :global(.achievometer-slide.present .achievometer-needle) {
+            animation: none;
+        }
     }
 
     :global(.achievometer-needle line) {
@@ -1304,7 +1321,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         }
 
         to {
-            transform: rotate(162deg);
+            transform: rotate(1242deg);
         }
     }
 
@@ -1345,10 +1362,6 @@ const gaugeSegments = gaugeColors.map((color, index) => {
 
         .overview-topic h3 {
             font-size: 24px;
-        }
-
-        .overview-topic p {
-            font-size: 17px;
         }
 
         .infra-copy {
@@ -1493,12 +1506,48 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         }
     }
     .demo-title {
-        margin: 5.5rem auto 0;
-        max-width: 1200px;
-        font-size: 1.5rem;
-        font-weight: 600;
+        display: none;
+    }
+
+    :global(.demo-intro-slide) {
+        background: linear-gradient(125deg, #2c3e89 0%, #276c82 48%, #388551 100%) !important;
+    }
+
+    .demo-intro-copy {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 120px;
         text-align: center;
+    }
+
+    .demo-intro-eyebrow {
+        margin: 0 0 24px;
+        color: #e0f4d6;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .demo-intro-copy h2 {
+        max-width: 1180px;
+        margin: 0;
         color: var(--deck-white);
+        font-size: clamp(54px, 5.2vw, 82px);
+        font-weight: 700;
+        line-height: 1.08;
+    }
+
+    .demo-intro-copy h2 span {
+        color: #d7ed9b;
+    }
+
+    :global(.demo-slide .deck-logo) {
+        display: none;
     }
 
     .reflections-grid {
@@ -1540,17 +1589,137 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         .reflections-grid {
             grid-template-columns: 1fr;
         }
+
+        .demo-intro-copy {
+            padding: 32px;
+        }
+
+        .demo-intro-copy h2 {
+            font-size: 42px;
+        }
     }
 
     .demo-video {
+        position: absolute;
+        inset: 0;
         display: block;
-        width: auto;
-        max-width: min(100%, 1200px);
-        max-height: 68vh;
-        margin: 1rem auto 0;
-        border-radius: 12px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
         background: #000;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    :global(.closing-slide) {
+        background:
+            radial-gradient(ellipse at 50% 100%, rgba(84, 164, 100, 0.3), transparent 58%),
+            linear-gradient(125deg, #1d2c68 0%, #2c3e89 60%, #235b69 100%) !important;
+    }
+
+    .closing-portrait {
+        position: absolute;
+        width: 14%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        object-position: center 45%;
+        border: 4px solid rgba(201, 236, 182, 0.9);
+        border-radius: 50%;
+        box-shadow: 0 16px 35px rgba(10, 22, 56, 0.3);
+        animation: closing-float 4s ease-in-out infinite alternate;
+    }
+
+    .closing-portrait-1 {
+        top: 18%;
+        left: 10%;
+    }
+
+    .closing-portrait-2 {
+        right: 10%;
+        top: 18%;
+        animation-delay: -2s;
+    }
+
+    .closing-portrait-3 {
+        bottom: 12%;
+        left: 14%;
+        animation-delay: -3s;
+    }
+
+    .closing-portrait-4 {
+        right: 14%;
+        bottom: 12%;
+        animation-delay: -1s;
+    }
+
+    @keyframes closing-float {
+        from {
+            transform: translate(-8px, -22px);
+        }
+
+        to {
+            transform: translate(8px, 22px);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .closing-portrait {
+            animation: none;
+        }
+    }
+
+    .closing-copy {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 120px;
+        text-align: center;
+    }
+
+    .closing-eyebrow {
+        margin: 0 0 22px;
+        color: #c9ecb6;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 19px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .closing-copy h2 {
+        margin: 0;
+        color: var(--deck-white);
+        font-size: 100px;
+        line-height: 1.08;
+    }
+
+    .closing-divider {
+        width: 64px;
+        height: 3px;
+        margin: 36px 0;
+        background: var(--deck-green);
+    }
+
+    .closing-question {
+        margin: 0;
+        color: var(--deck-white);
+        font-size: 38px;
+    }
+
+    .closing-team {
+        margin: 24px 0 0;
+        color: rgba(247, 251, 255, 0.72);
+        font-size: 20px;
+    }
+
+    @media (max-width: 760px) {
+        .closing-copy {
+            padding: 32px;
+        }
+
+        .closing-copy h2 {
+            font-size: 70px;
+        }
     }
 
 </style>
