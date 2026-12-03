@@ -619,7 +619,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         z-index: 2;
         display: grid;
         grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
-        gap: 70px;
+        gap: 120px;
         align-items: center;
     }
 
@@ -653,6 +653,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     .overview-topics {
         position: relative;
         display: grid;
+        transform: translateX(40px);
     }
 
     .overview-topics::before {
