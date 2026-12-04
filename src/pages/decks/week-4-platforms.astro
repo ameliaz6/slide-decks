@@ -222,10 +222,12 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                     <h3>Deploy dev</h3>
                     <p>Merge to main</p>
                 </li>
+                <li class="week4-scan-tag week4-scan-tag--above fragment fade-in" data-fragment-index="1" aria-hidden="true">Trivy scans images</li>
+                <li class="week4-scan-tag week4-scan-tag--below fragment fade-in" data-fragment-index="2" aria-hidden="true">Trivy scans TF</li>
             </ol>
             <div class="week4-pipeline-footer fragment fade-up" data-fragment-index="5">
-                <p><span>Prod</span> CI success or deploy-prod label, reviewer approval</p>
-                <p><span>Azure</span> OIDC, no stored passwords</p>
+                <p><span class="week4-prod-badge">Prod</span> CI success AND deploy-prod label, reviewer approval</p>
+                <p><span>Trivy</span> Runs on main and trivycheck PRs, reports only</p>
             </div>
         </div>
     </DeckSlide>
@@ -568,8 +570,61 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     }
 
     :global(.week4-pipeline) .pipeline-steps::before {
-        right: 10%;
-        left: 10%;
+        display: none;
+    }
+
+    :global(.week4-pipeline) .pipeline-steps::after {
+        position: absolute;
+        top: 34px;
+        left: 35px;
+        width: 0;
+        height: 1px;
+        background: rgba(117, 203, 79, 0.5);
+        content: '';
+        transition: width 0.6s ease;
+    }
+
+    :global(.week4-pipeline) .pipeline-steps:has(li[data-fragment-index='1'].visible)::after {
+        width: calc((80% + 16px) * 0.25);
+    }
+
+    :global(.week4-pipeline) .pipeline-steps:has(li[data-fragment-index='2'].visible)::after {
+        width: calc((80% + 16px) * 0.5);
+    }
+
+    :global(.week4-pipeline) .pipeline-steps:has(li[data-fragment-index='3'].visible)::after {
+        width: calc((80% + 16px) * 0.75);
+    }
+
+    :global(.week4-pipeline) .pipeline-steps:has(li[data-fragment-index='4'].visible)::after {
+        width: calc(80% + 16px);
+    }
+
+    :global(.week4-pipeline) .week4-scan-tag {
+        position: absolute;
+        top: 34px;
+        left: calc(30% + 41px);
+        transform: translate(-50%, -50%);
+        padding: 4px 12px;
+        border: 1px solid var(--deck-green);
+        border-radius: 999px;
+        background: var(--deck-blue-deep);
+        color: var(--deck-green);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 16px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        list-style: none;
+    }
+
+    :global(.week4-pipeline) .week4-scan-tag--above {
+        top: 28px;
+        transform: translate(-50%, -100%);
+    }
+
+    :global(.week4-pipeline) .week4-scan-tag--below {
+        top: 40px;
+        transform: translate(-50%, 0);
     }
 
     :global(.week4-pipeline) .pipeline-steps h3 {
@@ -602,6 +657,14 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 16px;
         text-transform: uppercase;
+    }
+
+    :global(.week4-pipeline-footer) .week4-prod-badge {
+        padding: 2px 10px;
+        border-radius: 4px;
+        background: var(--deck-green);
+        color: var(--deck-blue-deep);
+        font-weight: 700;
     }
 
     .infra-copy {
@@ -1543,6 +1606,11 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         }
 
         :global(.week4-pipeline) .pipeline-steps::before {
+            display: none;
+        }
+
+        :global(.week4-pipeline) .pipeline-steps::after,
+        :global(.week4-pipeline) .week4-scan-tag {
             display: none;
         }
 
