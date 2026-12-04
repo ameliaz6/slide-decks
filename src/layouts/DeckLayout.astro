@@ -196,6 +196,22 @@ const { title = "Slide Deck" } = Astro.props;
                                 font-size: 18px !important;
                                 line-height: 1.55 !important;
                             }
+                            #speaker-controls .speaker-controls-notes .value h3 {
+                                margin: 22px 0 6px;
+                                color: #7ee0c3;
+                                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                                font-size: 13px;
+                                font-weight: 600;
+                                letter-spacing: .12em;
+                                text-transform: uppercase;
+                            }
+                            #speaker-controls .speaker-controls-notes .value h3:first-child { margin-top: 0; }
+                            #speaker-controls .speaker-controls-notes .value p { margin: 0 0 12px; }
+                            #speaker-controls .speaker-controls-notes .value ul {
+                                margin: 0 0 4px;
+                                padding-left: 20px;
+                            }
+                            #speaker-controls .speaker-controls-notes .value li { margin-bottom: 6px; }
                             @media (max-width: 760px) {
                                 #current-slide { width: 48% !important; }
                                 #upcoming-slide, #speaker-controls { left: 48% !important; width: 52% !important; }

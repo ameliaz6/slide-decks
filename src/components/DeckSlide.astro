@@ -20,6 +20,28 @@ const {
 } = Astro.props;
 
 const isLight = className.split(/\s+/).includes("light-slide");
+
+// Notes support "## " headings and "- " bullets; other lines become paragraphs.
+type NoteBlock =
+  | { type: "heading" | "paragraph"; text: string }
+  | { type: "list"; items: string[] };
+
+const noteBlocks = notes
+  .split("\n")
+  .map((line) => line.trim())
+  .filter(Boolean)
+  .reduce<NoteBlock[]>((blocks, line) => {
+    if (line.startsWith("## ")) {
+      blocks.push({ type: "heading", text: line.slice(3) });
+    } else if (line.startsWith("- ")) {
+      const last = blocks.at(-1);
+      if (last?.type === "list") last.items.push(line.slice(2));
+      else blocks.push({ type: "list", items: [line.slice(2)] });
+    } else {
+      blocks.push({ type: "paragraph", text: line });
+    }
+    return blocks;
+  }, []);
 ---
 
 <section
@@ -57,6 +79,18 @@ const isLight = className.split(/\s+/).includes("light-slide");
   {deckBrand.logoSrc && (
     <img class="deck-logo" src={deckBrand.logoSrc} alt={deckBrand.logoAlt} />
   )}
-  {notes.trim() && <aside class="notes">{notes}</aside>}
+  {noteBlocks.length > 0 && (
+    <aside class="notes">
+      {noteBlocks.map((block) =>
+        block.type === "heading" ? (
+          <h3>{block.text}</h3>
+        ) : block.type === "list" ? (
+          <ul>{block.items.map((item) => <li>{item}</li>)}</ul>
+        ) : (
+          <p>{block.text}</p>
+        ),
+      )}
+    </aside>
+  )}
   <slot />
 </section>
