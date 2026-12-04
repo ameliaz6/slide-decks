@@ -5,12 +5,31 @@ interface Props {
   class?: string;
   orbit?: boolean;
   notes?: string;
+  autoAnimate?: boolean;
+  backgroundGradient?: string;
+  backgroundVideo?: string;
 }
 
-const { class: className = "", orbit = false, notes = "" } = Astro.props;
+const {
+  class: className = "",
+  orbit = false,
+  notes = "",
+  autoAnimate = false,
+  backgroundGradient,
+  backgroundVideo,
+} = Astro.props;
+
+const isLight = className.split(/\s+/).includes("light-slide");
 ---
 
-<section class:list={["deck-slide", className]}>
+<section
+  class:list={["deck-slide", className, { "has-background": backgroundGradient || backgroundVideo || isLight }]}
+  data-auto-animate={autoAnimate || undefined}
+  data-background-color={isLight ? "#ffffff" : undefined}
+  data-background-gradient={backgroundGradient}
+  data-background-video={backgroundVideo}
+  data-background-size={backgroundVideo ? "cover" : undefined}
+>
   {orbit && (
     <svg
       class="contour-art"
