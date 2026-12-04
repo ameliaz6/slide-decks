@@ -322,6 +322,32 @@ const { title = "Slide Deck" } = Astro.props;
         deck.on("slidechanged", syncSlideAudio);
         deck.on("ready", syncSlideAudio);
 
+        // Fragments on the current slide reveal themselves one after another;
+        // moving to the next slide still waits for the presenter.
+        const FRAGMENT_DELAY_MS = 900;
+        let fragmentTimer: number | undefined;
+        const stopFragmentAutoplay = () => {
+            window.clearTimeout(fragmentTimer);
+            fragmentTimer = undefined;
+        };
+        const playNextFragment = () => {
+            fragmentTimer = window.setTimeout(() => {
+                const { next } = deck.availableFragments();
+                if (!next) return stopFragmentAutoplay();
+                deck.nextFragment();
+                playNextFragment();
+            }, FRAGMENT_DELAY_MS);
+        };
+        const startFragmentAutoplay = () => {
+            stopFragmentAutoplay();
+            if (window.self !== window.top) return;
+            if (deck.availableFragments().next) playNextFragment();
+        };
+        deck.on("ready", startFragmentAutoplay);
+        deck.on("slidechanged", startFragmentAutoplay);
+        // Stepping back through fragments pauses autoplay so it doesn't fight the presenter.
+        deck.on("fragmenthidden", stopFragmentAutoplay);
+
         void deck.initialize();
     }
 </script>
