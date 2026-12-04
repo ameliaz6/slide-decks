@@ -34,9 +34,11 @@ The presentation lives in `src/pages/index.astro`. Each `<DeckSlide>` is one sli
 The shared setup is in:
 
 - `src/layouts/DeckLayout.astro`: Reveal.js, theme CSS, and presentation controls.
-- `src/components/DeckSlide.astro`: shared logo and optional cover orbit.
+- `src/components/DeckSlide.astro`: shared logo, optional cover orbit, and optional slide audio.
 - `src/config/deck-theme.ts`: logo path and alt text.
 - `src/styles/deck-theme.css`: colors, typography, and shared slide styles.
+
+To play audio on a slide, put the file in `public/audio/` and pass its path with the `audio` prop, for example `<DeckSlide audio="/audio/jackpot.wav">`. It starts when the slide opens and stops when you leave; consecutive slides with the same file keep it playing. The Week 4 Achievometer gauge slide expects `public/audio/jackpot.wav`; the sound is timed to end as the needle lands on 9 (about 3.3s after the slide opens).
 
 ## Presenter notes
 

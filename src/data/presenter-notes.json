@@ -39,7 +39,7 @@
     {
       "id": "backend-pipeline",
       "title": "Pipeline",
-      "notes": "Two GitHub Actions workflows take code from commit to deployment. CI runs on every pull request to main and every push to main. It builds, lints and tests against a Postgres 17 container, then builds the backend image tagged with the commit SHA and the frontend image from the latest main of the frontend repo. Trivy scans run on main, or on PRs with the trivycheck label, and only report. Terraform checks formatting and validity, then plans dev using both image SHAs and saves the plan. On main, the images are pushed to ACR and the saved plan is applied to dev. Dev has no approval step: merging to main is the approval. Prod is handled by promote-prod.yml. It runs automatically when CI succeeds on main, or when someone adds the deploy-prod label to a PR. Labelling an older PR rolls back. The prod job runs in a GitHub environment with required reviewers. Azure access uses OIDC, so there are no stored passwords, only client, tenant and subscription IDs. The apps pull images from ACR and read Key Vault through a user-assigned managed identity."
+      "notes": "- This is one path. Every change goes through the same steps.\n- Test: we build, lint and test the code against a Postgres container.\n- Images: we build the backend and frontend images, tagged with the commit SHA, the unique ID of the change, so we always know which version is running.\n- Plan: Terraform works out what would change in Azure and saves that plan.\n- Push: the images go to ACR, our Azure container registry.\n- Deploy dev: merging to main is the approval, so the saved plan is applied to dev.\n- Trivy runs alongside the build, scanning the images and the Terraform code.\n- Prod is separate: it runs when CI passes on main and someone adds the deploy-prod label. A reviewer then approves it."
     },
     {
       "id": "week4-ci-workflow",
@@ -49,7 +49,7 @@
     {
       "id": "backend-infrastructure",
       "title": "Infrastructure",
-      "notes": "Infrastructure is all Terraform, in one codebase with five reusable modules. Each app has its own resource group. Key Vault holds the app secrets, and a user-assigned identity lets both apps pull images from ACR and read Key Vault. The Container Apps environment sends logs to a Log Analytics workspace with 30 days of retention. Each environment keeps its state in its own file in a storage account, and Terraform authenticates to it with Azure AD, so there are no storage keys. Dev and prod use the same code and differ only in their tfvars. Dev has a schedule, so both apps scale to zero outside 08:00 to 19:00 on weekdays, London time, to save cost. Prod has no schedule, so it stays on. The backend is internal only. The frontend is the only public endpoint, and it calls the backend over the private network. The biggest risk is the database. Postgres runs as a sidecar on an EmptyDir volume, so its data is wiped on every new revision, every container restart, and every night in dev. The migrations and seeding hide this, which makes it easy to miss. The fix is a managed database, such as Azure Database for PostgreSQL Flexible Server."
+      "notes": "One Terraform codebase runs both dev and prod.\n- Terraform manages the resource groups, Key Vault, identity and Container Apps.\n- State is one remote file per environment. It signs in with Azure AD, so there are no storage keys.\n- Dev and prod use the same code with different tfvars (the per-environment settings files).\n- Dev scales to zero outside 08:00–19:00 on weekdays.\n- Known gap: Postgres runs as a sidecar on EmptyDir (temporary storage), so data resets on restart."
     },
     {
       "id": "observability-slide",
@@ -84,12 +84,12 @@
     {
       "id": "trivy-security-check",
       "title": "Feature 2: Trivy security check",
-      "notes": ""
+      "notes": "- Trivy is a security scanner. It checks our container images for known vulnerabilities.\n- When it runs: on every push to main, or on any PR labelled trivycheck.\n- What it checks: the backend and frontend images that CI builds.\n- What happens next: it reports what it finds, and the build carries on.\n- The key point: it is report-only. Vulnerabilities are visible, but they never fail the build."
     },
     {
       "id": "reflections-feature-3",
       "title": "Feature 3: Terraform plan as a PR comment",
-      "notes": ""
+      "notes": "What I’m proud of makes it easier to review. When someone pushes a new commit to an open pull request, CI runs `terraform plan`. That's Terraform's preview of what it would change, before anything is actually applied. CI captures that output and posts it as a comment on the PR, so reviewers can see the changes without opening the CI logs.\n\n*(Card appears)* Here's an example comment from GitHub Actions. It shows one resource being updated in place, and the summary line reads \"0 to add, 1 to change, 0 to destroy.\" That one line tells a reviewer what this PR will do to the infrastructure."
     },
     {
       "id": "reflections-feature-4",
