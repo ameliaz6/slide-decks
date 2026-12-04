@@ -34,7 +34,7 @@
     {
       "id": "backend-pipeline",
       "title": "Pipeline",
-      "notes": "- This is one path. Every change goes through the same steps.\n- Test: we build, lint and test the code against a Postgres container.\n- Images: we build the backend and frontend images, tagged with the commit SHA, the unique ID of the change, so we always know which version is running.\n- Plan: Terraform works out what would change in Azure and saves that plan.\n- Push: the images go to ACR, our Azure container registry.\n- Deploy dev: merging to main is the approval, so the saved plan is applied to dev.\n- Trivy runs alongside the build, scanning the images and the Terraform code.\n- Prod is separate: it runs when CI passes on main and someone adds the deploy-prod label. A reviewer then approves it."
+      "notes": "## Intro\n- Every change goes through the same path, the same steps\n## Test (click 1)\n- CI runs our build, lint and tests automatically on every change\n- Tests run against a Postgres container, a throwaway database\n## Images (click 2)\n- We build the backend and frontend images, which are packaged copies of each app\n- Each is tagged with the commit SHA, the unique ID of the change, so we know which version is running\n- Trivy scans the images for known security problems\n## Plan (click 3)\n- Terraform describes our Azure setup as code\n- It works out what would change, and saves that plan as a preview\n- Trivy also scans the Terraform code\n## Push (click 4)\n- The images go to ACR, our Azure container registry\n## Deploy dev (click 5)\n- Merging to main is the approval\n- The saved plan is applied to dev\n## Prod (click 6)\n- Prod is separate: it needs CI to pass, the deploy-prod label, and a reviewer's approval\n- Trivy runs on main and on trivycheck PRs, and only reports. It never fails the build\n## Wrap-up\n- One path, the same steps every time\n- Next: the infrastructure behind it"
     },
     {
       "id": "backend-infrastructure",
@@ -74,7 +74,7 @@
     {
       "id": "trivy-security-check",
       "title": "Feature 2: Trivy security check",
-      "notes": "- Trivy is a security scanner. It checks our container images for known vulnerabilities.\n- When it runs: on every push to main, or on any PR labelled trivycheck.\n- What it checks: the backend and frontend images that CI builds.\n- What happens next: it reports what it finds, and the build carries on.\n- The key point: it is report-only. Vulnerabilities are visible, but they never fail the build."
+      "notes": "## Intro\n- Feature 2 is Trivy, a security scanner\n- It checks our container images, packaged copies of each app, for known security problems\n## Trigger (click 1)\n- It runs on every push to main\n- It also runs on any PR labelled trivycheck\n## Scan (click 2)\n- It checks the backend and frontend images that CI builds\n## Report (click 3)\n- It reports what it finds\n## Report-only (click 4)\n- Vulnerabilities are visible in the report\n## Wrap-up\n- Next: the plan, right on the PR"
     },
     {
       "id": "reflections-feature-3",
@@ -89,7 +89,7 @@
     {
       "id": "reflections-improve",
       "title": "Things to improve",
-      "notes": "## Intro\n- Here are four things we would change\n## Data (click 1)\n- The database resets every time the app restarts or redeploys\n- Postgres runs alongside the app on temporary storage, so the data is wiped\n- Fix: move to a managed database, like Azure Database for PostgreSQL\n## Alerting (click 2)\n- We have no alerts set up\n- If a deploy fails or the app starts throwing server errors (5xx), nobody gets told\n## Logging (click 3)\n- No request tracing yet\n- No request logs or request IDs, so we cannot follow one call through the system\n## Health (click 4)\n- Our /health check is too optimistic\n- It says all good even when the database is down\n## Wrap-up\n- Common thread: we can see a lot, but we would not always know when something is actually broken"
+      "notes": "## Intro\n- Here are four things we would change\n## Data (click 1)\n- The database resets every time the app restarts or redeploys\n- Postgres runs alongside the app on temporary storage, so the data is wiped\n- Fix: move to a managed database, like Azure Database for PostgreSQL\n## Alerting (click 2)\n- We have no alerts set up\n- If a deploy fails or the app starts throwing server errors (5xx), nobody gets told\n## Logging (click 3)\n- No request tracing yet\n- No request logs or request IDs, so we cannot follow one call through the system\n## Health (click 4)\n- Our /health check is too optimistic\n- It says all good even when the database is down\n## Wrap-up\n- Common thread: we can see a lot, but we would not always know when something is actually broken\n- Next: the Achievometer is back"
     },
     {
       "id": "achievometer-teaser",
