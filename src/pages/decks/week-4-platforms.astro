@@ -359,6 +359,16 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                     <p>Terraform apply runs and images are promoted to prod</p>
                 </li>
             </ol>
+            <div class="deploy-flow fragment fade-up" data-fragment-index="3">
+                <p class="deploy-flow-label">Prod run</p>
+                <ol class="deploy-flow-steps">
+                    <li>Check label</li>
+                    <li>Build, lint, test</li>
+                    <li class="prod-only">Terraform plan (prod)</li>
+                    <li>Push images</li>
+                    <li class="prod-only">Deploy to prod</li>
+                </ol>
+            </div>
         </div>
     </DeckSlide>
 
@@ -1878,6 +1888,56 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     .deploy-step code {
         color: var(--deck-lime);
         font-size: 26px;
+    }
+
+    .deploy-flow {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(117, 203, 79, 0.4);
+    }
+
+    .deploy-flow-label {
+        margin: 0 0 18px;
+        color: var(--deck-green);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 16px;
+        text-transform: uppercase;
+    }
+
+    .deploy-flow-steps {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .deploy-flow-steps li {
+        color: rgba(247, 251, 255, 0.82);
+        font-size: 24px;
+    }
+
+    .deploy-flow-steps li:not(:first-child)::before {
+        margin: 0 18px;
+        color: var(--deck-green);
+        content: '→';
+    }
+
+    .deploy-flow-steps li.prod-only {
+        color: var(--deck-lime);
+        font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+        .deploy-flow {
+            margin-top: 28px;
+        }
+
+        .deploy-flow-steps li {
+            font-size: 18px;
+        }
     }
 
     @media (max-width: 760px) {
