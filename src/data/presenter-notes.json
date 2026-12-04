@@ -44,7 +44,7 @@
     {
       "id": "observability-slide",
       "title": "Observability",
-      "notes": "Here's what we have in place for observability. Logs: each Container Apps environment sends app and platform output to a Log Analytics workspace, with 30 days of retention. You can search it with KQL or stream it live, and it includes the API, the frontend and the Postgres sidecar. Health checks: the backend's /health endpoint drives the startup, liveness and readiness probes, so a container that hangs is restarted, and it gets no traffic until it's ready. Metrics: Azure collects the platform metrics for both apps automatically, including CPU, memory, request counts, replicas and restarts. Traceability: every image is tagged with its commit SHA, so any running revision maps back to the exact code that built it, and the GitHub Actions run logs record each deployment. Image scanning: Trivy scans the images on builds to main, and reports the results without failing the build."
+      "notes": "## Intro\n- Once the app is live in the cloud, we need to see what it is doing\n- Everything hangs off Container Apps, the Azure service the app runs on\n## Logs (click 1)\n- App logs go to Log Analytics, Azure’s central place for logs\n- Kept for 30 days, so we can look back when something breaks\n## Health (click 2)\n- The backend has a /health endpoint Azure keeps checking\n- Tells Azure the app has started, is still alive, and is ready for traffic\n- If it fails, Azure restarts it or holds back traffic\n## Metrics (click 3)\n- Azure Monitor tracks CPU, memory and request counts\n- Shows how busy the app is and what it is using\n## Traceability (click 4)\n- Every image is tagged with its commit SHA, the unique ID of a code change\n- So we always know exactly which version is running\n## Scanning (click 5)\n- Trivy scans builds from main for known security vulnerabilities\n- It reports what it finds, without failing the build\n## Wrap-up\n- So we can see if it is running, how it is performing, what version is live, and whether it is safe\n- Next: let’s see it running in Azure"
     },
     {
       "id": "cloud-demo-intro",
@@ -57,6 +57,11 @@
       "notes": ""
     },
     {
+      "id": "week4-working-with-ai",
+      "title": "How we worked with AI",
+      "notes": ""
+    },
+    {
       "id": "reflections-proud",
       "title": "What we're proud of",
       "notes": ""
@@ -64,7 +69,7 @@
     {
       "id": "reflections-feature-1",
       "title": "Feature 1: deploy-prod label",
-      "notes": ""
+      "notes": "## Intro\n- First feature we are proud of: deploying to production with a single label\n- Going to prod is a deliberate choice you make on the PR, not something that just happens\n## 01 Add the label (click 1)\n- To ship to prod, add the deploy-prod label to the pull request\n## 02 Terraform plan (click 2)\n- The pipeline runs a Terraform plan against production\n- It is a preview: shows exactly what would change in prod before anything happens\n## 03 Merge to main (click 3)\n- Once merged, Terraform apply makes those changes for real\n- The images are promoted to prod\n## Prod run (click 4)\n- The pipeline first checks for the label\n- Build, lint and test run as normal\n- The highlighted steps only run with the label: the prod plan and the deploy to prod\n- Images are pushed in between\n## Wrap-up\n- No label, no prod deploy. One label, and it ships"
     },
     {
       "id": "trivy-security-check",
@@ -73,7 +78,7 @@
     },
     {
       "id": "reflections-feature-3",
-      "title": "Feature 3",
+      "title": "Feature 3: Terraform plan as a PR comment",
       "notes": ""
     },
     {
@@ -84,7 +89,7 @@
     {
       "id": "reflections-improve",
       "title": "Things to improve",
-      "notes": ""
+      "notes": "## Intro\n- Here are four things we would change\n## Data (click 1)\n- The database resets every time the app restarts or redeploys\n- Postgres runs alongside the app on temporary storage, so the data is wiped\n- Fix: move to a managed database, like Azure Database for PostgreSQL\n## Alerting (click 2)\n- We have no alerts set up\n- If a deploy fails or the app starts throwing server errors (5xx), nobody gets told\n## Logging (click 3)\n- No request tracing yet\n- No request logs or request IDs, so we cannot follow one call through the system\n## Health (click 4)\n- Our /health check is too optimistic\n- It says all good even when the database is down\n## Wrap-up\n- Common thread: we can see a lot, but we would not always know when something is actually broken"
     },
     {
       "id": "achievometer-teaser",

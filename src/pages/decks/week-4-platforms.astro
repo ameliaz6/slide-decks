@@ -16,8 +16,6 @@ const overviewTopics = [
     "Reflections",
 ];
 
-const proudFeatures = [3, 4];
-
 const demoGradient = "linear-gradient(125deg, #2c3e89 0%, #276c82 48%, #388551 100%)";
 
 const gaugeColors = [
@@ -329,6 +327,38 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     >
     </DeckSlide>
 
+    <DeckSlide class="insights-slide light-slide" notes={notesById["week4-working-with-ai"]}>
+        <div class="insights-layout">
+            <div class="insights-intro">
+                <p class="insights-eyebrow">Our approach</p>
+                <h2>How we worked <span>with AI</span></h2>
+            </div>
+            <ol class="insights-list">
+                <li class="insights-item">
+                    <span class="insights-number">01</span>
+                    <div>
+                        <h3>Learning the topic</h3>
+                        <p>We asked for more teaching and explanation than in dev week, as platforms was new to us.</p>
+                    </div>
+                </li>
+                <li class="insights-item">
+                    <span class="insights-number">02</span>
+                    <div>
+                        <h3>Understanding Terraform</h3>
+                        <p>AI explained our Terraform code line by line.</p>
+                    </div>
+                </li>
+                <li class="insights-item">
+                    <span class="insights-number">03</span>
+                    <div>
+                        <h3>Spotting improvements</h3>
+                        <p>AI helped us identify areas to improve and ideas that could add value to our system.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </DeckSlide>
+
     <DeckSlide
         class="demo-intro-slide"
         backgroundGradient={demoGradient}
@@ -361,6 +391,16 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                     <p>Terraform apply runs and images are promoted to prod</p>
                 </li>
             </ol>
+            <div class="deploy-flow fragment fade-up" data-fragment-index="3">
+                <p class="deploy-flow-label">Prod run</p>
+                <ol class="deploy-flow-steps">
+                    <li>Check label</li>
+                    <li>Build, lint, test</li>
+                    <li class="prod-only">Terraform plan (prod)</li>
+                    <li>Push images</li>
+                    <li class="prod-only">Deploy to prod</li>
+                </ol>
+            </div>
         </div>
     </DeckSlide>
 
@@ -391,15 +431,69 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
-    {proudFeatures.map((feature) => (
-    <DeckSlide class="reflections-slide" notes={notesById[`reflections-feature-${feature}`]}>
-        <div class="reflections-grid reflections-single">
-            <section class="reflections-column">
-                <h2>Feature {feature}</h2>
-            </section>
+    <DeckSlide class="plan-comment-slide" notes={notesById["reflections-feature-3"]}>
+        <div class="plan-comment-copy">
+            <p class="improve-eyebrow">Feature 3</p>
+            <h2>The plan, right on the PR</h2>
+            <div class="plan-comment-layout">
+                <ol class="plan-comment-steps">
+                    <li class="plan-comment-step fragment fade-up" data-fragment-index="0">
+                        <span class="deploy-number">01</span>
+                        <h3>Push a new commit</h3>
+                        <p>To an open pull request</p>
+                    </li>
+                    <li class="plan-comment-step fragment fade-up" data-fragment-index="1">
+                        <span class="deploy-number">02</span>
+                        <h3>Terraform plan runs</h3>
+                        <p>CI captures the plan output</p>
+                    </li>
+                    <li class="plan-comment-step fragment fade-up" data-fragment-index="2">
+                        <span class="deploy-number">03</span>
+                        <h3>Posted as a PR comment</h3>
+                        <p>Reviewers see the changes without opening the logs</p>
+                    </li>
+                </ol>
+                <figure class="plan-comment-card fragment fade-up" data-fragment-index="3">
+                    <figcaption>
+                        <span class="plan-comment-avatar" aria-hidden="true"></span>
+                        <strong>github-actions</strong> commented
+                        <span class="plan-comment-label">Example</span>
+                    </figcaption>
+                    <p class="plan-comment-title">Terraform plan</p>
+                    <pre><code>Terraform will perform the following actions:
+
+  <span class="plan-change">~ update in-place</span>
+
+<span class="plan-summary">Plan: 0 to add, 1 to change, 0 to destroy.</span></code></pre>
+                </figure>
+            </div>
         </div>
     </DeckSlide>
-    ))}
+
+    <DeckSlide class="iac-slide" notes={notesById["reflections-feature-4"]}>
+        <div class="iac-copy">
+            <div class="iac-intro">
+                <p class="iac-eyebrow">Feature 4</p>
+                <h2>Infrastructure as code</h2>
+                <p class="iac-lead">The code is the source of truth, so anything lost can be rebuilt.</p>
+                <ul class="iac-points fragment fade-up" data-fragment-index="3">
+                    <li><span>Code</span> One Terraform codebase</li>
+                    <li><span>State</span> Remote, Azure AD auth, no storage keys</li>
+                    <li><span>Access</span> OIDC to Azure, secrets in Key Vault</li>
+                </ul>
+            </div>
+
+            <div class="iac-terminal" aria-label="Example: recovering a deleted workbook">
+                <p class="iac-terminal-tag">Example</p>
+                <pre class="iac-block fragment fade-up" data-fragment-index="0"><code><span class="iac-comment"># A workbook is deleted by accident</span></code></pre>
+                <pre class="iac-block fragment fade-up" data-fragment-index="1"><code><span class="iac-prompt">$</span> terraform plan
+<span class="iac-add">+ workbook will be created</span>
+Plan: 1 to add, 0 to change, 0 to destroy.</code></pre>
+                <pre class="iac-block fragment fade-up" data-fragment-index="2"><code><span class="iac-prompt">$</span> terraform apply
+<span class="iac-add">Apply complete! Resources: 1 added.</span></code></pre>
+            </div>
+        </div>
+    </DeckSlide>
 
     <DeckSlide class="improve-slide" notes={notesById["reflections-improve"]}>
         <div class="improve-copy">
@@ -665,6 +759,145 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         background: var(--deck-green);
         color: var(--deck-blue-deep);
         font-weight: 700;
+    }
+
+    .iac-copy {
+        position: absolute;
+        top: 0;
+        right: 130px;
+        bottom: 0;
+        left: 130px;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 80px;
+        align-items: center;
+    }
+
+    .iac-eyebrow {
+        margin: 0 0 18px;
+        color: var(--deck-lime);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .iac-intro h2 {
+        margin: 0;
+        color: var(--deck-white);
+        font-size: 60px;
+        line-height: 1.1;
+    }
+
+    .iac-lead {
+        margin: 24px 0 0;
+        color: rgba(247, 251, 255, 0.82);
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    .iac-points {
+        display: grid;
+        gap: 14px;
+        margin: 48px 0 0;
+        padding: 22px 0 0;
+        border-top: 1px solid rgba(183, 217, 74, 0.45);
+        list-style: none;
+    }
+
+    .iac-points li {
+        color: rgba(247, 251, 255, 0.82);
+        font-size: 22px;
+    }
+
+    .iac-points span {
+        display: inline-block;
+        min-width: 90px;
+        color: var(--deck-lime);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 16px;
+        text-transform: uppercase;
+    }
+
+    .iac-terminal {
+        display: grid;
+        gap: 18px;
+        padding: 28px 32px 32px;
+        border: 1px solid rgba(247, 251, 255, 0.16);
+        border-radius: 14px;
+        background: #1b2a66;
+    }
+
+    .iac-terminal-tag {
+        margin: 0;
+        color: rgba(247, 251, 255, 0.55);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .iac-block {
+        margin: 0;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+        color: var(--deck-white);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 22px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        width: auto;
+    }
+
+    .iac-block code {
+        padding: 0;
+        max-height: none;
+        font-family: inherit;
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    .iac-comment {
+        color: rgba(247, 251, 255, 0.55);
+    }
+
+    .iac-prompt {
+        color: var(--deck-green);
+    }
+
+    .iac-add {
+        color: var(--deck-lime);
+    }
+
+    @media (max-width: 760px) {
+        .iac-copy {
+            top: 110px;
+            right: 40px;
+            bottom: auto;
+            left: 40px;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .iac-intro h2 {
+            font-size: 42px;
+        }
+
+        .iac-lead {
+            font-size: 20px;
+        }
+
+        .iac-points {
+            margin-top: 24px;
+        }
+
+        .iac-points li,
+        .iac-block {
+            font-size: 16px;
+        }
     }
 
     .infra-copy {
@@ -1948,6 +2181,56 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         font-size: 26px;
     }
 
+    .deploy-flow {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(117, 203, 79, 0.4);
+    }
+
+    .deploy-flow-label {
+        margin: 0 0 18px;
+        color: var(--deck-green);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 16px;
+        text-transform: uppercase;
+    }
+
+    .deploy-flow-steps {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .deploy-flow-steps li {
+        color: rgba(247, 251, 255, 0.82);
+        font-size: 24px;
+    }
+
+    .deploy-flow-steps li:not(:first-child)::before {
+        margin: 0 18px;
+        color: var(--deck-green);
+        content: '→';
+    }
+
+    .deploy-flow-steps li.prod-only {
+        color: var(--deck-lime);
+        font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+        .deploy-flow {
+            margin-top: 28px;
+        }
+
+        .deploy-flow-steps li {
+            font-size: 18px;
+        }
+    }
+
     @media (max-width: 760px) {
         .deploy-copy {
             top: 140px;
@@ -1969,6 +2252,177 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             top: -34px;
             left: 50%;
             transform: translateX(-50%) rotate(90deg);
+        }
+    }
+
+    .plan-comment-copy {
+        position: absolute;
+        top: 170px;
+        right: 120px;
+        left: 120px;
+        text-align: left;
+    }
+
+    .plan-comment-copy h2 {
+        margin: 0 0 48px;
+        color: var(--deck-white);
+        font-size: 64px;
+        line-height: 1.1;
+    }
+
+    .plan-comment-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 56px;
+        align-items: start;
+    }
+
+    .plan-comment-steps {
+        display: grid;
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .plan-comment-step {
+        padding: 20px 28px;
+        border: 1px solid rgba(247, 251, 255, 0.16);
+        border-left: 5px solid var(--deck-green);
+        border-radius: 10px;
+        background: rgba(247, 251, 255, 0.06);
+    }
+
+    .plan-comment-step .deploy-number {
+        margin-bottom: 6px;
+    }
+
+    .plan-comment-step h3 {
+        margin: 0 0 6px;
+        color: var(--deck-white);
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .plan-comment-step p {
+        margin: 0;
+        color: rgba(247, 251, 255, 0.76);
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    .plan-comment-card {
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid rgba(247, 251, 255, 0.16);
+        border-top: 5px solid var(--deck-green);
+        border-radius: 10px;
+        background: var(--deck-blue-deep);
+        box-shadow: 0 18px 40px rgba(8, 15, 48, 0.25);
+    }
+
+    .plan-comment-card figcaption {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 24px;
+        border-bottom: 1px solid rgba(247, 251, 255, 0.12);
+        color: rgba(247, 251, 255, 0.7);
+        font-size: 18px;
+    }
+
+    .plan-comment-card figcaption strong {
+        color: var(--deck-white);
+    }
+
+    .plan-comment-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--deck-green);
+    }
+
+    .plan-comment-label {
+        margin-left: auto;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(117, 203, 79, 0.16);
+        color: var(--deck-lime);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .plan-comment-title {
+        margin: 0;
+        padding: 20px 24px 0;
+        color: var(--deck-white);
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .plan-comment-card pre {
+        width: auto;
+        margin: 16px 24px 24px;
+        padding: 20px 22px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.28);
+        box-shadow: none;
+        font-size: 18px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+    }
+
+    .plan-comment-card code {
+        max-height: none;
+        padding: 0;
+        background: none;
+        color: rgba(247, 251, 255, 0.85);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .plan-change {
+        color: #efb94d;
+    }
+
+    .plan-summary {
+        color: var(--deck-lime);
+        font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+        .plan-comment-copy {
+            top: 110px;
+            right: 32px;
+            left: 32px;
+        }
+
+        .plan-comment-copy h2 {
+            margin-bottom: 24px;
+            font-size: 42px;
+        }
+
+        .plan-comment-layout {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .plan-comment-steps {
+            gap: 12px;
+        }
+
+        .plan-comment-step {
+            padding: 12px 20px;
+        }
+
+        .plan-comment-step h3 {
+            font-size: 22px;
+        }
+
+        .plan-comment-step p,
+        .plan-comment-card pre {
+            font-size: 16px;
         }
     }
 

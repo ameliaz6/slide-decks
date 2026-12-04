@@ -44,6 +44,8 @@ Edit notes in the browser at `/notes/` and click **Save notes**. Changes are sav
 
 Each notes entry has a stable slide `id`, title, and script. `src/pages/index.astro` passes the matching script into `DeckSlide` using its `notes` prop. To add a slide, add its markup and a matching notes entry.
 
+Notes can be formatted line by line: start a line with `## ` for a section heading or `- ` for a bullet point. Other lines are shown as paragraphs.
+
 Press `S` during the presentation to open Reveal.js Speaker View. The current slide stays on the left, its notes appear on the right, and the upcoming-slide preview is hidden. Notes are not shown on the audience slide.
 
 ## Build and preview
