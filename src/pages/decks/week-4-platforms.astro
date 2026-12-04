@@ -16,7 +16,7 @@ const overviewTopics = [
     "Reflections",
 ];
 
-const proudFeatures = [3, 4];
+const proudFeatures = [4];
 
 const demoGradient = "linear-gradient(125deg, #2c3e89 0%, #276c82 48%, #388551 100%)";
 
@@ -386,6 +386,45 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             <p class="trivy-note fragment fade-up" data-fragment-index="3">
                 <span>Report-only</span> Vulnerabilities are visible, but they never fail the build
             </p>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="plan-comment-slide" notes={notesById["reflections-feature-3"]}>
+        <div class="plan-comment-copy">
+            <p class="improve-eyebrow">Feature 3</p>
+            <h2>The plan, right on the PR</h2>
+            <div class="plan-comment-layout">
+                <ol class="plan-comment-steps">
+                    <li class="plan-comment-step fragment fade-up" data-fragment-index="0">
+                        <span class="deploy-number">01</span>
+                        <h3>Push a new commit</h3>
+                        <p>To an open pull request</p>
+                    </li>
+                    <li class="plan-comment-step fragment fade-up" data-fragment-index="1">
+                        <span class="deploy-number">02</span>
+                        <h3>Terraform plan runs</h3>
+                        <p>CI captures the plan output</p>
+                    </li>
+                    <li class="plan-comment-step fragment fade-up" data-fragment-index="2">
+                        <span class="deploy-number">03</span>
+                        <h3>Posted as a PR comment</h3>
+                        <p>Reviewers see the changes without opening the logs</p>
+                    </li>
+                </ol>
+                <figure class="plan-comment-card fragment fade-up" data-fragment-index="3">
+                    <figcaption>
+                        <span class="plan-comment-avatar" aria-hidden="true"></span>
+                        <strong>github-actions</strong> commented
+                        <span class="plan-comment-label">Example</span>
+                    </figcaption>
+                    <p class="plan-comment-title">Terraform plan</p>
+                    <pre><code>Terraform will perform the following actions:
+
+  <span class="plan-change">~ update in-place</span>
+
+<span class="plan-summary">Plan: 0 to add, 1 to change, 0 to destroy.</span></code></pre>
+                </figure>
+            </div>
         </div>
     </DeckSlide>
 
@@ -1901,6 +1940,177 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             top: -34px;
             left: 50%;
             transform: translateX(-50%) rotate(90deg);
+        }
+    }
+
+    .plan-comment-copy {
+        position: absolute;
+        top: 170px;
+        right: 120px;
+        left: 120px;
+        text-align: left;
+    }
+
+    .plan-comment-copy h2 {
+        margin: 0 0 48px;
+        color: var(--deck-white);
+        font-size: 64px;
+        line-height: 1.1;
+    }
+
+    .plan-comment-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 56px;
+        align-items: start;
+    }
+
+    .plan-comment-steps {
+        display: grid;
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .plan-comment-step {
+        padding: 20px 28px;
+        border: 1px solid rgba(247, 251, 255, 0.16);
+        border-left: 5px solid var(--deck-green);
+        border-radius: 10px;
+        background: rgba(247, 251, 255, 0.06);
+    }
+
+    .plan-comment-step .deploy-number {
+        margin-bottom: 6px;
+    }
+
+    .plan-comment-step h3 {
+        margin: 0 0 6px;
+        color: var(--deck-white);
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .plan-comment-step p {
+        margin: 0;
+        color: rgba(247, 251, 255, 0.76);
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    .plan-comment-card {
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid rgba(247, 251, 255, 0.16);
+        border-top: 5px solid var(--deck-green);
+        border-radius: 10px;
+        background: var(--deck-blue-deep);
+        box-shadow: 0 18px 40px rgba(8, 15, 48, 0.25);
+    }
+
+    .plan-comment-card figcaption {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 24px;
+        border-bottom: 1px solid rgba(247, 251, 255, 0.12);
+        color: rgba(247, 251, 255, 0.7);
+        font-size: 18px;
+    }
+
+    .plan-comment-card figcaption strong {
+        color: var(--deck-white);
+    }
+
+    .plan-comment-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--deck-green);
+    }
+
+    .plan-comment-label {
+        margin-left: auto;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(117, 203, 79, 0.16);
+        color: var(--deck-lime);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .plan-comment-title {
+        margin: 0;
+        padding: 20px 24px 0;
+        color: var(--deck-white);
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .plan-comment-card pre {
+        width: auto;
+        margin: 16px 24px 24px;
+        padding: 20px 22px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.28);
+        box-shadow: none;
+        font-size: 18px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+    }
+
+    .plan-comment-card code {
+        max-height: none;
+        padding: 0;
+        background: none;
+        color: rgba(247, 251, 255, 0.85);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .plan-change {
+        color: #efb94d;
+    }
+
+    .plan-summary {
+        color: var(--deck-lime);
+        font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+        .plan-comment-copy {
+            top: 110px;
+            right: 32px;
+            left: 32px;
+        }
+
+        .plan-comment-copy h2 {
+            margin-bottom: 24px;
+            font-size: 42px;
+        }
+
+        .plan-comment-layout {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .plan-comment-steps {
+            gap: 12px;
+        }
+
+        .plan-comment-step {
+            padding: 12px 20px;
+        }
+
+        .plan-comment-step h3 {
+            font-size: 22px;
+        }
+
+        .plan-comment-step p,
+        .plan-comment-card pre {
+            font-size: 16px;
         }
     }
 

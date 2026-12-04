@@ -73,7 +73,7 @@
     },
     {
       "id": "reflections-feature-3",
-      "title": "Feature 3",
+      "title": "Feature 3: Terraform plan as a PR comment",
       "notes": ""
     },
     {
