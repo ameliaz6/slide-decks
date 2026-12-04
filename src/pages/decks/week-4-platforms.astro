@@ -84,7 +84,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
-    <DeckSlide class="architecture-slide light-slide">
+    <DeckSlide class="architecture-slide light-slide" notes={notesById["week4-high-level-design"]}>
         <div class="architecture-copy">
             <header class="architecture-heading">
                 <p class="architecture-eyebrow">Platform architecture</p>
@@ -230,6 +230,27 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
+    <DeckSlide
+        class="week4-workflow"
+        notes={notesById["week4-ci-workflow"]}
+        backgroundGradient="linear-gradient(125deg, #1d2b63 0%, #243a78 65%, #245a68 100%)"
+    >
+        <div class="week4-workflow-copy">
+            <header class="week4-workflow-header">
+                <p class="pipeline-eyebrow">Pipeline / GitHub Actions</p>
+                <h2>Our CI <span>workflow.</span></h2>
+            </header>
+            <div class="week4-workflow-window">
+                <img
+                    class="week4-workflow-image"
+                    src="/images/week-4-pipeline.png"
+                    alt="GitHub Actions workflow showing the build, Terraform, image push and deployment jobs."
+                />
+            </div>
+            <div class="week4-workflow-flow" aria-hidden="true"></div>
+        </div>
+    </DeckSlide>
+
     <DeckSlide class="infra-slide light-slide" notes={notesById["backend-infrastructure"]}>
         <div class="infra-copy">
             <p class="infra-eyebrow">Infrastructure</p>
@@ -338,7 +359,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                     <span class="insights-number">01</span>
                     <div>
                         <h3>Learning the topic</h3>
-                        <p>We asked for more teaching and explanation than in dev week, as platforms was new to us.</p>
+                        <p>We used AI as a tutor to build our understanding of unfamiliar platform concepts.</p>
                     </div>
                 </li>
                 <li class="insights-item">
@@ -406,7 +427,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
 
     <DeckSlide class="trivy-slide" notes={notesById["trivy-security-check"]}>
         <div class="trivy-copy">
-            <p class="trivy-eyebrow">Feature 2</p>
+            <p class="improve-eyebrow">Feature 2</p>
             <h2>Trivy scans our container images</h2>
             <ol class="trivy-flow">
                 <li class="trivy-step fragment fade-up" data-fragment-index="0">
@@ -473,7 +494,7 @@ const gaugeSegments = gaugeColors.map((color, index) => {
     <DeckSlide class="iac-slide" notes={notesById["reflections-feature-4"]}>
         <div class="iac-copy">
             <div class="iac-intro">
-                <p class="iac-eyebrow">Feature 4</p>
+                <p class="improve-eyebrow">Feature 4</p>
                 <h2>Infrastructure as code</h2>
                 <p class="iac-lead">The code is the source of truth, so anything lost can be rebuilt.</p>
                 <ul class="iac-points fragment fade-up" data-fragment-index="3">
@@ -626,6 +647,17 @@ Plan: 1 to add, 0 to change, 0 to destroy.</code></pre>
     </DeckSlide>
 </DeckLayout>
 
+<script>
+    const setDemoPlaybackSpeed = (event: Event) => {
+        const video = event.target;
+        if (video instanceof HTMLVideoElement && video.closest(".slide-background.demo-slide")) {
+            video.playbackRate = 2;
+        }
+    };
+
+    document.addEventListener("play", setDemoPlaybackSpeed, true);
+</script>
+
 <style>
     .week4-eyebrow::before {
         width: 22px;
@@ -752,6 +784,50 @@ Plan: 1 to add, 0 to change, 0 to destroy.</code></pre>
         font-weight: 700;
     }
 
+    .week4-workflow-copy {
+        position: absolute;
+        top: 150px;
+        right: 80px;
+        left: 80px;
+    }
+
+    .week4-workflow-header {
+        margin: 0 50px 56px;
+    }
+
+    .week4-workflow-copy h2 {
+        margin: 0;
+        color: var(--deck-white);
+        font-size: 60px;
+        line-height: 1.12;
+    }
+
+    .week4-workflow-copy h2 span {
+        color: var(--deck-green);
+    }
+
+    .week4-workflow-window {
+        overflow: hidden;
+        border: 1px solid rgba(195, 220, 232, 0.28);
+        border-radius: 14px;
+        background: #17254c;
+        box-shadow: 0 22px 50px rgba(8, 18, 51, 0.3);
+    }
+
+    .week4-workflow-image {
+        display: block;
+        width: 100%;
+    }
+
+    .week4-workflow-flow {
+        position: relative;
+        height: 3px;
+        margin: 46px 50px 0;
+        overflow: hidden;
+        border-radius: 3px;
+        background: rgba(117, 203, 79, 0.2);
+    }
+
     .iac-copy {
         position: absolute;
         top: 0;
@@ -763,15 +839,6 @@ Plan: 1 to add, 0 to change, 0 to destroy.</code></pre>
         grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
         gap: 80px;
         align-items: center;
-    }
-
-    .iac-eyebrow {
-        margin: 0 0 18px;
-        color: var(--deck-lime);
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
     }
 
     .iac-intro h2 {
@@ -1885,15 +1952,6 @@ Plan: 1 to add, 0 to change, 0 to destroy.</code></pre>
         flex-direction: column;
     }
 
-    .trivy-eyebrow {
-        margin: 0 0 18px;
-        color: var(--deck-lime);
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-    }
-
     .trivy-copy h2 {
         margin: 0;
         color: var(--deck-white);
@@ -2067,7 +2125,7 @@ Plan: 1 to add, 0 to change, 0 to destroy.</code></pre>
     .deploy-copy h2 {
         margin: 0 0 64px;
         color: var(--deck-white);
-        font-size: 64px;
+        font-size: 60px;
         line-height: 1.1;
     }
 
@@ -2212,7 +2270,7 @@ Plan: 1 to add, 0 to change, 0 to destroy.</code></pre>
     .plan-comment-copy h2 {
         margin: 0 0 48px;
         color: var(--deck-white);
-        font-size: 64px;
+        font-size: 60px;
         line-height: 1.1;
     }
 

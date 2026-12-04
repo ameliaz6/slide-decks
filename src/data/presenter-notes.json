@@ -32,9 +32,19 @@
       "notes": ""
     },
     {
+      "id": "week4-high-level-design",
+      "title": "High-level design",
+      "notes": "This diagram shows our high-level design.\n\nWe use separate Development and Production environments to ensure testing can take place without affecting live users.\n\nDocker images for the frontend and backend are stored in Azure Container Registry and deployed to Azure Container Apps.\n\nIn each environment, the frontend communicates with the backend, which then accesses its own database.\n\nAzure Key Vault is used to securely manage secrets, and separate Terraform state files are stored in Azure Storage Accounts for infrastructure management.\n\nThis setup provides security, scalability, and environment isolation."
+    },
+    {
       "id": "backend-pipeline",
       "title": "Pipeline",
       "notes": "Two GitHub Actions workflows take code from commit to deployment. CI runs on every pull request to main and every push to main. It builds, lints and tests against a Postgres 17 container, then builds the backend image tagged with the commit SHA and the frontend image from the latest main of the frontend repo. Trivy scans run on main, or on PRs with the trivycheck label, and only report. Terraform checks formatting and validity, then plans dev using both image SHAs and saves the plan. On main, the images are pushed to ACR and the saved plan is applied to dev. Dev has no approval step: merging to main is the approval. Prod is handled by promote-prod.yml. It runs automatically when CI succeeds on main, or when someone adds the deploy-prod label to a PR. Labelling an older PR rolls back. The prod job runs in a GitHub environment with required reviewers. Azure access uses OIDC, so there are no stored passwords, only client, tenant and subscription IDs. The apps pull images from ACR and read Key Vault through a user-assigned managed identity."
+    },
+    {
+      "id": "week4-ci-workflow",
+      "title": "Our CI workflow",
+      "notes": ""
     },
     {
       "id": "backend-infrastructure",
@@ -59,7 +69,7 @@
     {
       "id": "week4-working-with-ai",
       "title": "How we worked with AI",
-      "notes": ""
+      "notes": "First, platforms and infrastructure were completely new topics for many of us, so we used AI to explain concepts in more detail and answer questions as we learned.\n\nWe also used AI extensively when working with Terraform. We attached our .tf files directly in Visual Studio and asked AI to explain what each section was doing. It broke down the configuration in a much more understandable way and even quizzed us afterwards to test our knowledge and reinforce our understanding.\n\nFinally, AI helped us identify potential improvements and future enhancements for our platform. It suggested ideas we could explore and highlighted areas where we could add more value to the overall solution."
     },
     {
       "id": "reflections-proud",
@@ -84,7 +94,7 @@
     {
       "id": "reflections-feature-4",
       "title": "Feature 4",
-      "notes": ""
+      "notes": "One thing we're proud of is that our infrastructure is defined in a single Terraform codebase. This means the code acts as the source of truth, so if something is lost, we can rebuild it.\n\nFor example, if a workbook is accidentally deleted, Terraform can detect that it's missing, show us what needs to be recreated, and then restore it.\n\nTerraform keeps track of our infrastructure using a remote state file stored in Azure, which we access using Azure AD authentication rather than storage keys. We also use OIDC to securely access Azure and store sensitive information in Key Vault.\n\nOverall, this gave us a more reliable, secure, and repeatable way to manage our platform."
     },
     {
       "id": "reflections-improve",
