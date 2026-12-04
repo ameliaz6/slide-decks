@@ -303,6 +303,25 @@ const { title = "Slide Deck" } = Astro.props;
             plugins: [Notes],
         });
 
+        // Slides with data-slide-audio play that file; consecutive slides sharing a file keep it playing.
+        // Skip inside iframes so the speaker-view previews stay silent.
+        const slideAudio = new Audio();
+        const syncSlideAudio = () => {
+            if (window.self !== window.top) return;
+            const src = deck.getCurrentSlide()?.dataset.slideAudio;
+            if (!src) {
+                slideAudio.pause();
+                slideAudio.removeAttribute("src");
+                return;
+            }
+            if (slideAudio.getAttribute("src") === src) return;
+            slideAudio.src = src;
+            slideAudio.currentTime = 0;
+            void slideAudio.play().catch(() => {});
+        };
+        deck.on("slidechanged", syncSlideAudio);
+        deck.on("ready", syncSlideAudio);
+
         void deck.initialize();
     }
 </script>
