@@ -282,6 +282,8 @@ const { title = "Slide Deck" } = Astro.props;
             transition: "fade",
             transitionSpeed: "slow",
             backgroundTransition: "fade",
+            autoAnimateDuration: 1,
+            autoAnimateEasing: "ease-in-out",
             plugins: [Notes],
         });
 

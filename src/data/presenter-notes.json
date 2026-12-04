@@ -57,11 +57,6 @@
       "notes": ""
     },
     {
-      "id": "trivy-security-check",
-      "title": "Trivy security check",
-      "notes": ""
-    },
-    {
       "id": "reflections-proud",
       "title": "What we're proud of",
       "notes": ""
@@ -72,8 +67,8 @@
       "notes": ""
     },
     {
-      "id": "reflections-feature-2",
-      "title": "Feature 2",
+      "id": "trivy-security-check",
+      "title": "Feature 2: Trivy security check",
       "notes": ""
     },
     {

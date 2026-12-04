@@ -296,6 +296,10 @@ body {
     color: #27377f;
 }
 
+.reveal .slides section.deck-slide.has-background {
+    background: transparent;
+}
+
 .light-slide .deck-logo {
     padding: 0;
     background: transparent;

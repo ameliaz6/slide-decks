@@ -16,7 +16,9 @@ const overviewTopics = [
     "Reflections",
 ];
 
-const proudFeatures = [2, 3, 4];
+const proudFeatures = [3, 4];
+
+const demoGradient = "linear-gradient(125deg, #2c3e89 0%, #276c82 48%, #388551 100%)";
 
 const gaugeColors = [
     "#ed5a5a",
@@ -305,49 +307,31 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         </div>
     </DeckSlide>
 
-    <DeckSlide class="demo-intro-slide" notes={notesById["cloud-demo-intro"]}>
+    <DeckSlide
+        class="demo-intro-slide"
+        autoAnimate
+        backgroundGradient={demoGradient}
+        notes={notesById["cloud-demo-intro"]}
+    >
         <div class="demo-intro-copy">
             <p class="demo-intro-eyebrow">Cloud demo</p>
             <h2>Cue Corner<br /><span>running in Azure.</span></h2>
         </div>
     </DeckSlide>
 
-    <DeckSlide class="demo-slide" notes={notesById["video-demo"]}>
-        <h2 class="demo-title">App walkthrough</h2>
-        <video class="demo-video" controls preload="metadata" playsinline>
-            <source src="/videos/week-4-demo.mov" type="video/mp4" />
-            <source src="/videos/week-4-demo.mov" type="video/quicktime" />
-        </video>
+    <DeckSlide
+        class="demo-slide"
+        autoAnimate
+        backgroundVideo="/videos/week-4-demo.mov"
+        notes={notesById["video-demo"]}
+    >
     </DeckSlide>
 
-    <DeckSlide class="trivy-slide" notes={notesById["trivy-security-check"]}>
-        <div class="trivy-copy">
-            <p class="trivy-eyebrow">Security check</p>
-            <h2>Trivy scans our container images</h2>
-            <ol class="trivy-flow">
-                <li class="trivy-step fragment fade-up" data-fragment-index="0">
-                    <span class="trivy-tag">Trigger</span>
-                    <h3>When it runs</h3>
-                    <p>Every push to main, or a PR labelled <code>trivycheck</code></p>
-                </li>
-                <li class="trivy-step fragment fade-up" data-fragment-index="1">
-                    <span class="trivy-tag">Scan</span>
-                    <h3>What it checks</h3>
-                    <p>The backend and frontend images built by CI</p>
-                </li>
-                <li class="trivy-step fragment fade-up" data-fragment-index="2">
-                    <span class="trivy-tag">Report</span>
-                    <h3>What happens next</h3>
-                    <p>Findings are reported, and the build carries on</p>
-                </li>
-            </ol>
-            <p class="trivy-note fragment fade-up" data-fragment-index="3">
-                <span>Report-only</span> Vulnerabilities are visible, but they never fail the build
-            </p>
-        </div>
-    </DeckSlide>
-
-    <DeckSlide class="demo-intro-slide" notes={notesById["reflections-proud"]}>
+    <DeckSlide
+        class="demo-intro-slide"
+        backgroundGradient={demoGradient}
+        notes={notesById["reflections-proud"]}
+    >
         <div class="demo-intro-copy">
             <p class="demo-intro-eyebrow">Reflections</p>
             <h2>What we're<br /><span>proud of.</span></h2>
@@ -375,6 +359,33 @@ const gaugeSegments = gaugeColors.map((color, index) => {
                     <p>Terraform apply runs and images are promoted to prod</p>
                 </li>
             </ol>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="trivy-slide" notes={notesById["trivy-security-check"]}>
+        <div class="trivy-copy">
+            <p class="trivy-eyebrow">Feature 2</p>
+            <h2>Trivy scans our container images</h2>
+            <ol class="trivy-flow">
+                <li class="trivy-step fragment fade-up" data-fragment-index="0">
+                    <span class="trivy-tag">Trigger</span>
+                    <h3>When it runs</h3>
+                    <p>Every push to main, or a PR labelled <code>trivycheck</code></p>
+                </li>
+                <li class="trivy-step fragment fade-up" data-fragment-index="1">
+                    <span class="trivy-tag">Scan</span>
+                    <h3>What it checks</h3>
+                    <p>The backend and frontend images built by CI</p>
+                </li>
+                <li class="trivy-step fragment fade-up" data-fragment-index="2">
+                    <span class="trivy-tag">Report</span>
+                    <h3>What happens next</h3>
+                    <p>Findings are reported, and the build carries on</p>
+                </li>
+            </ol>
+            <p class="trivy-note fragment fade-up" data-fragment-index="3">
+                <span>Report-only</span> Vulnerabilities are visible, but they never fail the build
+            </p>
         </div>
     </DeckSlide>
 
@@ -1578,13 +1589,6 @@ const gaugeSegments = gaugeColors.map((color, index) => {
             width: 100%;
         }
     }
-    .demo-title {
-        display: none;
-    }
-
-    :global(.demo-intro-slide) {
-        background: linear-gradient(125deg, #2c3e89 0%, #276c82 48%, #388551 100%) !important;
-    }
 
     .demo-intro-copy {
         position: absolute;
@@ -2000,16 +2004,6 @@ const gaugeSegments = gaugeColors.map((color, index) => {
         .demo-intro-copy h2 {
             font-size: 42px;
         }
-    }
-
-    .demo-video {
-        position: absolute;
-        inset: 0;
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        background: #000;
     }
 
     :global(.closing-slide) {
