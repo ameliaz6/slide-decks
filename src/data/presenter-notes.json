@@ -2,6 +2,51 @@
   "presentation": "Platforms",
   "slides": [
     {
+      "id": "cyber-cover",
+      "title": "Cyber security | Day 10 presentation",
+      "notes": "## Opening\n- Introduce the app and your role in the security work.\n- State the testing scope and what is not in scope.\n- Keep the opening to about 45 seconds."
+    },
+    {
+      "id": "cyber-threat-model",
+      "title": "Threat model | What can go wrong",
+      "notes": "## Explain the diagram\n- Point to each external entity, process, data store and trust boundary.\n- Explain the data entering and leaving each boundary.\n- Link the highest-impact STRIDE threats to the areas of the app most exposed."
+    },
+    {
+      "id": "cyber-threat-table",
+      "title": "Threat decisions | Open, mitigated, tested",
+      "notes": "## Evidence\n- Name the exact totals from your threat table.\n- Explain the decision behind the riskiest open or mitigated threats.\n- Be clear whether “mitigated” means a fix exists and whether “tested” means it was confirmed."
+    },
+    {
+      "id": "cyber-testing-loop",
+      "title": "Testing loop | Map, discover, scan, confirm",
+      "notes": "## Walk the loop\n- Map the threat and choose a check.\n- Discover or scan the relevant area.\n- Confirm impact safely in your own lab or non-production environment.\n- Link every tool to the STRIDE category it helped investigate."
+    },
+    {
+      "id": "cyber-best-finding",
+      "title": "Best finding | Evidence-led case",
+      "notes": "## Finding report\n- Explain where and how you found the issue.\n- Lead with the impact, in plain language.\n- Summarize the fix and show the test or reproduction that proves it is resolved.\n- Do not expose secrets or reveal unnecessary exploitation detail."
+    },
+    {
+      "id": "cyber-devsecops",
+      "title": "DevSecOps | Security at each stage",
+      "notes": "## Pipeline evidence\n- Show which checks run in the pull request pipeline and at each later stage.\n- Demonstrate a planted problem causing the relevant check to fail.\n- Explain whether the failure blocks merge or deployment and why."
+    },
+    {
+      "id": "cyber-asvs",
+      "title": "OWASP ASVS L1 | What I proved",
+      "notes": "## ASVS totals\n- State your pass, fail and N/A totals exactly.\n- Explain the evidence behind the strongest pass and the highest-risk fail.\n- Be honest about gaps that remain outside the sprint."
+    },
+    {
+      "id": "cyber-ai-critical",
+      "title": "Using AI critically | One security miss",
+      "notes": "## Explain the miss\n- Give one concrete Copilot or AI suggestion that was wrong or incomplete for security.\n- Describe the check that exposed the problem.\n- Explain how you corrected it and what evidence supports the correction."
+    },
+    {
+      "id": "cyber-reflections",
+      "title": "Reflections | Risk, learning, next",
+      "notes": "## Close honestly\n- State the risks you accepted and the reason behind each decision.\n- Explain what you would do differently next time.\n- Prioritize the next fixes and leave the audience with the strongest result."
+    },
+    {
       "id": "platforms-cover",
       "title": "Platforms",
       "notes": ""
