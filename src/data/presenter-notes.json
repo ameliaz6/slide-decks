@@ -7,6 +7,11 @@
       "notes": "## Opening\n- Introduce the app and your role in the security work.\n- State the testing scope and what is not in scope.\n- Keep the opening to about 45 seconds."
     },
     {
+      "id": "cyber-meet-team",
+      "title": "Meet the team | Intro video",
+      "notes": ""
+    },
+    {
       "id": "cyber-app-scope",
       "title": "The target | App, users, data, scope",
       "notes": "## Scope\n- Our own web app (port 8000) and API (port 3000), run locally\n## What we tested\n- Login, access control, tokens, checkout, injection and XSS"

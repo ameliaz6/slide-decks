@@ -207,6 +207,13 @@ const riskiest = [
     </DeckSlide>
 
     <DeckSlide
+        class="meet-team-slide"
+        backgroundVideo="/videos/meet-the-team.mp4"
+        notes={notesById["cyber-meet-team"]}
+    >
+    </DeckSlide>
+
+    <DeckSlide
         class="cyber-scope-slide"
         backgroundGradient="linear-gradient(112deg, #26377f 0%, #306b70 100%)"
         notes={notesById["cyber-app-scope"]}
@@ -1177,6 +1184,10 @@ const riskiest = [
         .scope-cards {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+    }
+
+    :global(.meet-team-slide .deck-logo) {
+        display: none;
     }
 
     :global(.cyber-title-slide) {
