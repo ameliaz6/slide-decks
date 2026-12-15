@@ -6,6 +6,166 @@ import presenterNotes from "../../data/presenter-notes.json";
 const notesById = Object.fromEntries(
     presenterNotes.slides.map((slide) => [slide.id, slide.notes]),
 );
+
+const strideColours: Record<string, string> = {
+    S: "rgb(47, 85, 212)",
+    T: "rgb(201, 74, 60)",
+    R: "rgb(160, 101, 10)",
+    I: "rgb(194, 54, 94)",
+    D: "rgb(19, 115, 102)",
+    E: "rgb(124, 58, 237)",
+};
+
+type Risk = "Critical" | "High" | "Medium" | "Low";
+
+interface Threat {
+    id: string;
+    goal: string;
+    fix: string;
+    risk: Risk;
+    accepted?: boolean;
+    tested: boolean;
+}
+
+interface StrideSlide {
+    letter: string;
+    name: string;
+    noteId: string;
+    threats: Threat[];
+}
+
+const strideSlides: StrideSlide[] = [
+    {
+        letter: "S",
+        name: "Spoofing",
+        noteId: "cyber-stride-s",
+        threats: [
+            {
+                id: "S1",
+                goal: "Stop password guessing",
+                fix: "5 failed tries per email, 30 per IP",
+                risk: "High",
+                tested: true,
+            },
+        ],
+    },
+    {
+        letter: "T",
+        name: "Tampering",
+        noteId: "cyber-stride-t",
+        threats: [
+            {
+                id: "T1",
+                goal: "Stop price and SQL tampering",
+                fix: "The server sets every price",
+                risk: "Low",
+                tested: true,
+            },
+            {
+                id: "T2",
+                goal: "Clear frontend image CVEs",
+                fix: "Shipped without the bundled npm",
+                risk: "Critical",
+                tested: false,
+            },
+            {
+                id: "T3",
+                goal: "Block CSRF",
+                fix: "No fix needed: the token isn't a cookie",
+                risk: "Low",
+                accepted: true,
+                tested: false,
+            },
+        ],
+    },
+    {
+        letter: "R",
+        name: "Repudiation",
+        noteId: "cyber-stride-r",
+        threats: [
+            {
+                id: "R1",
+                goal: "Prove who changed what",
+                fix: "An audit log line for every admin action",
+                risk: "Medium",
+                tested: true,
+            },
+        ],
+    },
+    {
+        letter: "I",
+        name: "Information disclosure",
+        noteId: "cyber-stride-i",
+        threats: [
+            {
+                id: "I1",
+                goal: "Make stolen secrets useless",
+                fix: "Every token is checked against a stored session",
+                risk: "Medium",
+                tested: true,
+            },
+            {
+                id: "I2",
+                goal: "Stop header leaks",
+                fix: "helmet and no-store on the API",
+                risk: "Low",
+                tested: true,
+            },
+        ],
+    },
+    {
+        letter: "D",
+        name: "Denial of service",
+        noteId: "cyber-stride-d",
+        threats: [
+            {
+                id: "D1",
+                goal: "Survive a restart",
+                fix: "Encrypted admin backup and restore",
+                risk: "Critical",
+                tested: true,
+            },
+            {
+                id: "D2",
+                goal: "Clear backend image CVEs",
+                fix: "Packages upgraded at build time",
+                risk: "High",
+                tested: false,
+            },
+        ],
+    },
+    {
+        letter: "E",
+        name: "Elevation of privilege",
+        noteId: "cyber-stride-e",
+        threats: [
+            {
+                id: "E1",
+                goal: "Stop a fake admin session",
+                fix: "Secure cookie, strict token checks, CSP",
+                risk: "Low",
+                tested: true,
+            },
+        ],
+    },
+];
+
+const riskiest = [
+    {
+        level: "Critical",
+        items: [
+            { id: "D1", title: "Data wiped on restart", decision: "Encrypted admin backup and restore" },
+            { id: "T2", title: "Vulnerable frontend image", decision: "Shipped without the bundled npm" },
+        ],
+    },
+    {
+        level: "High",
+        items: [
+            { id: "S1", title: "Login brute force", decision: "Failed-login limits per email and IP" },
+            { id: "D2", title: "Vulnerable backend image", decision: "Packages upgraded at build time" },
+        ],
+    },
+];
 ---
 
 <DeckLayout title="Cyber Security | Final Presentation">
@@ -45,9 +205,980 @@ const notesById = Object.fromEntries(
             </svg>
         </div>
     </DeckSlide>
+
+    <DeckSlide
+        class="cyber-scope-slide"
+        backgroundGradient="linear-gradient(112deg, #26377f 0%, #306b70 100%)"
+        notes={notesById["cyber-app-scope"]}
+    >
+        <div class="scope-copy">
+            <p class="scope-eyebrow">The target</p>
+            <h2>Cue Corner</h2>
+            <div class="scope-cards">
+                <article class="scope-card scope-visual-card fragment fade-up" data-fragment-index="0">
+                    <div class="scope-visual">
+                        <svg viewBox="0 0 320 200" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="78" y="34" width="164" height="132" rx="14" class="scope-fill" />
+                            <path d="M78 62h164" />
+                            <circle cx="95" cy="48" r="3" class="scope-dot" />
+                            <circle cx="108" cy="48" r="3" class="scope-dot" />
+                            <circle cx="121" cy="48" r="3" class="scope-dot" />
+                            <path d="M126 88h12l8 36h44l8-28h-58" />
+                            <circle cx="152" cy="138" r="5" />
+                            <circle cx="186" cy="138" r="5" />
+                            <circle cx="252" cy="150" r="26" class="scope-solid" />
+                            <circle cx="252" cy="150" r="10" />
+                        </svg>
+                    </div>
+                    <div class="scope-card-body">
+                        <h3>The app</h3>
+                        <p>Pool and snooker shop</p>
+                    </div>
+                </article>
+                <article class="scope-card scope-visual-card fragment fade-up" data-fragment-index="1">
+                    <div class="scope-visual">
+                        <svg viewBox="0 0 320 200" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="108" cy="66" r="26" />
+                            <path d="M60 160c0-30 22-48 48-48s48 18 48 48" />
+                            <circle cx="214" cy="66" r="26" />
+                            <path d="M166 160c0-30 22-48 48-48s48 18 48 48" />
+                            <path d="M262 128l22 8v16c0 13-9 21-22 26-13-5-22-13-22-26v-16z" class="scope-solid" />
+                            <path d="M252 152l8 8 14-16" />
+                        </svg>
+                    </div>
+                    <div class="scope-card-body">
+                        <h3>Users</h3>
+                        <p>Shoppers and admins</p>
+                    </div>
+                </article>
+                <article class="scope-card scope-visual-card fragment fade-up" data-fragment-index="2">
+                    <div class="scope-visual">
+                        <svg viewBox="0 0 320 200" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M90 44v96c0 12 31 22 70 22s70-10 70-22V44" class="scope-fill" />
+                            <ellipse cx="160" cy="44" rx="70" ry="22" class="scope-fill" />
+                            <path d="M90 76c0 12 31 22 70 22s70-10 70-22" />
+                            <path d="M90 108c0 12 31 22 70 22s70-10 70-22" />
+                            <rect x="226" y="124" width="50" height="40" rx="8" class="scope-solid" />
+                            <path d="M236 124v-12c0-10 7-16 15-16s15 6 15 16v12" />
+                            <circle cx="251" cy="144" r="4" />
+                        </svg>
+                    </div>
+                    <div class="scope-card-body">
+                        <h3>Data</h3>
+                        <p>Accounts, orders and reviews</p>
+                    </div>
+                </article>
+                <article class="scope-card scope-visual-card fragment fade-up" data-fragment-index="3">
+                    <div class="scope-visual">
+                        <svg viewBox="0 0 320 200" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="160" cy="100" r="76" class="scope-fill" />
+                            <circle cx="160" cy="100" r="50" />
+                            <circle cx="160" cy="100" r="24" />
+                            <circle cx="160" cy="100" r="5" class="scope-dot" />
+                            <path d="M160 12v30M160 158v30M72 100h30M218 100h30" />
+                        </svg>
+                    </div>
+                    <div class="scope-card-body">
+                        <h3>In scope</h3>
+                        <p>Our own web app and API</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="threat-slide light-slide" notes={notesById["cyber-threat-model"]}>
+        <div class="threat-copy">
+            <header class="threat-heading">
+                <div>
+                    <p class="threat-eyebrow">Threat model</p>
+                    <h2>What can go wrong</h2>
+                </div>
+                <ul class="threat-key" aria-label="STRIDE categories">
+                    <li><span class="tm-badge tm-badge-key s">S</span>Spoofing</li>
+                    <li><span class="tm-badge tm-badge-key t">T</span>Tampering</li>
+                    <li><span class="tm-badge tm-badge-key r">R</span>Repudiation</li>
+                    <li><span class="tm-badge tm-badge-key i">I</span>Information disclosure</li>
+                    <li><span class="tm-badge tm-badge-key d">D</span>Denial of service</li>
+                    <li><span class="tm-badge tm-badge-key e">E</span>Elevation of privilege</li>
+                </ul>
+            </header>
+
+            <div class="tm-diagram">
+                <svg viewBox="0 0 1380 520" aria-hidden="true">
+                    <defs>
+                        <marker id="tm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                            <path d="M0 0L10 5L0 10z" fill="#111111" />
+                        </marker>
+                    </defs>
+                    <rect x="1" y="268" width="210" height="177" class="tm-zone tm-zone-net" />
+                    <rect x="414" y="1" width="965" height="494" class="tm-zone tm-zone-cloud" />
+                    <path d="M440 350H190" class="tm-flow" />
+                    <path d="M190 395H440" class="tm-flow" />
+                    <path d="M610 385H790Q815 385 815 360V335Q815 310 835 310H845" class="tm-flow" />
+                    <path d="M610 152H805Q825 152 825 172V225Q825 245 845 245" class="tm-flow tm-flow-dotted" />
+                    <path d="M1020 230H1038Q1050 230 1050 218V157Q1050 145 1062 145H1190" class="tm-flow" />
+                    <path d="M1020 300H1038Q1050 300 1050 312V363Q1050 375 1062 375H1190" class="tm-flow tm-flow-dotted" />
+                </svg>
+
+                <p class="tm-zone-label tm-zone-label-net">INTERNET</p>
+                <p class="tm-zone-label tm-zone-label-cloud">YOUR CLOUD · Azure</p>
+
+                <article class="tm-node tm-entity" style="left: 20px; top: 322px; width: 170px; height: 100px;">
+                    <h3>User</h3>
+                    <p class="tm-type">Entity</p>
+                    <div class="tm-badges">
+                        <span class="tm-badge s">S1</span>
+                    </div>
+                </article>
+
+                <article class="tm-node" style="left: 440px; top: 300px; width: 170px; height: 140px;">
+                    <h3>Web app</h3>
+                    <p class="tm-type">Process</p>
+                    <div class="tm-badges">
+                        <span class="tm-badge t">T2</span>
+                        <span class="tm-badge e">E1</span>
+                    </div>
+                </article>
+
+                <article class="tm-node" style="left: 845px; top: 178px; width: 175px; height: 174px;">
+                    <h3>API</h3>
+                    <p class="tm-type">Process</p>
+                    <div class="tm-badges">
+                        <span class="tm-badge t">T1</span>
+                        <span class="tm-badge t">T3</span>
+                        <span class="tm-badge r">R1</span>
+                        <span class="tm-badge i">I2</span>
+                        <span class="tm-badge d">D2</span>
+                    </div>
+                </article>
+
+                <article class="tm-node tm-store" style="left: 440px; top: 62px; width: 170px; height: 180px;">
+                    <svg class="tm-cylinder" viewBox="0 0 170 180" aria-hidden="true">
+                        <path d="M2 24V156A83 22 0 0 0 168 156V24A83 22 0 0 1 2 24Z" />
+                        <ellipse cx="85" cy="24" rx="83" ry="22" />
+                    </svg>
+                    <h3>Key Vault</h3>
+                    <p class="tm-type">Store</p>
+                    <div class="tm-badges">
+                        <span class="tm-badge i">I1</span>
+                    </div>
+                </article>
+
+                <article class="tm-node tm-store" style="left: 1190px; top: 55px; width: 170px; height: 180px;">
+                    <svg class="tm-cylinder" viewBox="0 0 170 180" aria-hidden="true">
+                        <path d="M2 24V156A83 22 0 0 0 168 156V24A83 22 0 0 1 2 24Z" />
+                        <ellipse cx="85" cy="24" rx="83" ry="22" />
+                    </svg>
+                    <h3>Database</h3>
+                    <p class="tm-type">Store</p>
+                    <div class="tm-badges">
+                        <span class="tm-badge d">D1</span>
+                    </div>
+                </article>
+
+                <article class="tm-node tm-store" style="left: 1190px; top: 285px; width: 170px; height: 180px;">
+                    <svg class="tm-cylinder" viewBox="0 0 170 180" aria-hidden="true">
+                        <path d="M2 24V156A83 22 0 0 0 168 156V24A83 22 0 0 1 2 24Z" />
+                        <ellipse cx="85" cy="24" rx="83" ry="22" />
+                    </svg>
+                    <h3>Log Analytics</h3>
+                    <p class="tm-type">Store</p>
+                    <p class="tm-note">audit logs</p>
+                </article>
+
+                <p class="tm-label" style="left: 315px; top: 350px;"><span class="tm-badge tm-badge-sm e">E1</span>cookie</p>
+                <p class="tm-label" style="left: 315px; top: 395px;"><span class="tm-badge tm-badge-sm s">S1</span>password</p>
+                <p class="tm-label tm-label-center" style="left: 712px; top: 385px;">JWT +<br />X-Forwarded-For</p>
+                <p class="tm-label" style="left: 705px; top: 152px;">secrets</p>
+                <p class="tm-label" style="left: 1126px; top: 145px;">SQL</p>
+                <p class="tm-label tm-label-center" style="left: 1116px; top: 375px;">JSON audit<br />logs</p>
+            </div>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide
+        class="threat-summary-slide"
+        backgroundGradient="linear-gradient(112deg, #26377f 0%, #306b70 100%)"
+        notes={notesById["cyber-threat-table"]}
+    >
+        <div class="scope-copy">
+            <p class="scope-eyebrow">Threat decisions</p>
+            <h2>Where we landed</h2>
+            <div class="summary-stats">
+                <article class="scope-card fragment fade-up" data-fragment-index="0">
+                    <p class="summary-number" data-count-to="0">0</p>
+                    <h3>Open</h3>
+                    <p>Nothing left unresolved</p>
+                </article>
+                <article class="scope-card fragment fade-up" data-fragment-index="1">
+                    <p class="summary-number" data-count-to="10">10</p>
+                    <h3>Mitigated</h3>
+                    <p>Includes 1 accepted risk (T3)</p>
+                </article>
+                <article class="scope-card fragment fade-up" data-fragment-index="2">
+                    <p class="summary-number" data-count-to="7">7</p>
+                    <h3>Automated tests</h3>
+                    <p>Covering 7 of the 10 threats</p>
+                </article>
+            </div>
+            <p class="scope-tested fragment fade-up" data-fragment-index="3">
+                <span>By risk</span> 2 Critical · 2 High · 2 Medium · 4 Low
+            </p>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="riskiest-slide light-slide" notes={notesById["cyber-riskiest"]}>
+        <div class="stride-copy">
+            <header class="stride-header">
+                <div class="stride-title">
+                    <div>
+                        <p class="threat-eyebrow risk-eyebrow">Biggest decisions</p>
+                        <h2 class="risk-title">The four riskiest threats</h2>
+                    </div>
+                </div>
+            </header>
+            <div class="risk-panels">
+                {riskiest.map((group, index) => (
+                    <div
+                        class={`risk-panel risk-panel-${group.level.toLowerCase()} fragment fade-up`}
+                        data-fragment-index={index}
+                    >
+                        <span class={`risk-chip risk-${group.level.toLowerCase()}`}>{group.level}</span>
+                        {group.items.map((item) => (
+                            <div class="risk-item">
+                                <span class={`tm-badge ${item.id[0].toLowerCase()}`}>{item.id}</span>
+                                <div>
+                                    <h3>{item.title}</h3>
+                                    <p>{item.decision}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                ))}
+            </div>
+        </div>
+    </DeckSlide>
+
+    {strideSlides.map((slide) => {
+        const letterClass = slide.letter.toLowerCase();
+        return (
+            <DeckSlide class="stride-slide light-slide" notes={notesById[slide.noteId]}>
+                <div class="stride-copy" style={`--accent: ${strideColours[slide.letter]}`}>
+                    <header class="stride-header">
+                        <div class="stride-title">
+                            <span class={`stride-hero ${letterClass}`}>{slide.letter}</span>
+                            <div>
+                                <p class="threat-eyebrow">STRIDE</p>
+                                <h2>{slide.name}</h2>
+                            </div>
+                        </div>
+                        <ol class="stride-steps" aria-label="STRIDE progress">
+                            {Object.keys(strideColours).map((letter) => (
+                                <li
+                                    class:list={[
+                                        "tm-badge",
+                                        "stride-step",
+                                        letter === slide.letter ? letter.toLowerCase() : "is-dim",
+                                    ]}
+                                >
+                                    {letter}
+                                </li>
+                            ))}
+                        </ol>
+                    </header>
+
+                    <div class="stride-lines">
+                        <div class="stride-lines-head fragment fade-up" data-fragment-index="0">
+                            <span>Goal</span>
+                            <span>Fix</span>
+                        </div>
+                        {slide.threats.map((threat, index) => (
+                            <div class="stride-line fragment fade-up" data-fragment-index={index}>
+                                <span class={`tm-badge ${letterClass}`}>{threat.id}</span>
+                                <div>
+                                    <h3>{threat.goal}</h3>
+                                    <div class="stride-chips">
+                                        <span class={`risk-chip risk-${threat.risk.toLowerCase()}`}>{threat.risk}</span>
+                                        {threat.accepted && <span class="status-chip">Accepted</span>}
+                                        <span class:list={["status-chip", threat.tested ? "is-tested" : "is-untested"]}>
+                                            {threat.tested ? "✓ Tested" : "Not tested"}
+                                        </span>
+                                    </div>
+                                </div>
+                                <span class="stride-arrow" aria-hidden="true">→</span>
+                                <p>{threat.fix}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </DeckSlide>
+        );
+    })}
 </DeckLayout>
 
+<script>
+    // Each summary number counts up from 0 when its box is revealed, and resets when it is hidden again.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const STEP_MS = 110;
+
+    document.querySelectorAll<HTMLElement>("[data-count-to]").forEach((el) => {
+        const target = Number(el.dataset.countTo);
+        const box = el.closest(".fragment");
+        let frame = 0;
+
+        const show = (value: number) => {
+            el.textContent = String(value);
+        };
+
+        const reset = () => {
+            cancelAnimationFrame(frame);
+            show(reduceMotion ? target : 0);
+        };
+
+        const play = () => {
+            cancelAnimationFrame(frame);
+            if (reduceMotion || target === 0) return show(target);
+            const start = performance.now();
+            const duration = target * STEP_MS;
+            const tick = (now: number) => {
+                const progress = Math.min((now - start) / duration, 1);
+                show(Math.round(progress * target));
+                if (progress < 1) frame = requestAnimationFrame(tick);
+            };
+            frame = requestAnimationFrame(tick);
+        };
+
+        reset();
+        if (!box) return;
+
+        let wasVisible = box.classList.contains("visible");
+        new MutationObserver(() => {
+            const isVisible = box.classList.contains("visible");
+            if (isVisible && !wasVisible) play();
+            if (!isVisible && wasVisible) reset();
+            wasVisible = isVisible;
+        }).observe(box, { attributes: true, attributeFilter: ["class"] });
+    });
+</script>
+
 <style>
+    :global(.threat-slide .deck-logo),
+    :global(.stride-slide .deck-logo),
+    :global(.riskiest-slide .deck-logo) {
+        top: 38px;
+        left: 110px;
+        max-width: 145px;
+        max-height: 36px;
+    }
+
+    .threat-copy {
+        position: absolute;
+        top: 112px;
+        right: 110px;
+        bottom: 40px;
+        left: 110px;
+        z-index: 2;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .threat-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .threat-eyebrow {
+        margin: 0 0 8px;
+        color: #466f36;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .threat-heading h2 {
+        margin: 0;
+        color: var(--deck-blue);
+        font-size: 46px;
+        line-height: 1.1;
+    }
+
+    .threat-key {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 36px;
+        margin: 0;
+        padding: 0;
+        color: rgb(43, 47, 107);
+        font-size: 18px;
+        font-weight: 600;
+        list-style: none;
+    }
+
+    .threat-key li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .threat-key .tm-badge-key {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .s { background: rgb(47, 85, 212); }
+    .t { background: rgb(201, 74, 60); }
+    .r { background: rgb(160, 101, 10); }
+    .i { background: rgb(194, 54, 94); }
+    .d { background: rgb(19, 115, 102); }
+    .e { background: rgb(124, 58, 237); }
+
+    .tm-diagram {
+        position: relative;
+        width: 1380px;
+        height: 520px;
+    }
+
+    .tm-diagram > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .tm-zone {
+        fill: #ffffff;
+        stroke-width: 2;
+        stroke-dasharray: 6 4;
+    }
+
+    .tm-zone-net { stroke: #b23b3b; }
+    .tm-zone-cloud { stroke: #3d6b2f; }
+
+    .tm-flow {
+        fill: none;
+        stroke: #111111;
+        stroke-width: 2.5;
+        marker-end: url(#tm-arrow);
+    }
+
+    .tm-flow-dotted {
+        stroke-dasharray: 1 5;
+        stroke-linecap: round;
+    }
+
+    .tm-zone-label {
+        position: absolute;
+        margin: 0;
+        font-size: 17px;
+        text-align: center;
+    }
+
+    .tm-zone-label-net {
+        top: 278px;
+        left: 1px;
+        width: 210px;
+        color: #b23b3b;
+    }
+
+    .tm-zone-label-cloud {
+        top: 12px;
+        left: 414px;
+        width: 965px;
+        color: #3d6b2f;
+    }
+
+    .tm-node {
+        position: absolute;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        border: 2px solid #2b2f6b;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 3px 5px 10px rgba(31, 40, 90, 0.18);
+        color: rgb(43, 47, 107);
+        text-align: center;
+    }
+
+    .tm-entity {
+        border-style: dashed;
+        box-shadow: none;
+    }
+
+    .tm-store {
+        justify-content: flex-end;
+        padding-bottom: 26px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .tm-cylinder {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(3px 5px 5px rgba(31, 40, 90, 0.2));
+    }
+
+    .tm-cylinder path,
+    .tm-cylinder ellipse {
+        fill: #ffffff;
+        stroke: #2b2f6b;
+        stroke-width: 3;
+    }
+
+    .tm-node > :not(svg) {
+        position: relative;
+    }
+
+    .tm-node h3 {
+        margin: 0;
+        font-size: 23px;
+        line-height: 1.15;
+    }
+
+    .tm-type {
+        margin: 2px 0 8px;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    .tm-badges {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .tm-note {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .tm-badge {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .tm-badge-sm {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .tm-label {
+        position: absolute;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 3px 8px;
+        transform: translate(-50%, -50%);
+        border-radius: 4px;
+        background: #d9dbe3;
+        color: rgb(43, 47, 107);
+        font-size: 18px;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .tm-label:has(.tm-badge) {
+        padding-left: 4px;
+    }
+
+    .tm-label-center {
+        display: block;
+        text-align: center;
+    }
+
+    .stride-copy {
+        --statement: 34px;
+        position: absolute;
+        top: 104px;
+        right: 110px;
+        bottom: 44px;
+        left: 110px;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .stride-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .stride-title {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .stride-title h2 {
+        margin: 0;
+        color: var(--deck-blue);
+        font-size: 46px;
+        line-height: 1.1;
+    }
+
+    .stride-hero {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        color: #ffffff;
+        font-size: 44px;
+        font-weight: 700;
+    }
+
+    .stride-steps {
+        display: flex;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .stride-step {
+        width: 38px;
+        height: 38px;
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .stride-step.is-dim {
+        background: #e6eaf5;
+        color: #97a1c0;
+    }
+
+    .stride-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    .stride-lines {
+        display: grid;
+        flex: 1;
+        align-content: start;
+        gap: 18px;
+        margin-top: 8px;
+    }
+
+    .stride-lines-head,
+    .stride-line {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) 56px minmax(0, 1fr);
+        align-items: center;
+        column-gap: 24px;
+    }
+
+    .stride-lines-head {
+        padding: 0 32px 0 40px;
+        color: var(--accent);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .stride-lines-head span:first-child { grid-column: 2; }
+    .stride-lines-head span:last-child { grid-column: 4; }
+
+    .stride-line {
+        min-height: 170px;
+        padding: 24px 32px;
+        border-left: 8px solid var(--accent);
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 18px 40px rgba(31, 60, 118, 0.1);
+    }
+
+    .stride-line .tm-badge {
+        width: 56px;
+        height: 56px;
+        font-size: 20px;
+    }
+
+    .stride-line h3 {
+        margin: 0 0 10px;
+        color: var(--deck-blue);
+        font-size: var(--statement);
+        line-height: 1.2;
+    }
+
+    .stride-line p {
+        margin: 0;
+        color: rgb(43, 47, 107);
+        font-size: var(--statement);
+        line-height: 1.25;
+    }
+
+    .stride-line .stride-arrow {
+        font-size: 40px;
+    }
+
+    .stride-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .risk-chip,
+    .status-chip {
+        display: inline-block;
+        padding: 4px 14px;
+        border-radius: 999px;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .risk-critical { background: #b42335; color: #ffffff; }
+    .risk-high { background: #d9622b; color: #ffffff; }
+    .risk-medium { background: #f3d37a; color: #4a3500; }
+    .risk-low { background: #e1ecd6; color: #3d6b2f; }
+
+    .status-chip {
+        border: 1.5px solid #b9c3de;
+        background: #ffffff;
+        color: #53628b;
+    }
+
+    .status-chip.is-tested {
+        border-color: #3d6b2f;
+        color: #3d6b2f;
+    }
+
+    .summary-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+        margin-top: 48px;
+    }
+
+    .scope-card .summary-number {
+        margin: 0 0 8px;
+        color: #b6e989;
+        font-size: 108px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .stride-title .risk-eyebrow {
+        font-size: 20px;
+    }
+
+    .stride-title .risk-title {
+        font-size: 66px;
+        line-height: 1.05;
+    }
+
+    .risk-panels {
+        display: grid;
+        flex: 1;
+        align-content: start;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        margin-top: 31px;
+    }
+
+    .risk-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 48px;
+        padding: 44px 44px 60px;
+        border-radius: 24px;
+    }
+
+    .risk-panel-critical { background: #fbe9eb; }
+    .risk-panel-high { background: #fdeee3; }
+
+    .risk-panel .risk-chip {
+        padding: 6px 20px;
+        font-size: 20px;
+    }
+
+    .risk-item {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .risk-item .tm-badge {
+        width: 64px;
+        height: 64px;
+        font-size: 22px;
+    }
+
+    .risk-item h3 {
+        margin: 0 0 6px;
+        color: var(--deck-blue);
+        font-size: var(--statement);
+        line-height: 1.15;
+    }
+
+    .risk-item p {
+        margin: 0;
+        color: #53628b;
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .scope-copy {
+        position: absolute;
+        top: 150px;
+        right: 130px;
+        bottom: 90px;
+        left: 130px;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .scope-eyebrow {
+        margin: 0 0 18px;
+        color: #b6e989;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .scope-copy h2 {
+        margin: 0;
+        color: var(--deck-white);
+        font-size: 72px;
+        line-height: 1.05;
+    }
+
+    .scope-cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 44px;
+    }
+
+    .scope-card {
+        padding: 30px 26px;
+        border: 1px solid rgba(215, 241, 238, 0.18);
+        border-top: 6px solid #b6e989;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.07);
+    }
+
+    .scope-visual-card {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .scope-visual {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 240px;
+        border-bottom: 1px solid rgba(215, 241, 238, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .scope-visual svg {
+        width: 80%;
+        height: 86%;
+        stroke: #b6e989;
+        stroke-width: 3.5;
+    }
+
+    .scope-visual .scope-fill {
+        fill: rgba(182, 233, 137, 0.14);
+    }
+
+    .scope-visual .scope-solid {
+        fill: #2d4a7e;
+    }
+
+    .scope-visual .scope-dot {
+        fill: #b6e989;
+    }
+
+    .scope-card-body {
+        padding: 24px 26px 30px;
+    }
+
+    .scope-card h3 {
+        margin: 0 0 12px;
+        color: var(--deck-white);
+        font-size: 30px;
+        line-height: 1.15;
+    }
+
+    .scope-card p {
+        margin: 0;
+        color: rgba(238, 248, 239, 0.8);
+        font-size: 22px;
+        line-height: 1.35;
+    }
+
+    .scope-tested {
+        margin: auto 0 0;
+        padding-top: 22px;
+        border-top: 1px solid rgba(182, 233, 137, 0.45);
+        color: rgba(238, 248, 239, 0.8);
+        font-size: 22px;
+    }
+
+    .scope-tested span {
+        display: inline-block;
+        min-width: 110px;
+        color: #b6e989;
+        font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+        .scope-copy {
+            right: 60px;
+            left: 60px;
+        }
+
+        .scope-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
     :global(.cyber-title-slide) {
         background: linear-gradient(112deg, #26377f 0%, #306b70 100%) !important;
     }
