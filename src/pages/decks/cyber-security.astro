@@ -1,0 +1,211 @@
+---
+import DeckLayout from "../../layouts/DeckLayout.astro";
+import DeckSlide from "../../components/DeckSlide.astro";
+import presenterNotes from "../../data/presenter-notes.json";
+
+const notesById = Object.fromEntries(
+    presenterNotes.slides.map((slide) => [slide.id, slide.notes]),
+);
+---
+
+<DeckLayout title="Cyber Security | Final Presentation">
+    <DeckSlide class="title-slide cyber-title-slide" notes={notesById["cyber-cover"]}>
+        <div class="automation-copy cyber-cover-copy">
+            <p class="automation-eyebrow cyber-eyebrow">Final Presentation</p>
+            <h1>Cyber <span>Security</span></h1>
+            <p class="cyber-byline">
+                <span>By the Achievers</span>
+                Amelia · Jack · Sophia · Ryan
+            </p>
+        </div>
+        <div class="cyber-title-art" aria-hidden="true">
+            <svg viewBox="0 0 500 600" fill="none">
+                <defs>
+                    <linearGradient id="cyber-lock-gradient" x1="100" y1="90" x2="400" y2="510" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#b6e989" />
+                        <stop offset="1" stop-color="#8bcfbe" />
+                    </linearGradient>
+                    <linearGradient id="cyber-shield-fill" x1="150" y1="110" x2="350" y2="500" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#a8e46d" stop-opacity=".15" />
+                        <stop offset="1" stop-color="#8bcfbe" stop-opacity=".03" />
+                    </linearGradient>
+                </defs>
+                <circle cx="250" cy="300" r="220" class="cyber-shield-halo" />
+                <path d="M92 147A220 220 0 0 1 373 118M408 453A220 220 0 0 1 127 482" class="cyber-shield-arc" />
+                <circle cx="92" cy="147" r="4" class="cyber-shield-dot" />
+                <circle cx="408" cy="453" r="4" class="cyber-shield-dot" />
+                <path d="M250 93L402 157V274C402 384 342 458 250 507C158 458 98 384 98 274V157L250 93Z" class="cyber-shield" />
+                <path d="M250 119L379 174V274C379 371 328 439 250 481C172 439 121 371 121 274V174L250 119Z" class="cyber-shield-inner" />
+                <g transform="translate(250 305) scale(1.25) translate(-250 -305)">
+                    <path d="M218 292V271C218 253 232 239 250 239C268 239 282 253 282 271V292" class="cyber-lock-shackle" />
+                    <rect x="198" y="292" width="104" height="82" rx="8" class="cyber-lock-body" />
+                    <circle cx="250" cy="329" r="6" class="cyber-lock-keyhole" />
+                    <path d="M250 335V348" class="cyber-lock-keyhole-stem" />
+                </g>
+            </svg>
+        </div>
+    </DeckSlide>
+</DeckLayout>
+
+<style>
+    :global(.cyber-title-slide) {
+        background: linear-gradient(112deg, #26377f 0%, #306b70 100%) !important;
+    }
+
+    .cyber-cover-copy {
+        top: 290px;
+        max-width: 900px;
+    }
+
+    .cyber-eyebrow::before {
+        width: 22px;
+    }
+
+    .cyber-cover-copy h1 {
+        max-width: 900px;
+        margin-bottom: 20px;
+        font-size: 96px;
+        letter-spacing: -0.045em;
+        line-height: 1.02;
+    }
+
+    .cyber-cover-copy h1 span {
+        color: var(--deck-white);
+    }
+
+    .cyber-cover-copy h1::after {
+        display: block;
+        width: 82px;
+        height: 5px;
+        margin-top: 20px;
+        border-radius: 3px;
+        background: #8bd76a;
+        content: "";
+    }
+
+    .cyber-byline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin: 22px 0 0;
+        color: rgba(238, 248, 239, 0.76);
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    .cyber-byline span {
+        color: #b6e989;
+        font-weight: 600;
+    }
+
+    .cyber-title-art {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        right: clamp(80px, 7vw, 120px);
+        width: min(600px, 42vw);
+        height: 625px;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .cyber-title-art svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 0 24px rgba(117, 203, 79, 0.12));
+        animation: cyber-float 6s ease-in-out infinite;
+    }
+
+    .cyber-shield-halo {
+        stroke: rgba(215, 241, 238, 0.2);
+        stroke-width: 1;
+    }
+
+    .cyber-shield-halo,
+    .cyber-shield-arc,
+    .cyber-shield-dot {
+        animation: cyber-glow 6s ease-in-out infinite;
+    }
+
+    .cyber-shield-arc {
+        stroke: rgba(182, 233, 137, 0.65);
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+
+    .cyber-shield-dot,
+    .cyber-lock-keyhole {
+        fill: #b6e989;
+    }
+
+    .cyber-shield {
+        fill: url(#cyber-shield-fill);
+        stroke: url(#cyber-lock-gradient);
+        stroke-width: 3;
+        stroke-linejoin: round;
+    }
+
+    .cyber-shield-inner {
+        stroke: rgba(215, 241, 238, 0.25);
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+    }
+
+    .cyber-lock-shackle {
+        stroke: url(#cyber-lock-gradient);
+        stroke-width: 5;
+        stroke-linecap: round;
+    }
+
+    .cyber-lock-body {
+        fill: rgba(168, 228, 109, 0.1);
+        stroke: url(#cyber-lock-gradient);
+        stroke-width: 3;
+    }
+
+    .cyber-lock-keyhole-stem {
+        stroke: #b6e989;
+        stroke-width: 4;
+        stroke-linecap: round;
+    }
+
+    @keyframes cyber-glow {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+
+    @keyframes cyber-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .cyber-shield-halo,
+        .cyber-shield-arc,
+        .cyber-shield-dot {
+            animation: none;
+        }
+
+        .cyber-title-art svg {
+            animation: none;
+        }
+    }
+
+    @media (max-width: 760px) {
+        .cyber-cover-copy {
+            top: 250px;
+            max-width: 600px;
+        }
+
+        .cyber-cover-copy h1 {
+            font-size: 68px;
+        }
+
+        .cyber-title-art {
+            right: 80px;
+            width: 380px;
+            opacity: 0.46;
+        }
+    }
+</style>
