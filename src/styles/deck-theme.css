@@ -642,3 +642,8 @@ body {
         animation: none !important;
     }
 }
+
+/* Reveal's own "Unmute video" overlay button */
+.reveal .r-media-play-button {
+    display: none;
+}

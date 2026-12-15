@@ -322,6 +322,40 @@ const { title = "Slide Deck" } = Astro.props;
         deck.on("slidechanged", syncSlideAudio);
         deck.on("ready", syncSlideAudio);
 
+        // Background videos should play with sound. Reveal only starts them after they finish loading,
+        // which browsers can reject as "not a user gesture" and then silently mute the video. Starting it
+        // here, inside the keypress/click that changed the slide, is allowed to play with sound.
+        // If the browser still refuses, the video plays silently and gets its sound on the next key or click.
+        const currentVideo = () =>
+            deck.getSlideBackground(deck.getCurrentSlide())?.querySelector<HTMLVideoElement>("video") ?? null;
+
+        const playWithSound = (video: HTMLVideoElement) => {
+            video.muted = false;
+            video.removeAttribute("data-muted-by-reveal");
+            video.volume = 1;
+            return video.play();
+        };
+
+        const startVideoWithSound = () => {
+            if (window.self !== window.top) return;
+            const video = currentVideo();
+            if (!video || video.hasAttribute("data-background-video-muted")) return;
+            video.currentTime = 0;
+            playWithSound(video).catch(() => {
+                video.muted = true;
+                void video.play().catch(() => {});
+            });
+        };
+        deck.on("slidechanged", startVideoWithSound);
+        deck.on("ready", startVideoWithSound);
+
+        const unmuteOnGesture = () => {
+            const video = currentVideo();
+            if (video && !video.ended && video.muted) video.muted = false;
+        };
+        document.addEventListener("pointerdown", unmuteOnGesture);
+        document.addEventListener("keydown", unmuteOnGesture);
+
         // Fragments on the current slide reveal themselves one after another;
         // moving to the next slide still waits for the presenter.
         const FRAGMENT_DELAY_MS = 900;
