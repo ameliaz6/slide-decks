@@ -67,19 +67,44 @@
       "notes": "## Walk the loop\n- Map the threat and choose a check.\n- Discover or scan the relevant area.\n- Confirm impact safely in your own lab or non-production environment.\n- Link every tool to the STRIDE category it helped investigate."
     },
     {
+      "id": "cyber-tool-map",
+      "title": "Tool map | Which tool for which STRIDE threat",
+      "notes": ""
+    },
+    {
       "id": "cyber-best-finding",
       "title": "Best finding | Evidence-led case",
       "notes": "## Finding report\n- Explain where and how you found the issue.\n- Lead with the impact, in plain language.\n- Summarize the fix and show the test or reproduction that proves it is resolved.\n- Do not expose secrets or reveal unnecessary exploitation detail."
     },
     {
+      "id": "cyber-devsecops-checks",
+      "title": "DevSecOps | What fails the build",
+      "notes": ""
+    },
+    {
+      "id": "cyber-devsecops-reports",
+      "title": "DevSecOps | What only reports",
+      "notes": ""
+    },
+    {
       "id": "cyber-devsecops",
-      "title": "DevSecOps | Security at each stage",
+      "title": "DevSecOps | The whole pipeline",
       "notes": "## Pipeline evidence\n- Show which checks run in the pull request pipeline and at each later stage.\n- Demonstrate a planted problem causing the relevant check to fail.\n- Explain whether the failure blocks merge or deployment and why."
+    },
+    {
+      "id": "cyber-devsecops-planted",
+      "title": "DevSecOps | Planted problem fails the build",
+      "notes": ""
     },
     {
       "id": "cyber-asvs",
       "title": "OWASP ASVS L1 | What I proved",
       "notes": "## ASVS totals\n- State your pass, fail and N/A totals exactly.\n- Explain the evidence behind the strongest pass and the highest-risk fail.\n- Be honest about gaps that remain outside the sprint."
+    },
+    {
+      "id": "cyber-asvs-evidence",
+      "title": "OWASP ASVS L1 | Best and worst",
+      "notes": ""
     },
     {
       "id": "cyber-ai-critical",
@@ -88,8 +113,23 @@
     },
     {
       "id": "cyber-reflections",
-      "title": "Reflections | Risk, learning, next",
+      "title": "Reflections | Evaluating our system",
       "notes": "## Close honestly\n- State the risks you accepted and the reason behind each decision.\n- Explain what you would do differently next time.\n- Prioritize the next fixes and leave the audience with the strongest result."
+    },
+    {
+      "id": "cyber-achievometer-teaser",
+      "title": "The Achievometer is back",
+      "notes": ""
+    },
+    {
+      "id": "cyber-achievometer",
+      "title": "The Achievometer | 9.5/10",
+      "notes": ""
+    },
+    {
+      "id": "cyber-thank-you",
+      "title": "Thank you",
+      "notes": ""
     },
     {
       "id": "platforms-cover",
