@@ -132,6 +132,11 @@
       "notes": "- And now, by popular demand, the Achievometer is back\n- Drumroll please"
     },
     {
+      "id": "cyber-achievometer-quiet",
+      "title": "The Achievometer | 2/10",
+      "notes": "- (Quietly) Oh. Two out of ten\n- Let that sink in for a second\n- ...hang on, let's try that again"
+    },
+    {
       "id": "cyber-achievometer",
       "title": "The Achievometer | 9.5/10",
       "notes": "- We score ourselves 9.5 out of 10, almost fully achieving"
