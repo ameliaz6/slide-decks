@@ -3071,8 +3071,13 @@ const riskiest = [
             350ms both;
     }
 
+    :global(.achievometer-slide.present) .achievometer-score {
+        animation: achievometer-score-fade 900ms ease-out 2.6s both;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-        :global(.achievometer-slide.present .achievometer-needle) {
+        :global(.achievometer-slide.present .achievometer-needle),
+        :global(.achievometer-slide.present) .achievometer-score {
             animation: none;
         }
     }
@@ -3122,6 +3127,16 @@ const riskiest = [
 
         to {
             transform: rotate(1251deg);
+        }
+    }
+
+    @keyframes achievometer-score-fade {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
         }
     }
 
