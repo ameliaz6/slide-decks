@@ -17,7 +17,7 @@ const strideColours: Record<string, string> = {
 };
 
 const testingLoop = [
-    { name: "Map", purpose: "Pick a STRIDE threat and choose the check", tools: ["Threat model", "Testing log"] },
+    { name: "Map", purpose: "Spot threats, sort them by STRIDE and choose the check", tools: ["STRIDE", "Testing log"] },
     { name: "Discover", purpose: "Find what the app exposes", tools: ["httpx", "curl", "Gobuster"] },
     { name: "Scan", purpose: "Let tools sweep for known problems", tools: ["Nikto", "ZAP", "Trivy", "Gitleaks", "Checkov"] },
     { name: "Confirm", purpose: "Prove the impact safely, on our own app", tools: ["sqlmap", "curl", "Node + jose"] },
@@ -668,7 +668,7 @@ const riskiest = [
                 ))}
             </ol>
             <p class="scope-tested fragment fade-up" data-fragment-index="4">
-                <span>Then</span> Every finding goes back into the threat model
+                <span>Then</span> Every finding goes into the threat model
             </p>
         </div>
     </DeckSlide>
@@ -718,7 +718,7 @@ const riskiest = [
             <dl class="finding-rows">
                 <div class="finding-row fragment fade-up" data-fragment-index="0">
                     <dt>Found</dt>
-                    <dd>Threat modelling the login flow: nothing limited how many passwords could be tried</dd>
+                    <dd>Testing the login flow: nothing limited how many passwords could be tried</dd>
                 </div>
                 <div class="finding-row fragment fade-up" data-fragment-index="1">
                     <dt>Impact</dt>
@@ -2152,6 +2152,61 @@ const riskiest = [
         left: 0;
         height: 4px;
         background: rgba(215, 241, 238, 0.35);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+    }
+
+    /* Sequence per gate: the ✕ appears, the track draws on, then the text slides up */
+    :global(.reveal) .gate-track .gate.fragment.fade-up {
+        transform: none;
+        transition: opacity 150ms ease-out;
+    }
+
+    :global(.reveal) .gate-track .gate.fragment.visible::before {
+        transform: scaleX(1);
+    }
+
+    .gate-marker {
+        transform: scale(0.4);
+        opacity: 0;
+        transition:
+            transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+            opacity 120ms ease-out;
+    }
+
+    .gate-stage,
+    .gate h3,
+    .gate p {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+            opacity 1200ms ease-out,
+            transform 1450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-stage {
+        transition-delay: 350ms;
+    }
+
+    .gate h3 {
+        transition-delay: 500ms;
+    }
+
+    .gate p {
+        transition-delay: 650ms;
+    }
+
+    :global(.reveal) .gate-track .gate.visible .gate-marker {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    :global(.reveal) .gate-track .gate.visible .gate-stage,
+    :global(.reveal) .gate-track .gate.visible h3,
+    :global(.reveal) .gate-track .gate.visible p {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     .gate-marker {
