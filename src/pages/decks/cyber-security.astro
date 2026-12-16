@@ -133,13 +133,14 @@ const asvsTotals = [
     { status: "unverified", label: "Not verified", note: "Needs a live check", count: asvsCount("unverified") },
 ] as const;
 
-const plantedStrip = [
-    { name: "Scan for secrets", state: "failed" },
-    { name: "Build, lint and test", state: "skipped" },
-    { name: "Build images", state: "skipped" },
-    { name: "Terraform plan", state: "skipped" },
-    { name: "Push and deploy", state: "skipped" },
-] as const;
+// Shows part of a screenshot at its full width, cropped to a box in the source image's pixels.
+const SHOT_W = 1251;
+const SHOT_H = 768;
+const crop = (x: number, y: number, w: number, h: number) => ({
+    box: `aspect-ratio: ${w} / ${h};`,
+    img: `width: ${(SHOT_W / w) * 100}%; left: ${(-x / w) * 100}%; top: ${(-y / h) * 100}%;`,
+});
+const prCrop = crop(140, 195, 690, 365);
 
 interface Threat {
     id: string;
@@ -835,45 +836,69 @@ const riskiest = [
         </div>
     </DeckSlide>
 
-    <DeckSlide class="devsecops-planted-slide light-slide" notes={notesById["cyber-devsecops-planted"]}>
+    <DeckSlide class="demo-slide light-slide" notes={notesById["cyber-devsecops-planted"]}>
         <div class="stride-copy">
             <header class="stride-header">
                 <div class="stride-title">
                     <div>
-                        <p class="threat-eyebrow risk-eyebrow">Planted problem</p>
-                        <h2 class="risk-title">A planted secret fails the build</h2>
+                        <p class="threat-eyebrow risk-eyebrow">Live demo</p>
+                        <h2 class="risk-title">We planted a fake secret</h2>
                     </div>
                 </div>
             </header>
-            <ol class="planted-steps">
-                <li class="planted-step fragment fade-up" data-fragment-index="0">
-                    <span class="planted-number">01</span>
-                    <h3>Plant</h3>
-                    <p>Commit a fake API key on a pull request</p>
-                </li>
-                <li class="planted-step fragment fade-up" data-fragment-index="1">
-                    <span class="planted-number">02</span>
-                    <h3>Detect</h3>
-                    <p>Gitleaks scans the new commits and finds it</p>
-                </li>
-                <li class="planted-step fragment fade-up" data-fragment-index="2">
-                    <span class="planted-number">03</span>
-                    <h3>Fail</h3>
-                    <p>The step exits with an error, so the check goes red</p>
-                </li>
-            </ol>
-            <div class="planted-strip fragment fade-up" data-fragment-index="3">
-                <ol>
-                    {plantedStrip.map((job) => (
-                        <li class:list={["pipe-node", "planted-node", `is-${job.state}`]}>
-                            <p class="pipe-name">
-                                <span class="pipe-state" aria-hidden="true">{job.state === "failed" ? "✕" : "⊘"}</span>
-                                {job.name}
-                            </p>
-                        </li>
-                    ))}
-                </ol>
-                <p>Every later job needs the secret scan, so nothing else runs: no build, no image, no deploy.</p>
+            <div class="demo-cols">
+                <div class="demo-code fragment fade-up" data-fragment-index="0">
+                    <div class="term-bar" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                        <p>src/gitleaksTest.ts</p>
+                    </div>
+                    <pre><code><span class="code-comment">// TEMPORARY: fake credentials to verify</span>
+<span class="code-comment">// the gitleaks CI gate fails. Do not merge.</span>
+<span class="code-key">export const</span> <span class="code-name">api_key</span> =
+  <span class="code-str">"k8Zp3QvT9xRw2LmN7bYc5HdF1sGj4UeA"</span>;
+<span class="code-key">export const</span> <span class="code-name">client_secret</span> =
+  <span class="code-str">"p4Xz8Qw2Rt6Lm9Vb3Nc7Hd1Fs5Gj0KeY"</span>;</code></pre>
+                </div>
+                <figure class="demo-shot fragment fade-up" data-fragment-index="1">
+                    <div class="shot-crop" style={prCrop.box}>
+                        <img src="/images/demo-pr.png" alt="Pull request 99 on GitHub, with a failed check on the commit and a report from GitHub Advanced Security" style={prCrop.img} />
+                    </div>
+                    <figcaption>Pull request #99 on the backend</figcaption>
+                </figure>
+            </div>
+        </div>
+    </DeckSlide>
+
+    <DeckSlide class="demo-slide light-slide" notes={notesById["cyber-devsecops-demo-fail"]}>
+        <div class="stride-copy">
+            <header class="stride-header">
+                <div class="stride-title">
+                    <div>
+                        <p class="threat-eyebrow risk-eyebrow">Live demo</p>
+                        <h2 class="risk-title">The build fails at the first gate</h2>
+                    </div>
+                </div>
+            </header>
+            <div class="demo-cols demo-cols-run">
+                <figure class="demo-shot fragment fade-up" data-fragment-index="0">
+                    <img class="shot-img" src="/images/demo-jobs.png" alt="List of jobs in the run: Scan for secrets failed, every other job skipped" />
+                    <figcaption>Every later job is skipped</figcaption>
+                </figure>
+                <div class="demo-run">
+                    <figure class="demo-shot fragment fade-up" data-fragment-index="1">
+                        <img class="shot-img" src="/images/demo-run-summary.png" alt="Run status: Failure after 30 seconds" />
+                        <figcaption>Pull request run #332</figcaption>
+                    </figure>
+                    <figure class="demo-shot fragment fade-up" data-fragment-index="2">
+                        <div class="shot-crop" style="aspect-ratio: 1954 / 520;">
+                            <img src="/images/demo-graph.png" alt="Pipeline graph: Scan for secrets failed after 24 seconds, every later job skipped" style="width: 100%; left: 0; top: -21.2%;" />
+                        </div>
+                        <figcaption>Gitleaks stops the pipeline</figcaption>
+                    </figure>
+                    <p class="demo-takeaway fragment fade-up" data-fragment-index="3">
+                        Gitleaks failed the first job, so there was no build, no image and no deploy.
+                    </p>
+                </div>
             </div>
         </div>
     </DeckSlide>
@@ -1152,7 +1177,7 @@ const riskiest = [
     :global(.toolmap-slide .deck-logo),
     :global(.devsecops-map-slide .deck-logo),
     :global(.devsecops-reports-slide .deck-logo),
-    :global(.devsecops-planted-slide .deck-logo),
+    :global(.demo-slide .deck-logo),
     :global(.asvs-evidence-slide .deck-logo),
     :global(.reflections-slide .deck-logo),
     :global(.riskiest-slide .deck-logo) {
@@ -2239,99 +2264,95 @@ const riskiest = [
         color: rgb(43, 47, 107);
         font-size: 28px;
     }
-    .planted-steps {
+    .demo-cols {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 28px;
-        margin: 24px 0 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    .planted-step {
-        margin: 0;
-        padding: 26px 30px 30px;
-        border-top: 6px solid var(--deck-green);
-        border-radius: 16px;
-        background: #ffffff;
-        box-shadow: 0 18px 40px rgba(31, 60, 118, 0.1);
-    }
-
-    .planted-number {
-        display: block;
-        margin-bottom: 6px;
-        color: #466f36;
-        font-size: 20px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-    }
-
-    .planted-step h3 {
-        margin: 0 0 8px;
-        color: var(--deck-blue);
-        font-size: 36px;
-        line-height: 1.1;
-    }
-
-    .planted-step p {
-        margin: 0;
-        color: rgb(43, 47, 107);
-        font-size: 26px;
-        line-height: 1.3;
-    }
-
-    .planted-strip {
-        margin-top: 44px;
-    }
-
-    .planted-strip ol {
-        display: flex;
-        align-items: center;
+        grid-template-columns: 590px minmax(0, 1fr);
+        align-items: start;
         gap: 40px;
+        margin-top: 12px;
+    }
+
+    .demo-cols-run {
+        grid-template-columns: 340px minmax(0, 1fr);
+        gap: 56px;
+    }
+
+    .demo-code {
+        overflow: hidden;
+        border-radius: 16px;
+        background: #0f1a36;
+        box-shadow: 0 24px 50px rgba(15, 26, 54, 0.35);
+    }
+
+    .demo-code pre {
         margin: 0;
-        padding: 0;
-        list-style: none;
+        padding: 28px 30px 34px;
+        overflow: hidden;
+        color: #d7def5;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 18px;
+        line-height: 1.75;
+        white-space: pre;
     }
 
-    .planted-node {
+    .code-comment { color: #7b8cba; }
+    .code-key { color: #c3a0f5; }
+    .code-name { color: #8fd0ff; }
+    .code-str { color: #f3d37a; }
+
+    .demo-shot {
+        margin: 0;
+    }
+
+    .shot-crop {
         position: relative;
-        flex: 1;
-        justify-content: center;
-        min-height: 104px;
+        overflow: hidden;
+        border: 1px solid #d3daea;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 18px 40px rgba(31, 60, 118, 0.12);
     }
 
-    .planted-node:not(:last-child)::after {
-        content: "→";
+    .shot-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #d3daea;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 18px 40px rgba(31, 60, 118, 0.12);
+    }
+
+    .shot-crop img {
         position: absolute;
-        top: 50%;
-        right: -34px;
-        transform: translateY(-50%);
-        color: #97a1c0;
-        font-size: 28px;
-        font-weight: 700;
+        display: block;
+        max-width: none;
+        height: auto;
     }
 
-    .planted-node.is-failed {
-        border-color: #b42335;
-        background: #fbe9eb;
-        color: #b42335;
+    .demo-shot figcaption {
+        margin-top: 12px;
+        color: #53628b;
+        font-size: 20px;
     }
 
-    .planted-node.is-failed .pipe-state {
-        color: #b42335;
+    .demo-run {
+        display: grid;
+        gap: 22px;
+        max-width: 860px;
+        padding-top: 0;
     }
 
-    .planted-node.is-skipped {
-        border-style: dashed;
-        background: #f3f5fa;
-        color: #7b86a8;
-        box-shadow: none;
-    }
-
-    .planted-strip > p {
-        margin: 32px 0 0;
+    .demo-takeaway {
+        margin: 0;
+        padding: 20px 30px;
+        border: 1px solid #d3daea;
+        border-radius: 14px;
+        background: #f1f3f8;
         color: rgb(43, 47, 107);
-        font-size: 26px;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.4;
     }
 
     .asvs-stats {
