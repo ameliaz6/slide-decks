@@ -93,7 +93,12 @@
     },
     {
       "id": "cyber-devsecops-planted",
-      "title": "DevSecOps | Planted problem fails the build",
+      "title": "DevSecOps | Live demo: planted secret",
+      "notes": ""
+    },
+    {
+      "id": "cyber-devsecops-demo-fail",
+      "title": "DevSecOps | Live demo: the build fails",
       "notes": ""
     },
     {
