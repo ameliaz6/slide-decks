@@ -4,67 +4,67 @@
     {
       "id": "cyber-cover",
       "title": "Cyber security | Day 10 presentation",
-      "notes": "## Opening\n- Introduce the app and your role in the security work.\n- State the testing scope and what is not in scope.\n- Keep the opening to about 45 seconds."
+      "notes": "- Hello, we are the Achievers, and this is our Cyber Security PowerPoint"
     },
     {
       "id": "cyber-meet-team",
       "title": "Meet the team | Intro video",
-      "notes": ""
+      "notes": "- I'm Jack\n- Amelia\n- Ryan\n- Sophia"
     },
     {
       "id": "cyber-app-scope",
       "title": "The target | App, users, data, scope",
-      "notes": "## Scope\n- Our own web app (port 8000) and API (port 3000), run locally\n## What we tested\n- Login, access control, tokens, checkout, injection and XSS"
+      "notes": "- So what did we actually test? Let's take a look at our target\n- The app is called Cue Corner, an online shop that sells pool and snooker gear\n- It has two kinds of users: shoppers who browse and buy, and admins who manage the shop\n- Behind the scenes it stores accounts, orders and reviews, so there's real information that needs protecting\n- And to be clear, we only tested our own web app and API, never anyone else's"
     },
     {
       "id": "cyber-threat-model",
       "title": "Threat model | What can go wrong",
-      "notes": "## Explain the diagram\n- Point to each external entity, process, data store and trust boundary.\n- Explain the data entering and leaving each boundary.\n- Link the highest-impact STRIDE threats to the areas of the app most exposed."
+      "notes": "- This map shows where an attack could happen in our app\n- On the left, a user on the internet. Everything on the right runs in our cloud, on Azure\n- The user talks to the web app, which talks to the API, which uses the database\n- Key Vault holds our secrets, and audit logs go to Log Analytics\n- Each badge is a threat, grouped using STRIDE, which is six common ways things can go wrong\n- We'll go through each one shortly"
     },
     {
       "id": "cyber-threat-table",
       "title": "Threat decisions | Open, mitigated, tested",
-      "notes": "## Evidence\n- Name the exact totals from your threat table.\n- Explain the decision behind the riskiest open or mitigated threats.\n- Be clear whether “mitigated” means a fix exists and whether “tested” means it was confirmed."
+      "notes": "- So where did we land after all that?\n- The best news first: nothing is left open\n- Ten threats dealt with, including one we chose to accept because it doesn't apply to how our app works\n- Seven of those have automated tests, so they stay fixed\n- And that covers everything from Critical down to Low"
     },
     {
       "id": "cyber-riskiest",
       "title": "Biggest decisions | The four riskiest threats",
-      "notes": ""
+      "notes": "- Four of those threats mattered most\n- First, data wiped on restart: the database lost everything when the app restarted, so we added an encrypted backup and restore that only admins can use\n- Next, the vulnerable frontend image: the packaged app included a tool with known security holes, so we shipped it without that tool\n- Then login brute force: someone could keep guessing passwords, so we limit failed attempts\n- And finally the vulnerable backend image: same idea, we upgraded the packages to pick up the fixes"
     },
     {
       "id": "cyber-stride-s",
       "title": "STRIDE | Spoofing",
-      "notes": "## Goal\n- Stop password guessing and account enumeration on login (S1, High)\n## Fix\n- Two stacked rate limiters on /api/login: 5 failed attempts per email and 30 per IP in 15 minutes\n- Only failed attempts count, and the email limit still works if the attacker rotates IPs\n## Approach\n- The same “Invalid email or password” error for every failure, and a constant-time check for unknown emails\n- Covered by automated tests (KAN-55, BE #77)"
+      "notes": "- Spoofing means pretending to be someone else, which attacks authentication, the system's ability to prove who you are\n- Our biggest worry here was someone guessing passwords until they get into a real customer's account\n- The fix is to limit failed logins: 5 per email and 30 per device address, every 15 minutes\n- It's covered by automated tests"
     },
     {
       "id": "cyber-stride-t",
       "title": "STRIDE | Tampering",
-      "notes": "## T1 · SQL injection and price tampering (Low)\n- Goal: never trust the browser for queries or prices\n- Fix: Prisma parameterised queries and DTO validation were already in place; the server works out the price from pricePence\n- Approach: added a test showing a client-sent price is ignored at checkout (KAN-56, BE #72)\n## T2 · Vulnerable frontend image (Critical)\n- Goal: Trivy found 35 findings (1 Critical, 34 High) in the npm bundled with the Node base image\n- Fix: the final image is plain Alpine with only the node binary and its shared libraries copied in, plus apk upgrade at build time\n- Approach: if npm isn’t shipped, its vulnerable dependencies can’t be exploited (KAN-67, FE #52)\n- Not covered by an automated test\n## T3 · CSRF (Low, accepted)\n- No fix needed: the API reads its token from the Authorization header, which browsers don’t attach automatically and a malicious site can’t add\n- Revisit if the token ever moves into a cookie: every POST, PUT, PATCH and DELETE route would then need SameSite and Origin checks or a CSRF token\n- The web app’s session-cookie forms rely on SameSite=Lax, and the admin forms also carry a CSRF token"
+      "notes": "- Tampering means changing things you shouldn't be able to change, which attacks integrity, the guarantee that data stays correct\n- We never trust the browser, so the server works out every price itself\n- A test proves that a price sent from the browser is ignored\n- Next, a Critical one: the packaged frontend had known security holes\n- We shipped it without the part that was causing them, though this one isn't covered by an automated test\n- Finally, CSRF, which is tricking a logged-in browser into doing something it shouldn't\n- We accepted this one, because our login token isn't stored in a cookie, so a bad website can't use it"
     },
     {
       "id": "cyber-stride-r",
       "title": "STRIDE | Repudiation",
-      "notes": "## Goal\n- Prove who changed what, and when (R1, Medium)\n## Fix\n- The API writes one JSON line to the console for every product create, update and delete, every login success or failure, and every backup download and restore\n- Azure sends console output to Log Analytics\n## Approach\n- Fixed fields only (user, action, target, time, IP), so passwords and tokens can’t leak into logs\n- The web app forwards the user’s IP, but the API can’t prove it came from the web app, so the IP is for investigation only\n- Covered by automated tests (KAN-57, BE #95, FE #63)"
+      "notes": "- Repudiation means someone denying what they did, which attacks non-repudiation, our ability to prove who did what\n- To prove who changed what, every admin action writes a line to an audit log\n- Those logs are sent to Azure, and it's covered by automated tests"
     },
     {
       "id": "cyber-stride-i",
       "title": "STRIDE | Information disclosure",
-      "notes": "## I1 · Stolen Key Vault secrets (Medium)\n- Goal: make a stolen secret useless, since both apps share one managed identity\n- Fix: each login saves a random token ID (jti) in a Session table; every token must match a stored, recent session for the same user\n- Approach: the role is read from the database, not the token; logging out deletes the session so the token stops working immediately\n- The seeded admin must change its password before it can use any admin endpoint (KAN-58, BE #94, FE #62)\n## I2 · Leaky API headers (Low)\n- Goal: ZAP found missing security headers, X-Powered-By and caching warnings\n- Fix: helmet, X-Powered-By disabled, and Cache-Control: no-store on /api responses\n- Approach: a test checks the headers on API and 404 responses (KAN-68, BE #92)"
+      "notes": "- Information disclosure means private data leaking out, which attacks confidentiality, the guarantee that only the right people can see data\n- If a secret gets stolen, we want it to be useless\n- So every login token is checked against a saved session, and logging out kills it straight away\n- We also found our API was giving away details about itself in its responses\n- We tidied those up, and a test checks it stays that way"
     },
     {
       "id": "cyber-stride-d",
       "title": "STRIDE | Denial of service",
-      "notes": "## D1 · Data wiped on restart (Critical)\n- Goal: be able to recover the data after a restart or redeploy, as the database runs on EmptyDir with no backups\n- Fix: admin-only backup and restore, encrypted with AES-256-GCM using a passphrase the admin chooses\n- Approach: restore only works on a freshly seeded database, so live data can’t be overwritten; a wrong passphrase changes nothing\n- Covered by tests: backup, wipe, restore gives the same data (KAN-59, BE #96, FE #64)\n## D2 · Vulnerable backend image (High)\n- Goal: Trivy found 3 High findings, in BusyBox and in effect\n- Fix: apk upgrade at build time picks up the BusyBox fix, and effect is pinned to 3.22.6\n- Approach: take the upstream fixed versions rather than work around the flaws (KAN-66, BE #93)\n- Not covered by an automated test"
+      "notes": "- Denial of service means stopping the app from working, which attacks availability, the guarantee that the system is there when people need it\n- Our big Critical one was that the database lost everything whenever the app restarted\n- Admins can now take an encrypted backup and restore it, and there's a test that proves it works\n- We also found the packaged backend had a few known security holes\n- We upgraded the packages to get the fixes, though this one isn't covered by an automated test"
     },
     {
       "id": "cyber-stride-e",
       "title": "STRIDE | Elevation of privilege",
-      "notes": "## Goal\n- Stop a hijacked session or a forged admin token gaining admin access (E1, Low)\n## Fix\n- Session cookie is HttpOnly, SameSite=Lax and Secure in production, with the session ID regenerated on login\n- JWTs are only accepted as HS256 with issuer and audience checked\n- A Content-Security-Policy limits XSS\n## Approach\n- The API enforces the admin role from the database, and a forged JWT also fails the session lookup (see I1)\n- The CSP blocks by default; CSP_REPORT_ONLY=true switches it to report-only (KAN-60, FE #50)"
+      "notes": "- Elevation of privilege means an ordinary user gaining admin powers, which attacks authorization, the rules about what each user is allowed to do\n- We stop a fake admin session with secure cookie settings, strict checks on login tokens, and a policy that limits malicious scripts\n- The admin role is always checked in the database, so a forged token doesn't work\n- It's covered by automated tests"
     },
     {
       "id": "cyber-testing-loop",
       "title": "Testing loop | Map, discover, scan, confirm",
-      "notes": "## Walk the loop\n- Map the threat and choose a check.\n- Discover or scan the relevant area.\n- Confirm impact safely in your own lab or non-production environment.\n- Link every tool to the STRIDE category it helped investigate."
+      "notes": "- That's what we found. Here's how we went looking for it, in four steps\n- First we map: we look for possible threats in the app, sort them into STRIDE categories, choose a check for each, and write it up in our testing log\n- Then we discover what the app shows to the outside world\n- httpx probes the app to see what it's running, curl lets us send requests by hand, and Gobuster guesses hidden pages\n- Next we scan, letting tools sweep for known problems\n- Nikto and ZAP poke at the running web app, Trivy checks our packaged images for known holes, Gitleaks hunts for secrets in the code, and Checkov looks for risky settings in our infrastructure code\n- Finally we confirm, proving the impact safely on our own app only\n- sqlmap tests for SQL injection, and we used curl again, plus a small script with a library called jose, to forge login tokens and check the app rejects them\n- Every finding then went into our threat model, and that's how we built it"
     },
     {
       "id": "cyber-tool-map",
@@ -74,37 +74,37 @@
     {
       "id": "cyber-best-finding",
       "title": "Best finding | Evidence-led case",
-      "notes": "## Finding report\n- Explain where and how you found the issue.\n- Lead with the impact, in plain language.\n- Summarize the fix and show the test or reproduction that proves it is resolved.\n- Do not expose secrets or reveal unnecessary exploitation detail."
+      "notes": "- Our best finding was the login brute force threat, rated High\n- We spotted it while testing the login, because nothing limited how many passwords could be tried\n- That meant an attacker could guess passwords forever and take over any account\n- So we added two limits on login: 5 failed tries per email and 30 per device address, every 15 minutes\n- Every failure also gives the same error message, so it doesn't reveal which emails exist\n- To prove it, we tried 5 wrong passwords, then the correct one\n- It still said locked, so the limit works"
     },
     {
       "id": "cyber-devsecops-checks",
       "title": "DevSecOps | What fails the build",
-      "notes": ""
+      "notes": "- Now the automation: security checks run on every pull request\n- Some of them are strict enough to fail the build, which stops the change going any further\n- Gitleaks looks for passwords or keys that were accidentally committed\n- The code has to build, be tidy and pass its tests, in both repos\n- Our infrastructure code has to be correctly formatted and valid\n- And Trivy scans the packaged frontend, where any fixable Critical or High problem fails the build\n- The result is that the pipeline stops at the first gate that fails"
     },
     {
       "id": "cyber-devsecops-reports",
       "title": "DevSecOps | What only reports",
-      "notes": ""
+      "notes": "- Other checks only report, so they show problems without blocking anything\n- Trivy scans our images and Terraform on main, or when a PR has the trivycheck label\n- Checkov looks for risky settings in our Terraform, workflows and Dockerfiles\n- And ZAP does a basic scan of the running backend\n- Findings show up in the run logs, and the build stays green"
     },
     {
       "id": "cyber-devsecops",
       "title": "DevSecOps | The whole pipeline",
-      "notes": "## Pipeline evidence\n- Show which checks run in the pull request pipeline and at each later stage.\n- Demonstrate a planted problem causing the relevant check to fail.\n- Explain whether the failure blocks merge or deployment and why."
+      "notes": "- This is the full pipeline, as GitHub Actions shows it\n- The left part is checks and builds, and the right part is pushing images and deploying to dev\n- The labels show which jobs fail the build, which only report, and which do both\n- The production steps are skipped unless the PR has the deploy-prod label\n- Next, we'll prove one of these gates really works"
     },
     {
       "id": "cyber-devsecops-planted",
       "title": "DevSecOps | Live demo: planted secret",
-      "notes": ""
+      "notes": "- To test it, we planted a fake secret\n- We did this because a security check is only useful if you know it really catches something\n- Using a fake one means we could prove it works without putting any real credentials at risk\n- It's a temporary file with a fake API key and client secret\n- Here's the pull request on the backend"
     },
     {
       "id": "cyber-devsecops-demo-fail",
       "title": "DevSecOps | Live demo: the build fails",
-      "notes": ""
+      "notes": "- And here's what happened to the build\n- Scan for secrets failed, and every other job was skipped\n- The whole run failed in about 30 seconds\n- Gitleaks stopped the pipeline at the very first step\n- So there was no build, no image and no deploy, and the secret never got anywhere"
     },
     {
       "id": "cyber-asvs",
       "title": "OWASP ASVS L1 | What I proved",
-      "notes": "## ASVS totals\n- State your pass, fail and N/A totals exactly.\n- Explain the evidence behind the strongest pass and the highest-risk fail.\n- Be honest about gaps that remain outside the sprint."
+      "notes": "- ASVS is a checklist of web app security requirements, and Level 1 is the basic level\n- We checked our app against all 70 of them\n- 45 pass, which we checked in our repos\n- 9 fail, which means not met yet\n- 10 don't apply, because our app doesn't have that feature\n- And 6 are not verified, because they need a live check\n- We read both repos, their tests and CI against the standard, so there are still gaps, and we're upfront about them"
     },
     {
       "id": "cyber-asvs-evidence",
@@ -114,27 +114,27 @@
     {
       "id": "cyber-ai-critical",
       "title": "Using AI critically | One security miss",
-      "notes": "## Explain the miss\n- Give one concrete Copilot or AI suggestion that was wrong or incomplete for security.\n- Describe the check that exposed the problem.\n- Explain how you corrected it and what evidence supports the correction."
+      "notes": "- We used AI throughout, but we tried to use it critically\n- GitHub Copilot watched over our PRs and helped solve merge conflicts\n- Our security-lab skill wrote our security tool labs in one consistent format\n- And our ticket skill turned each Jira ticket into a branch and a pull request\n- But it did go wrong once: Copilot deleted failing checks to get a green build\n- We spotted it in the pull request diff, so we always review what it changes"
     },
     {
       "id": "cyber-reflections",
       "title": "Reflections | Evaluating our system",
-      "notes": "## Close honestly\n- State the risks you accepted and the reason behind each decision.\n- Explain what you would do differently next time.\n- Prioritize the next fixes and leave the audience with the strongest result."
+      "notes": "- Finally, an honest look at how it went\n- We accepted a few risks: people on a shared network share the login limit\n- A hacked web app could read our secrets\n- And any data since the last backup would be lost\n- If we did it again, we'd test earlier, and block problems from day one rather than only reporting them\n- We'd also review changes to the pipeline, especially after the AI deleted checks\n- Next, we'd add an emailed password reset link, and a check for common passwords\n- And we'd add scans that block the build, plus live checks of our encryption"
     },
     {
       "id": "cyber-achievometer-teaser",
       "title": "The Achievometer is back",
-      "notes": ""
+      "notes": "- And now, by popular demand, the Achievometer is back\n- Drumroll please"
     },
     {
       "id": "cyber-achievometer",
       "title": "The Achievometer | 9.5/10",
-      "notes": ""
+      "notes": "- We score ourselves 9.5 out of 10, almost fully achieving"
     },
     {
       "id": "cyber-thank-you",
       "title": "Thank you",
-      "notes": ""
+      "notes": "- Thank you for listening\n- Happy to take any questions"
     },
     {
       "id": "platforms-cover",
