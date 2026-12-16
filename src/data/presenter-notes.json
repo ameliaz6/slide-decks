@@ -87,6 +87,11 @@
       "notes": "- Other checks only report, so they show problems without blocking anything\n- Trivy scans our images and Terraform on main, or when a PR has the trivycheck label\n- Checkov looks for risky settings in our Terraform, workflows and Dockerfiles\n- And ZAP does a basic scan of the running backend\n- Findings show up in the run logs, and the build stays green"
     },
     {
+      "id": "cyber-code-scanning",
+      "title": "GitHub security | Code scanning",
+      "notes": "- Trivy only reports, so where do its findings go?\n- They land in GitHub code scanning, which collects them all in one place\n- That means we can see every problem without digging through the run logs\n- Each finding shows how serious it is and exactly which file it's in, so we know what to fix first\n- The ones you can see here are Trivy findings in our Terraform, like the storage account network rules and the key vault access rules\n- And because Trivy only reports, we get to see them without failing the build"
+    },
+    {
       "id": "cyber-devsecops",
       "title": "DevSecOps | The whole pipeline",
       "notes": "- This is the full pipeline, as GitHub Actions shows it\n- The left part is checks and builds, and the right part is pushing images and deploying to dev\n- The labels show which jobs fail the build, which only report, and which do both\n- The production steps are skipped unless the PR has the deploy-prod label\n- Next, we'll prove one of these gates really works"

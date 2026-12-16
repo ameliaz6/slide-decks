@@ -797,6 +797,37 @@ const riskiest = [
         </div>
     </DeckSlide>
 
+    <DeckSlide class="demo-slide scan-slide light-slide" notes={notesById["cyber-code-scanning"]}>
+        <div class="stride-copy">
+            <header class="stride-header">
+                <div class="stride-title">
+                    <div>
+                        <p class="threat-eyebrow risk-eyebrow">GitHub security</p>
+                        <h2 class="risk-title">Code scanning</h2>
+                    </div>
+                </div>
+            </header>
+            <div class="scan-cols">
+                <div class="scan-stats fragment fade-up" data-fragment-index="0">
+                    <div class="scan-stat scan-stat-open">
+                        <h3>One place for findings</h3>
+                        <p>No digging through run logs.</p>
+                    </div>
+                    <div class="scan-stat">
+                        <h3>Clear priorities</h3>
+                        <p>Severity and file at a glance.</p>
+                    </div>
+                    <p class="scan-note">Reports only, so the build stays green.</p>
+                </div>
+                <figure class="demo-shot fragment fade-up" data-fragment-index="1">
+                    <div class="shot-crop" style="aspect-ratio: 1222 / 640;">
+                        <img src="/images/demo-code-scanning.png" alt="GitHub code scanning list for the main branch: 53 open alerts detected by Trivy, including Critical storage account and key vault network rules and Medium encryption and logging findings" style="width: 104.9%; left: -2.455%; top: -19.53%;" />
+                    </div>
+                </figure>
+            </div>
+        </div>
+    </DeckSlide>
+
     <DeckSlide class="devsecops-map-slide light-slide" notes={notesById["cyber-devsecops"]}>
         <div class="stride-copy">
             <header class="stride-header">
@@ -2396,6 +2427,74 @@ const riskiest = [
         gap: 22px;
         max-width: 860px;
         padding-top: 0;
+    }
+
+    .scan-cols {
+        display: grid;
+        grid-template-columns: 380px minmax(0, 1fr);
+        align-items: start;
+        gap: 48px;
+        margin-top: 12px;
+    }
+
+    .scan-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        align-self: stretch;
+    }
+
+    .scan-stat {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px 30px;
+        border: 1px solid #d3daea;
+        border-radius: 14px;
+        background: #f1f3f8;
+    }
+
+    .scan-stat-open {
+        border-color: #2f55d4;
+        background: #eaeefb;
+    }
+
+    .scan-stat h3 {
+        margin: 0 0 10px;
+        color: rgb(43, 47, 107);
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .scan-stat p {
+        margin: 0;
+        color: #53628b;
+        font-size: 22px;
+        line-height: 1.4;
+    }
+
+    .scan-note {
+        display: flex;
+        flex: 1;
+        gap: 16px;
+        align-items: center;
+        margin: 0;
+        padding: 20px 28px;
+        border: 1px solid #3d6b2f;
+        border-radius: 14px;
+        background: #e6f3dc;
+        color: #2c5420;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+
+    .scan-note::before {
+        content: "✓";
+        flex: none;
+        font-size: 30px;
+        line-height: 1.1;
     }
 
     .demo-takeaway {
