@@ -9,6 +9,7 @@ interface Props {
   backgroundGradient?: string;
   backgroundVideo?: string;
   audio?: string;
+  hidden?: boolean;
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   backgroundGradient,
   backgroundVideo,
   audio,
+  hidden = false,
 } = Astro.props;
 
 const isLight = className.split(/\s+/).includes("light-slide");
@@ -54,6 +56,7 @@ const noteBlocks = notes
   data-background-video={backgroundVideo}
   data-background-size={backgroundVideo ? "cover" : undefined}
   data-slide-audio={audio}
+  data-visibility={hidden ? "hidden" : undefined}
 >
   {orbit && (
     <svg
