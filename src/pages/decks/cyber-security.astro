@@ -61,7 +61,6 @@ const failChecks = [
     { stage: "Scan for secrets", tool: "Gitleaks", note: "Commits on the pull request" },
     { stage: "Build, lint and test", tool: "Lint, format and tests", note: "Both repos" },
     { stage: "Terraform plan (dev)", tool: "fmt and validate", note: "A bad format or config stops the plan" },
-    { stage: "Frontend repo", tool: "Trivy", note: "Fixable Critical and High findings in the image" },
 ];
 
 const reportLines = [
@@ -760,7 +759,7 @@ const riskiest = [
                     </li>
                 ))}
             </ol>
-            <p class="scope-tested fragment fade-up" data-fragment-index="4">
+            <p class="scope-tested fragment fade-up" data-fragment-index={failChecks.length}>
                 <span>Result</span> The pipeline stops at the first gate that fails
             </p>
         </div>
@@ -2222,7 +2221,7 @@ const riskiest = [
 
     .gate-track {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         margin: 80px 0 0;
         padding: 0;
         list-style: none;
