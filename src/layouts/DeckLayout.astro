@@ -382,6 +382,17 @@ const { title = "Slide Deck" } = Astro.props;
         // Stepping back through fragments pauses autoplay so it doesn't fight the presenter.
         deck.on("fragmenthidden", stopFragmentAutoplay);
 
+        // Slides with data-auto-advance move to the next slide by themselves after that many milliseconds.
+        let advanceTimer: number | undefined;
+        const scheduleAutoAdvance = () => {
+            window.clearTimeout(advanceTimer);
+            if (window.self !== window.top) return;
+            const delay = Number(deck.getCurrentSlide()?.dataset.autoAdvance);
+            if (delay > 0) advanceTimer = window.setTimeout(() => deck.next(), delay);
+        };
+        deck.on("ready", scheduleAutoAdvance);
+        deck.on("slidechanged", scheduleAutoAdvance);
+
         void deck.initialize();
     }
 </script>

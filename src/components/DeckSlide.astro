@@ -9,6 +9,7 @@ interface Props {
   backgroundGradient?: string;
   backgroundVideo?: string;
   audio?: string;
+  autoAdvance?: number;
   hidden?: boolean;
 }
 
@@ -20,6 +21,7 @@ const {
   backgroundGradient,
   backgroundVideo,
   audio,
+  autoAdvance,
   hidden = false,
 } = Astro.props;
 
@@ -56,6 +58,7 @@ const noteBlocks = notes
   data-background-video={backgroundVideo}
   data-background-size={backgroundVideo ? "cover" : undefined}
   data-slide-audio={audio}
+  data-auto-advance={autoAdvance}
   data-visibility={hidden ? "hidden" : undefined}
 >
   {orbit && (
