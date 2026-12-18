@@ -124,7 +124,7 @@
     {
       "id": "cyber-reflections",
       "title": "Reflections | Evaluating our system",
-      "notes": "- Finally, an honest look at how it went\n- We accepted a few risks: people on a shared network share the login limit\n- A hacked web app could read our secrets\n- And any data since the last backup would be lost\n- If we did it again, we'd test earlier, and block problems from day one rather than only reporting them\n- We'd also review changes to the pipeline, especially after the AI deleted checks\n- Next, we'd add an emailed password reset link, and a check for common passwords\n- And we'd add scans that block the build, plus live checks of our encryption"
+      "notes": "Finally, an honest look at how it went.\n\n## Risks we accepted\n- People on a shared network, like an office or university, share the login limit, and we were happy with that trade-off\n- Nine of the OWASP ASVS Level 1 requirements are still open\n- Backups are manual: an admin has to take them, so anything added since the last backup would be lost if the data was wiped\n\n## What we'd do differently\n- Test earlier, not at the end\n- Block problems from day one, rather than only reporting them\n- Review changes to the pipeline, especially after the AI deleted failing checks\n\n## What we'd fix next\n- An emailed password reset link\n- A check for common passwords\n- Scans that block the build, and live checks of our encryption (TLS)"
     },
     {
       "id": "cyber-achievometer-teaser",
