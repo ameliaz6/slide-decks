@@ -79,7 +79,7 @@
     {
       "id": "cyber-devsecops-checks",
       "title": "DevSecOps | What fails the build",
-      "notes": "- Now the automation: security checks run on every pull request\n- Some of them are strict enough to fail the build, which stops the change going any further\n- Gitleaks looks for passwords or keys that were accidentally committed\n- The code has to build, be tidy and pass its tests, in both repos\n- Our infrastructure code has to be correctly formatted and valid\n- And Trivy scans the packaged frontend, where any fixable Critical or High problem fails the build\n- The result is that the pipeline stops at the first gate that fails"
+      "notes": "- Now the automation: security checks run on every pull request\n- Some of them are strict enough to fail the build, which stops the change going any further\n- Gitleaks looks for passwords or keys that were accidentally committed\n- The code has to build, be tidy and pass its tests, in both repos\n- And our infrastructure code has to be correctly formatted and valid\n- The result is that the pipeline stops at the first gate that fails"
     },
     {
       "id": "cyber-devsecops-reports",
@@ -89,7 +89,7 @@
     {
       "id": "cyber-code-scanning",
       "title": "GitHub security | Code scanning",
-      "notes": "- Trivy only reports, so where do its findings go?\n- They land in GitHub code scanning, which collects them all in one place\n- That means we can see every problem without digging through the run logs\n- Each finding shows how serious it is and exactly which file it's in, so we know what to fix first\n- The ones you can see here are Trivy findings in our Terraform, like the storage account network rules and the key vault access rules\n- And because Trivy only reports, we get to see them without failing the build"
+      "notes": "- These tools only report, so where do their findings go?\n- The results from all of our scanning tools now land in one place: GitHub code scanning\n- That means we can see every problem without digging through each tool's run logs\n- Each finding shows how serious it is and exactly which file it's in, so we know what to fix first\n- The ones you can see here are Trivy findings in our Terraform, like the storage account network rules and the key vault access rules\n- And because Trivy only reports, we get to see them without failing the build"
     },
     {
       "id": "cyber-devsecops",
