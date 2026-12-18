@@ -19,7 +19,7 @@
     {
       "id": "cyber-threat-model",
       "title": "Threat model | What can go wrong",
-      "notes": "- This map shows where an attack could happen in our app\n- On the left, a user on the internet. Everything on the right runs in our cloud, on Azure\n- The user talks to the web app, which talks to the API, which uses the database\n- Key Vault holds our secrets, and audit logs go to Log Analytics\n- Each badge is a threat, grouped using STRIDE, which is six common ways things can go wrong\n- We'll go through each one shortly"
+      "notes": "- This is a map of our app, and it shows where an attack could happen\n- Start on the left with the user, out on the internet. Everything else sits inside our cloud, on Azure\n- A request goes from the user to the web app, then on to the API, and the API reads and writes the database\n- Alongside that, the API pulls its secrets from Key Vault and sends audit logs to Log Analytics\n- Most of the badges cluster around the API, because that's where the logic and the data are\n- Every badge is a threat, and the letters come from STRIDE: six common ways things go wrong. Spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege\n- But we'll go into more detail later"
     },
     {
       "id": "cyber-threat-table",
