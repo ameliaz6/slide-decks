@@ -39,7 +39,7 @@
     {
       "id": "cyber-stride-t",
       "title": "STRIDE | Tampering",
-      "notes": "- Tampering means changing things you shouldn't be able to change, which attacks integrity, the guarantee that data stays correct\n- We never trust the browser, so the server works out every price itself\n- A test proves that a price sent from the browser is ignored\n- Next, a Critical one: the packaged frontend had known security holes\n- We shipped it without the part that was causing them, though this one isn't covered by an automated test\n- Finally, CSRF, which is tricking a logged-in browser into doing something it shouldn't\n- We accepted this one, because our login token isn't stored in a cookie, so a bad website can't use it"
+      "notes": "- Tampering means changing things you shouldn't be able to change; it attacks integrity, the guarantee that data stays correct\n- We never trust the browser, so the server works out every price instead\n- We test that a price sent from the browser is ignored\n- Next, a critical vulnerability: the packaged frontend had known security holes\n- To fix it, we shipped the application without the bundled npm part that was causing the problem, but this one isn't covered by an automated test\n- Finally, CSRF is when a bad website tricks a logged-in browser into doing something it shouldn't\n- We accepted this risk because our login token isn't stored in a cookie, so a bad website can't reuse it"
     },
     {
       "id": "cyber-stride-r",
@@ -99,7 +99,7 @@
     {
       "id": "cyber-devsecops-planted",
       "title": "DevSecOps | Live demo: planted secret",
-      "notes": "- To test it, we planted a fake secret\n- We did this because a security check is only useful if you know it really catches something\n- Using a fake one means we could prove it works without putting any real credentials at risk\n- It's a temporary file with a fake API key and client secret\n- Here's the pull request on the backend"
+      "notes": "- To test our pipeline, we planted a fake secret and API key in a temporary file\n- We then opened a pull request to see whether the security checks would detect them\n- Using fake credentials let us prove the pipeline works without risking any real secrets"
     },
     {
       "id": "cyber-devsecops-demo-fail",
@@ -109,7 +109,7 @@
     {
       "id": "cyber-asvs",
       "title": "OWASP ASVS L1 | What I proved",
-      "notes": "- ASVS is a checklist of web app security requirements, and Level 1 is the basic level\n- We checked our app against all 70 of them\n- 45 pass, which we checked in our repos\n- 9 fail, which means not met yet\n- 10 don't apply, because our app doesn't have that feature\n- And 6 are not verified, because they need a live check\n- We read both repos, their tests and CI against the standard, so there are still gaps, and we're upfront about them"
+      "notes": "- We used ASVS Level 1, which is a checklist of basic web application security requirements\n- We assessed our app against all 70 requirements: 45 passed, 9 failed, 10 weren't applicable, and 6 still needed live testing\n- We checked both repositories, their tests and CI pipelines against the standard\n- This helped us see where our security was strong and where improvements were still needed"
     },
     {
       "id": "cyber-asvs-evidence",
