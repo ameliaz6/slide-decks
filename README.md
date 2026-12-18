@@ -40,6 +40,8 @@ The shared setup is in:
 
 To play audio on a slide, put the file in `public/audio/` and pass its path with the `audio` prop, for example `<DeckSlide audio="/audio/jackpot.wav">`. It starts when the slide opens and stops when you leave; consecutive slides with the same file keep it playing. The Week 4 Achievometer gauge slide expects `public/audio/jackpot.wav`; the sound is timed to end as the needle lands on 9 (about 3.3s after the slide opens).
 
+To move to the next slide automatically, pass a delay in milliseconds with the `autoAdvance` prop, for example `<DeckSlide autoAdvance={9500}>`. Pressing a key or clicking before then still moves on straight away.
+
 ## Presenter notes
 
 Edit notes in the browser at `/notes/` and click **Save notes**. Changes are saved to `src/data/presenter-notes.json`. The editor writes files through a dev-only local endpoint, so it requires the local dev server and is not included in the static production build.

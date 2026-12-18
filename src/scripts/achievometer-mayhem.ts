@@ -170,6 +170,17 @@ class Synth {
 
 const NOTE = { C5: 523.25, E5: 659.25, G5: 783.99, B5: 987.77, C6: 1046.5, E6: 1318.5, B6: 1975.5 };
 
+const ODE_FREQ: Record<string, number> = { G3: 196, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392 };
+const ODE_PHRASE_A = "E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1";
+const ODE_MELODY = [
+    `${ODE_PHRASE_A} E4:1.5 D4:0.5 D4:2`,
+    `${ODE_PHRASE_A} D4:1.5 C4:0.5 C4:2`,
+    "D4:1 D4:1 E4:1 C4:1 D4:1 E4:0.5 F4:0.5 E4:1 C4:1 D4:1 E4:0.5 F4:0.5 E4:1 D4:1 C4:1 D4:1 G3:2",
+    `${ODE_PHRASE_A} D4:1.5 C4:0.5 C4:2`,
+].join(" ");
+// One root note per 4-beat bar.
+const ODE_BASS = "C4 G3 C4 G3 C4 G3 C4 C4 G3 C4 G3 G3 C4 G3 C4 C4";
+
 const sfx = {
     recordScratch(s: Synth) {
         s.noise({ dur: 0.12, gain: 0.35, freq: 700, to: 3200, q: 3 });
@@ -300,6 +311,28 @@ const sfx = {
     },
     twinkle(s: Synth) {
         s.tone({ freq: rand(2200, 4200), dur: 0.3, gain: 0.025 });
+    },
+    // Beethoven's Ode to Joy as a music box with a soft bass line. Returns its length in seconds.
+    odeToJoy(s: Synth, at = 0) {
+        const beat = 0.42;
+        let t = 0;
+        for (const token of ODE_MELODY.split(" ")) {
+            const [note, beats] = token.split(":");
+            const freq = ODE_FREQ[note] * 2;
+            const dur = Number(beats) * beat;
+            s.tone({ type: "triangle", freq, at: at + t, dur: dur + 0.25, gain: 0.28, attack: 0.01 });
+            s.tone({ freq: freq * 2, at: at + t, dur: 0.5, gain: 0.09, attack: 0.005 });
+            t += dur;
+        }
+        ODE_BASS.split(" ").forEach((root, bar) => {
+            const freq = ODE_FREQ[root] / 2;
+            for (let i = 0; i < 2; i++) {
+                const start = at + (bar * 4 + i * 2) * beat;
+                s.tone({ type: "triangle", freq, at: start, dur: beat * 2, gain: 0.2, attack: 0.02 });
+                s.tone({ type: "sine", freq: freq * 1.5, at: start + beat, dur: beat, gain: 0.09, attack: 0.02 });
+            }
+        });
+        return t;
     },
 };
 
@@ -644,6 +677,7 @@ class Mayhem {
             sfx.wub(s, 1.9);
             sfx.crash(s, 1.9);
         }
+        this.playOdeToJoy();
 
         if (!this.visual) {
             if (s) this.later(() => sfx.chime(s), 1300);
@@ -694,6 +728,12 @@ class Mayhem {
             if (s && Math.random() < 0.5) sfx.twinkle(s);
         }, 300, Infinity, 150);
         this.later(() => this.every(() => s && sfx.pew(s), 180, 12), 2000);
+    }
+
+    // Loops once the big moment is over; stops with the audio bus when the slide is left.
+    private playOdeToJoy() {
+        const length = this.synth ? sfx.odeToJoy(this.synth) : 1;
+        this.later(() => this.playOdeToJoy(), length * 1000);
     }
 
     private rollScore() {
