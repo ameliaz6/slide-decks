@@ -14,12 +14,12 @@
     {
       "id": "cyber-app-scope",
       "title": "The target | App, users, data, scope",
-      "notes": "- So what did we actually test? Let's take a look at our target\n- The app is called Cue Corner, an online shop that sells pool and snooker gear\n- It has two kinds of users: shoppers who browse and buy, and admins who manage the shop\n- Behind the scenes it stores accounts, orders and reviews, so there's real information that needs protecting\n- And to be clear, we only tested our own web app and API, never anyone else's"
+      "notes": "- So what did we actually test? Let's take a look at our target\n- The app is called Cue Corner, an online shop that sells pool and snooker gear\n- It has two kinds of users: shoppers who browse and buy, and admins who manage the shop\n- Behind the scenes it stores accounts, orders and reviews, so there's real information that needs protecting"
     },
     {
       "id": "cyber-threat-model",
       "title": "Threat model | What can go wrong",
-      "notes": "- This is a map of our app, and it shows where an attack could happen\n- Start on the left with the user, out on the internet. Everything else sits inside our cloud, on Azure\n- A request goes from the user to the web app, then on to the API, and the API reads and writes the database\n- Alongside that, the API pulls its secrets from Key Vault and sends audit logs to Log Analytics\n- Most of the badges cluster around the API, because that's where the logic and the data are\n- Every badge is a threat, and the letters come from STRIDE: six common ways things go wrong. Spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege\n- But we'll go into more detail later"
+      "notes": "- This is a map of our app, and it shows where an attack could happen\n- On the left is the user, coming in from the internet. On the right is our system, which runs in the cloud on Azure\n- A request goes from the user to the web app, then on to the API, and the API reads and writes the database\n- Alongside that, the API pulls its secrets from Key Vault and sends audit logs to Log Analytics\n- Most of the badges cluster around the API, because that's where the logic and the data are\n- Every badge is a threat, and the letters come from STRIDE: six common ways things go wrong. Spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege\n- But we'll go into more detail later"
     },
     {
       "id": "cyber-threat-table",
@@ -64,7 +64,7 @@
     {
       "id": "cyber-testing-loop",
       "title": "Testing loop | Map, discover, scan, confirm",
-      "notes": "- That's what we found. Here's how we went looking for it, in four steps\n- First we map: we look for possible threats in the app, sort them into STRIDE categories, choose a check for each, and write it up in our testing log\n- Then we discover what the app shows to the outside world\n- httpx probes the app to see what it's running, curl lets us send requests by hand, and Gobuster guesses hidden pages\n- Next we scan, letting tools sweep for known problems\n- Nikto and ZAP poke at the running web app, Trivy checks our packaged images for known holes, Gitleaks hunts for secrets in the code, and Checkov looks for risky settings in our infrastructure code\n- Finally we confirm, proving the impact safely on our own app only\n- sqlmap tests for SQL injection, and we used curl again, plus a small script with a library called jose, to forge login tokens and check the app rejects them\n- Every finding then went into our threat model, and that's how we built it"
+      "notes": "- That's what we found. Here's how we went looking for it, in four steps\n- First we map: we look for possible threats in the app, sort them into STRIDE categories, choose a check for each, and write it up in our testing log\n- Then we discover what the app shows to the outside world\n- httpx probes the app to see what it's running, curl lets us send requests by hand, and Gobuster guesses hidden pages\n- Next we scan, letting tools sweep for known problems\n- Nikto and ZAP poke at the running web app, Trivy checks our packaged images for known holes, Gitleaks hunts for secrets in the code, and Checkov looks for risky settings in our infrastructure code\n- Finally we confirm, proving the impact safely on our own app only\n- sqlmap tests for SQL injection, and we used curl again, plus a small script, to forge login tokens and check the app rejects them\n- Every finding then went into our threat model, and that's how we built it"
     },
     {
       "id": "cyber-tool-map",
@@ -74,7 +74,7 @@
     {
       "id": "cyber-best-finding",
       "title": "Best finding | Evidence-led case",
-      "notes": "- Our best finding was the login brute force threat, rated High\n- We spotted it while testing the login, because nothing limited how many passwords could be tried\n- That meant an attacker could guess passwords forever and take over any account\n- So we added two limits on login: 5 failed tries per email and 30 per device address, every 15 minutes\n- Every failure also gives the same error message, so it doesn't reveal which emails exist\n- To prove it, we tried 5 wrong passwords, then the correct one\n- It still said locked, so the limit works"
+      "notes": "- This is the login brute force threat we mentioned earlier, and it's our best finding\n- We found it by testing the login flow: nothing limited how many passwords could be tried\n- So an attacker could keep guessing until they got in, and take over any account\n- The fix is those two login limits, and every failure now gives the same error, so it doesn't reveal which emails exist\n- To prove it, we tried 5 wrong passwords, then the correct one\n- It still came back locked, so we know the limit works"
     },
     {
       "id": "cyber-devsecops-checks",
